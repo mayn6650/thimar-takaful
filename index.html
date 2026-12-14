@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مبادرة ثمار تكافل | جامعة المنصورة</title>
+    
+    <!-- إعدادات PWA للإضافة إلى الشاشة الرئيسية على iOS و Android -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ثمار تكافل">
+    <meta name="theme-color" content="#0077B6">
+
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        thimarBlue: '#0077B6',
+                        thimarTeal: '#0096A0',
+                        thimarGreen: '#00B488',
+                        thimarDark: '#023E58',
+                        thimarBg: '#F4F8FB',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F4F8FB;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .bg-thimar-gradient {
+            background: linear-gradient(135deg, #0077B6 0%, #00B488 100%);
+        }
+        .bg-thimar-gradient-hover:hover {
+            background: linear-gradient(135deg, #006298 0%, #009973 100%);
+        }
+        .text-thimar-gradient {
+            background: linear-gradient(135deg, #0077B6 0%, #00B488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-thimarBlue selection:text-white min-h-screen flex flex-col">
+
+    <!-- تدرجات SVG للشعار الرسمي -->
+    <svg width="0" height="0" class="hidden">
+        <defs>
+            <linearGradient id="thimarGrad1" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0077B6" />
+                <stop offset="100%" stop-color="#00B488" />
+            </linearGradient>
+            <linearGradient id="thimarGrad2" x1="100%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#0077B6" />
+                <stop offset="100%" stop-color="#00B488" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- حاوية الإشعارات العائمة (بديل alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار واسم المبادرة -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('public')">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1.5 shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <!-- أوراق النماء -->
+                            <path d="M50 38 C50 26, 46 20, 32 14 C35 26, 42 30, 50 32" fill="url(#thimarGrad1)" />
+                            <path d="M50 34 C52 22, 60 15, 74 12 C69 24, 60 29, 50 32" fill="url(#thimarGrad2)" />
+                            <!-- اليد اليسرى (قلب التكافل) -->
+                            <path d="M48 42 C36 32, 16 38, 18 56 C20 72, 42 84, 50 90 L56 84 C46 76, 36 66, 44 56 L54 46 Z" fill="#0077B6" />
+                            <!-- اليد اليمنى (قلب التكافل) -->
+                            <path d="M52 42 C64 32, 84 38, 82 56 C80 68, 68 78, 58 85 L52 80 C62 72, 68 64, 60 56 L48 46 Z" fill="#00B488" />
+                            <path d="M44 62 L54 70 M48 57 L58 65 M52 52 L62 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-black text-xl sm:text-2xl text-thimar-gradient leading-tight">ثمار تكافل</span>
+                            <!-- مؤشر المزامنة السحابية الحية -->
+                            <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">
+                                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                <span id="cloud-status-text">جاري الاتصال...</span>
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium block">دعم الطلاب السودانيين • جامعة المنصورة</span>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم والدخول -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- شارة المستخدم المسجل -->
+                    <div id="nav-user-badge" class="hidden items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl text-xs font-bold text-thimarBlue">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-thimarGreen"></i>
+                        <span id="nav-user-name">مستخدم</span>
+                    </div>
+
+                    <!-- زر تسجيل الخروج -->
+                    <button id="nav-logout-btn" onclick="logoutUser()" class="hidden items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-3 py-2.5 rounded-xl font-bold text-xs transition active:scale-95">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">خروج</span>
+                    </button>
+
+                    <!-- زر بوابة المناديب والمسؤولين -->
+                    <button id="nav-portal-btn" onclick="handlePortalButtonClick()" class="flex items-center gap-2 bg-thimar-gradient bg-thimar-gradient-hover text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow-md shadow-thimarBlue/20 active:scale-95">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span id="nav-portal-text">بوابة المناديب والمسؤولين</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. الواجهة العامة للمتبرعين (Public View) -->
+    <!-- ===================================================================== -->
+    <main id="view-public" class="flex-1">
+        <!-- القسم الترحيبي والإحصائيات -->
+        <section class="bg-white border-b border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 text-thimarBlue font-bold text-xs sm:text-sm mb-5 border border-sky-100">
+                        <span class="w-2 h-2 rounded-full bg-thimarGreen animate-pulse"></span>
+                        منصة تكافلية شفافة لطلاب جامعة المنصورة السودانيين
+                    </div>
+                    <h1 class="font-black text-3xl sm:text-5xl text-slate-900 leading-tight mb-5">
+                        نزرع الخير معاً.. <br class="hidden sm:inline">
+                        <span class="text-thimar-gradient">لنحصد ثمار التكافل والأمل</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                        مبادرة طلابية خيرية تُعنى بسد العجز المعيشي والسكني والدراسي للطلاب السودانيين المتعففين بجامعة المنصورة، بنظام مالي ورقابي يضمن وصول كل مساهمة لمستحقيها بأمانة.
+                    </p>
+                </div>
+
+                <!-- بطاقات المؤشرات المالية (KPIs) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto">
+                    <div class="bg-thimarBg p-5 rounded-3xl border border-slate-200/80 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-thimarGreen flex items-center justify-center shrink-0">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">إجمالي التبرعات المعتمدة</p>
+                            <p class="font-black text-xl sm:text-2xl text-thimarGreen mt-0.5">
+                                <span id="kpi-approved">0</span> <span class="text-xs font-bold text-slate-400">ج.م</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-thimarBg p-5 rounded-3xl border border-slate-200/80 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100/70 text-rose-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="receipt" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">إجمالي المصروفات المنفذة</p>
+                            <p class="font-black text-xl sm:text-2xl text-slate-800 mt-0.5">
+                                <span id="kpi-expenses">0</span> <span class="text-xs font-bold text-slate-400">ج.م</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-thimarBg p-5 rounded-3xl border border-sky-200 bg-sky-50/40 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-thimarBlue text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-thimarDark font-bold">صافي رصيد الخزينة</p>
+                            <p class="font-black text-xl sm:text-2xl text-thimarBlue mt-0.5">
+                                <span id="kpi-net">0</span> <span class="text-xs font-bold text-slate-400">ج.م</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-thimarBg p-5 rounded-3xl border border-slate-200/80 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100/70 text-thimarTeal flex items-center justify-center shrink-0">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">الحالات النشطة المطروحة</p>
+                            <p class="font-black text-xl sm:text-2xl text-thimarTeal mt-0.5">
+                                <span id="kpi-active-cases">0</span> <span class="text-xs font-bold text-slate-400">حالة</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الحالات المطروحة للتبرع -->
+        <section id="cases-section" class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-thimarGreen font-extrabold text-sm">فرص العطاء الموثقة</span>
+                        <h2 class="font-black text-2xl sm:text-3xl text-slate-900 mt-1">الحالات العاجلة لطلاب المنصورة</h2>
+                    </div>
+                    <div class="bg-white border border-slate-200 px-4 py-2.5 rounded-2xl text-xs text-slate-600 flex items-center gap-2 max-w-md shadow-sm">
+                        <i data-lucide="shield" class="w-4 h-4 text-thimarBlue shrink-0"></i>
+                        <span>تُعرض الحالات بأكواد ووصف مختصر دون أسماء صوناً لكرامة الطلاب وخصوصيتهم.</span>
+                    </div>
+                </div>
+
+                <!-- أزرار الفلترة والبحث -->
+                <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="public-filters">
+                        <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-thimar-gradient text-white shadow-sm">
+                            الكل
+                        </button>
+                        <button onclick="setCategoryFilter('إيجار سكن')" data-cat="إيجار سكن" class="cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            إيجار سكن
+                        </button>
+                        <button onclick="setCategoryFilter('إعاشة وغذاء')" data-cat="إعاشة وغذاء" class="cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            إعاشة وغذاء
+                        </button>
+                        <button onclick="setCategoryFilter('علاج وحالات عاجلة')" data-cat="علاج وحالات عاجلة" class="cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            علاج وحالات عاجلة
+                        </button>
+                    </div>
+
+                    <div class="relative w-full lg:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="public-search" oninput="renderPublicView()" placeholder="ابحث برقم الحالة أو الوصف..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                </div>
+
+                <!-- شبكة بطاقات الحالات -->
+                <div id="public-cases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 2. لوحة تحكم المندوب (Delegate Dashboard) -->
+    <!-- ===================================================================== -->
+    <section id="view-delegate" class="hidden flex-1 py-8 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-thimar-gradient text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="user-check" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-thimarBlue bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-100">بوابة المندوب المعتمد</span>
+                    <h2 class="font-black text-xl sm:text-2xl text-slate-900 mt-1" id="del-header-name">اسم المندوب</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">تسجيل التحصيلات الميدانية ومتابعة العهدة حتى اعتمادها بالخزينة</p>
+                </div>
+            </div>
+            <button onclick="switchView('public')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition self-start sm:self-auto">
+                الواجهة العامة
+            </button>
+        </div>
+
+        <!-- إحصائيات عهدة المندوب -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold text-slate-400">إجمالي تحصيلاتك</span>
+                <p class="font-black text-2xl text-slate-800 mt-1" id="del-kpi-total">0 ج.م</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-emerald-200 bg-emerald-50/30 shadow-sm">
+                <span class="text-xs font-bold text-thimarGreen">معتمد ومورّد للخزينة ✓</span>
+                <p class="font-black text-2xl text-thimarGreen mt-1" id="del-kpi-approved">0 ج.م</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-amber-200 bg-amber-50/40 shadow-sm">
+                <span class="text-xs font-bold text-amber-700">عهدة قيد المراجعة والتوريد</span>
+                <p class="font-black text-2xl text-amber-600 mt-1" id="del-kpi-pending">0 ج.م</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- نموذج تسجيل مبلغ محصّل -->
+            <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm h-fit">
+                <h3 class="font-extrabold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-thimarBlue"></i>
+                    تسجيل تحصيل جديد في العهدة
+                </h3>
+                <form onsubmit="handleDelegateDonationSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر الحالة *</label>
+                        <select id="del-case-select" required class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">المبلغ المحصّل (ج.م) *</label>
+                        <input type="number" id="del-amount" min="1" required placeholder="أدخل المبلغ" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">طريقة الاستلام *</label>
+                        <select id="del-method" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                            <option value="كاش (يد بيد)">كاش (يد بيد)</option>
+                            <option value="فودافون كاش">فودافون كاش</option>
+                            <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">بيان المتبرع / ملاحظة</label>
+                        <input type="text" id="del-note" placeholder="مثال: تبرع نقدي - فاعل خير" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        إرسال المبلغ للمراجعة والاعتماد
+                    </button>
+                </form>
+            </div>
+
+            <!-- سجل تحصيلات المندوب -->
+            <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-extrabold text-lg text-slate-900 mb-5 flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-thimarGreen"></i>
+                    سجل تحصيلاتك وحالتها المحاسبية
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[500px]">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs text-slate-400">
+                                <th class="pb-3 font-bold">الحالة</th>
+                                <th class="pb-3 font-bold">المبلغ</th>
+                                <th class="pb-3 font-bold">الطريقة</th>
+                                <th class="pb-3 font-bold">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="del-records-table" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. لوحة تحكم الإدارة (Super Admin & Sub Admin Dashboard) -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden flex-1 py-8 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <!-- ترويسة المسؤول -->
+        <div class="bg-thimar-gradient text-white p-6 sm:p-8 rounded-3xl shadow-lg mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="admin-role-badge" class="text-xs font-extrabold bg-white/20 text-white px-3 py-1 rounded-lg">مسؤول أساسي</span>
+                    <span id="admin-greeting" class="text-sm font-bold text-white/95">أهلاً بك</span>
+                </div>
+                <h2 class="font-black text-2xl sm:text-3xl mt-2">لوحة الإدارة والرقابة المالية</h2>
+                <p class="text-white/90 text-xs sm:text-sm mt-1">اعتماد العُهد، إدارة الحالات، ضبط وسائل التحويل، وتنظيم صلاحيات الفريق</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="exportFullCSVReport()" class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition flex items-center gap-1.5 border border-white/20">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    تقرير Excel (CSV)
+                </button>
+                <button onclick="downloadJSONBackup()" class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition flex items-center gap-1.5 border border-white/20">
+                    <i data-lucide="database-backup" class="w-4 h-4"></i>
+                    نسخة احتياطية JSON
+                </button>
+                <button onclick="switchView('public')" class="px-4 py-3 rounded-xl bg-white text-thimarBlue hover:bg-sky-50 font-bold text-xs sm:text-sm transition shadow-sm">
+                    معاينة الموقع
+                </button>
+            </div>
+        </div>
+
+        <!-- ملخص الخزينة السريع -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-3xl border border-emerald-200 bg-emerald-50/20 shadow-sm">
+                <span class="text-xs font-bold text-thimarGreen">التبرعات المعتمدة بالخزينة</span>
+                <p class="font-black text-2xl text-thimarGreen mt-1" id="adm-kpi-approved">0 ج.م</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold text-slate-500">المصروفات المنفذة</span>
+                <p class="font-black text-2xl text-slate-800 mt-1" id="adm-kpi-expenses">0 ج.م</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border-2 border-thimarBlue/30 bg-sky-50/40 shadow-sm">
+                <span class="text-xs font-extrabold text-thimarBlue">صافي الرصيد المتاح</span>
+                <p class="font-black text-2xl text-thimarBlue mt-1" id="adm-kpi-net">0 ج.م</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-amber-200 bg-amber-50/30 shadow-sm">
+                <span class="text-xs font-bold text-amber-800">عُهد وتبرعات قيد المراجعة</span>
+                <p class="font-black text-2xl text-amber-600 mt-1" id="adm-kpi-pending">0 ج.م</p>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar bg-white p-2 rounded-2xl border border-slate-200 shadow-sm mb-8">
+            <button onclick="switchAdminTab('custody')" id="tab-btn-custody" class="adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 bg-thimar-gradient text-white shadow-sm">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                1. مراجعة واعتماد العُهد
+                <span id="adm-pending-count" class="bg-white text-thimarBlue text-xs font-black px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchAdminTab('cases')" id="tab-btn-cases" class="adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i data-lucide="folder-heart" class="w-4 h-4"></i>
+                2. إدارة الحالات
+            </button>
+            <button onclick="switchAdminTab('expenses')" id="tab-btn-expenses" class="adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+                3. سجل المصروفات
+            </button>
+            <button onclick="switchAdminTab('team')" id="tab-btn-team" class="adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                4. الفريق والصلاحيات
+            </button>
+            <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                5. إعدادات التحويل والتواصل
+            </button>
+        </div>
+
+        <!-- التبويب 1: مراجعة واعتماد العُهد -->
+        <div id="adm-panel-custody" class="adm-panel bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <h3 class="font-black text-xl text-slate-900 mb-1">قائمة العُهد والتحويلات بانتظار الاعتماد</h3>
+            <p class="text-xs text-slate-500 mb-6">اعتماد المبلغ يضيفه لرصيد الخزينة ويخصمه من عجز الحالة مع تسجيل اسم المسؤول المعتمد</p>
+            <div id="adm-pending-list" class="space-y-4"></div>
+        </div>
+
+        <!-- التبويب 2: إدارة الحالات -->
+        <div id="adm-panel-cases" class="adm-panel hidden bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="font-black text-xl text-slate-900">إدارة حالات الطلاب</h3>
+                    <p class="text-xs text-slate-500 mt-1">إضافة حالات جديدة أو تعديلها أو التحكم في إظهارها وإخفائها عن العامة</p>
+                </div>
+                <button onclick="openCaseFormModal()" class="px-5 py-3 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 self-start sm:self-auto">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    إضافة حالة جديدة
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse min-w-[780px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs text-slate-400 bg-slate-50">
+                            <th class="p-3.5 font-bold rounded-tr-xl">الكود والعنوان</th>
+                            <th class="p-3.5 font-bold">التصنيف</th>
+                            <th class="p-3.5 font-bold">المطلوب</th>
+                            <th class="p-3.5 font-bold">المجموع المعتمد</th>
+                            <th class="p-3.5 font-bold">المتبقي</th>
+                            <th class="p-3.5 font-bold text-center">الظهور</th>
+                            <th class="p-3.5 font-bold rounded-tl-xl text-center">تحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adm-cases-table" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- التبويب 3: سجل المصروفات -->
+        <div id="adm-panel-expenses" class="adm-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm h-fit">
+                <h3 class="font-black text-lg text-slate-900 mb-2 flex items-center gap-2">
+                    <i data-lucide="minus-circle" class="w-5 h-5 text-rose-600"></i>
+                    تسجيل مصروف من الخزينة
+                </h3>
+                <p class="text-xs text-slate-500 mb-5">يُخصم المصروف مباشرة من صافي رصيد الخزينة المتاح.</p>
+                <form onsubmit="handleAddExpense(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">بيان الصرف *</label>
+                        <input type="text" id="exp-title" required placeholder="مثال: سداد إيجار سكن طلاب" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المبلغ المصروف (ج.م) *</label>
+                        <input type="number" id="exp-amount" min="1" required placeholder="أدخل المبلغ" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الحالة المرتبطة (اختياري)</label>
+                        <select id="exp-case-select" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المستلم / رقم الإيصال</label>
+                        <input type="text" id="exp-recipient" placeholder="مثال: صاحب السكن - إيصال 12" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                        اعتماد الصرف وخصمه من الخزينة
+                    </button>
+                </form>
+            </div>
+            <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-black text-lg text-slate-900 mb-5">سجل المصروفات المنفذة</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[520px]">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs text-slate-400">
+                                <th class="pb-3 font-bold">البيان</th>
+                                <th class="pb-3 font-bold">الحالة</th>
+                                <th class="pb-3 font-bold">المستلم</th>
+                                <th class="pb-3 font-bold">المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-expenses-table" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويب 4: إدارة الفريق والصلاحيات الهرمية -->
+        <div id="adm-panel-team" class="adm-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm h-fit space-y-6">
+                <div>
+                    <h3 class="font-black text-lg text-slate-900 mb-1 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-5 h-5 text-thimarBlue"></i>
+                        إضافة عضو جديد للفريق
+                    </h3>
+                    <p id="team-role-description" class="text-xs text-slate-500">اختر الصلاحية وأدخل بيانات الدخول للعضو الجديد</p>
+                </div>
+
+                <form onsubmit="handleAddUser(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الدور / الصلاحية *</label>
+                        <select id="new-user-role" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold text-thimarBlue focus:outline-none focus:border-thimarBlue"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+                        <input type="text" id="new-user-fullname" required placeholder="مثال: طارق عبد الله" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم للدخول *</label>
+                        <input type="text" id="new-user-username" required placeholder="مثال: طارق أو tarek" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور *</label>
+                        <input type="password" id="new-user-password" required placeholder="أدخل كلمة المرور" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm shadow-md transition">
+                        حفظ وإضافة العضو
+                    </button>
+                </form>
+
+                <!-- تغيير كلمة مرور المستخدم الحالي -->
+                <div class="pt-5 border-t border-slate-100">
+                    <h4 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-1.5">
+                        <i data-lucide="key-round" class="w-4 h-4 text-thimarGreen"></i>
+                        تغيير كلمة المرور الخاصة بك
+                    </h4>
+                    <form onsubmit="handleChangeMyPassword(event)" class="flex gap-2">
+                        <input type="password" id="my-new-password" required placeholder="كلمة المرور الجديدة" class="flex-1 p-3 rounded-xl border border-slate-200 bg-thimarBg text-xs focus:outline-none focus:border-thimarBlue">
+                        <button type="submit" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition whitespace-nowrap">
+                            تحديث
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-black text-lg text-slate-900 mb-1">أعضاء الفريق وصلاحياتهم</h3>
+                <p class="text-xs text-slate-500 mb-5">يُمنع حذف آخر مسؤول أساسي أو حذف حسابك الشخصي أثناء الجلسة</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs text-slate-400 bg-slate-50">
+                                <th class="p-3.5 font-bold rounded-tr-xl">الاسم</th>
+                                <th class="p-3.5 font-bold">اسم الدخول</th>
+                                <th class="p-3.5 font-bold">الصلاحية</th>
+                                <th class="p-3.5 font-bold">أُضيف بواسطة</th>
+                                <th class="p-3.5 font-bold rounded-tl-xl text-center">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-team-table" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويب 5: إعدادات التحويل والتواصل (قابلة للتعديل بالكامل من الواجهة) -->
+        <div id="adm-panel-settings" class="adm-panel hidden bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm max-w-3xl">
+            <h3 class="font-black text-xl text-slate-900 mb-1 flex items-center gap-2">
+                <i data-lucide="sliders" class="w-5 h-5 text-thimarBlue"></i>
+                إعدادات وسائل التحويل والتواصل للمتبرعين
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">أي بيانات تحفظها هنا تظهر فوراً للمتبرعين في نافذة التبرع دون الحاجة لتعديل الكود.</p>
+
+            <form onsubmit="handleSavePaymentSettings(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم محفظة فودافون كاش</label>
+                        <input type="text" id="set-vfcash" placeholder="أدخل رقم المحفظة المعتمد" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-mono focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">حساب أو رقم إنستا باي (InstaPay)</label>
+                        <input type="text" id="set-instapay" placeholder="أدخل عنوان IPA أو الرقم" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-mono focus:outline-none focus:border-thimarBlue">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب المبادرة (بصيغة دولية مثل 2010xxxxxxxx)</label>
+                    <input type="text" id="set-whatsapp" placeholder="2010..." class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-mono focus:outline-none focus:border-thimarBlue">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">إرشادات إضافية للمتبرع عند التحويل</label>
+                    <textarea id="set-instructions" rows="3" placeholder="مثال: يُرجى كتابة كود الحالة في ملاحظات التحويل أو إرسال صورة الإيصال عبر واتساب." class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue"></textarea>
+                </div>
+                <button type="submit" class="px-8 py-4 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    حفظ الإعدادات في قاعدة البيانات
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إضافة / تعديل حالة للمسؤولين -->
+    <!-- ===================================================================== -->
+    <div id="case-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto">
+            <div class="bg-thimar-gradient p-6 text-white flex justify-between items-center">
+                <h3 id="case-modal-heading" class="font-bold text-lg">إضافة حالة جديدة</h3>
+                <button onclick="closeCaseFormModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSaveCaseForm(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-case-id">
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">كود الحالة *</label>
+                        <input type="text" id="form-case-code" required placeholder="TH-104" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm font-mono font-bold focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الحالة *</label>
+                        <input type="text" id="form-case-title" required placeholder="عنوان مختصر للحالة" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف *</label>
+                        <select id="form-case-category" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                            <option value="إيجار سكن">إيجار سكن</option>
+                            <option value="إعاشة وغذاء">إعاشة وغذاء</option>
+                            <option value="علاج وحالات عاجلة">علاج وحالات عاجلة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المبلغ المطلوب (ج.م) *</label>
+                        <input type="number" id="form-case-target" min="50" required placeholder="5000" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">حالة الظهور</label>
+                    <select id="form-case-public" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold text-thimarBlue focus:outline-none focus:border-thimarBlue">
+                        <option value="true">ظاهرة للعامة في الصفحة الرئيسية</option>
+                        <option value="false">مخفية عن العامة (خاصة بالإدارة والمناديب)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">وصف الحالة *</label>
+                    <textarea id="form-case-desc" rows="3" required placeholder="تفاصيل الحالة دون ذكر أسماء شخصية..." class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm shadow-md transition">
+                    حفظ الحالة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة التبرع للمتبرعين (Donation Modal) -->
+    <!-- ===================================================================== -->
+    <div id="donation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto">
+            <div class="bg-thimar-gradient p-6 text-white flex justify-between items-start">
+                <div>
+                    <span id="don-modal-code" class="text-xs bg-white/20 px-2 py-0.5 rounded font-mono font-bold mb-1 inline-block">TH-000</span>
+                    <h3 id="don-modal-title" class="font-bold text-lg sm:text-xl leading-snug">عنوان الحالة</h3>
+                    <p class="text-xs text-white/95 mt-1">المتبقي لإغلاق الحالة: <strong id="don-modal-remaining" class="bg-white/20 px-2 py-0.5 rounded">0 ج.م</strong></p>
+                </div>
+                <button onclick="closeDonationModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- وسائل التحويل الديناميكية من Firebase -->
+                <div id="dynamic-payment-methods" class="space-y-3"></div>
+
+                <!-- زر واتساب مباشر لإرسال الإيصال (يظهر إذا تم ضبط رقم واتساب في الإعدادات) -->
+                <div id="dynamic-whatsapp-box" class="hidden">
+                    <a id="dynamic-whatsapp-link" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-thimarGreen border border-emerald-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        إرسال صورة الإيصال عبر واتساب المبادرة
+                    </a>
+                </div>
+
+                <!-- نموذج تسجيل التحويل للمراجعة -->
+                <form onsubmit="handlePublicDonation(event)" class="space-y-4 border-t border-slate-100 pt-4">
+                    <p class="text-xs font-bold text-slate-600">سجّل بيانات تحويلك ليتم مراجعته واعتماده في رصيد الحالة:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المبلغ المحوّل (ج.م) *</label>
+                            <input type="number" id="don-amount" min="10" required placeholder="مثال: 300" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم (اختياري)</label>
+                            <input type="text" id="don-name" placeholder="فاعل خير" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">وسيلة التحويل</label>
+                            <select id="don-method" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                                <option value="فودافون كاش">فودافون كاش</option>
+                                <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                                <option value="تحويل بنكي / أخرى">تحويل بنكي / أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">مرجع العملية / آخر 4 أرقام</label>
+                            <input type="text" id="don-ref" placeholder="اختياري" class="w-full p-3 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm sm:text-base shadow-lg shadow-thimarBlue/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        تأكيد تسجيل التبرع
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تسجيل الدخول النظيفة والآمنة (Clean Login Modal) -->
+    <!-- ===================================================================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-thimar-gradient p-6 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">بوابة المناديب والمسؤولين</h3>
+                        <p class="text-[11px] text-white/85">تسجيل الدخول المعتمد</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المستخدم</label>
+                        <input type="text" id="login-user-input" required autocomplete="username" placeholder="أدخل اسم المستخدم" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm font-bold focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور</label>
+                        <input type="password" id="login-pass-input" required autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full p-3.5 rounded-xl border border-slate-200 bg-thimarBg text-sm focus:outline-none focus:border-thimarBlue">
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-thimar-gradient bg-thimar-gradient-hover text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        دخول
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-slate-200/80 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-right">
+            <div class="flex items-center gap-2.5">
+                <span class="font-black text-lg text-thimar-gradient">مبادرة ثمار تكافل</span>
+                <span class="text-slate-300">|</span>
+                <span class="text-xs text-slate-500 font-bold">جامعة المنصورة</span>
+            </div>
+            <p class="text-xs text-slate-400">
+                منصة تكافلية لدعم الطلاب السودانيين بالمنصورة
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- منطق التطبيق وربط Firebase Modular SDK v10 -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // إعدادات مشروع Firebase الحقيقية لمبادرة ثمار تكافل
+        const firebaseConfig = {
+            apiKey: "AIzaSyCUVRIiQqqrFOsiVDbyrMg_Q4pHpcpPbMQ",
+            authDomain: "thimar-takaful.firebaseapp.com",
+            databaseURL: "https://thimar-takaful-default-rtdb.firebaseio.com",
+            projectId: "thimar-takaful",
+            storageBucket: "thimar-takaful.firebasestorage.app",
+            messagingSenderId: "344943145435",
+            appId: "1:344943145435:web:77ae2c17cf24607a21f7fe"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const rootRef = ref(db, 'thimar_takaful');
+        const connectedRef = ref(db, '.info/connected');
+
+        const SESSION_STORAGE_KEY = 'thimar_session_user_v5';
+        const LOCAL_CACHE_KEY = 'thimar_local_cache_v5';
+
+        // تهيئة أولية في حال كانت قاعدة البيانات فارغة تماماً (بدون أرقام هواتف شخصية في الكود)
+        const initialSeedData = {
+            users: [
+                {
+                    id: 'super_ayman',
+                    username: 'أيمن',
+                    password: 'Thimar@2026',
+                    fullName: 'أيمن',
+                    role: 'super_admin',
+                    addedBy: 'النظام'
+                }
+            ],
+            cases: [
+                {
+                    id: 101,
+                    code: 'TH-101',
+                    title: 'سداد إيجار سكن طلابي (حي الجامعة)',
+                    category: 'إيجار سكن',
+                    description: 'دعم سكن طلاب سودانيين متأثرين بانقطاع التحويلات لضمان استقرارهم الدراسي.',
+                    target: 8000,
+                    collected: 0,
+                    isPublic: true
+                }
+            ],
+            donations: [],
+            expenses: [],
+            settings: {
+                vfCash: '',
+                instaPay: '',
+                whatsapp: '',
+                instructions: 'يُرجى تسجيل بيانات التحويل بعد الإرسال ليتم اعتماده من أمين الخزينة.'
+            }
+        };
+
+        let state = loadLocalCache();
+        let currentUser = loadSessionUser();
+        let activeCategory = 'all';
+        let activeDonationCaseId = null;
+
+        function loadLocalCache() {
+            try {
+                const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(initialSeedData));
+        }
+
+        function saveLocalCache(data) {
+            try {
+                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadSessionUser() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return null;
+        }
+
+        function saveSessionUser(user) {
+            currentUser = user;
+            try {
+                if (user) sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
+                else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+            } catch (e) {}
+        }
+
+        function normalizeArabic(text) {
+            return (text || '')
+                .trim()
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي');
+        }
+
+        function updateCloudBadge(isOnline) {
+            const badge = document.getElementById('cloud-status-badge');
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (isOnline) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-thimarGreen border border-emerald-200 text-[11px] font-bold';
+                dot.className = 'w-2 h-2 rounded-full bg-thimarGreen';
+                text.innerText = 'متصل سحابياً';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+                text.innerText = 'وضع محلي مؤقت';
+            }
+        }
+
+        function persistState() {
+            saveLocalCache(state);
+            set(rootRef, state).catch((err) => {
+                console.error('Firebase write failed:', err);
+                showToast('تم الحفظ محلياً؛ تحقق من الاتصال بالمزامنة السحابية.', 'info');
+            });
+        }
+
+        // مراقبة الاتصال بـ Firebase
+        onValue(connectedRef, (snap) => {
+            updateCloudBadge(snap.val() === true);
+        });
+
+        // الاستماع للتحديثات اللحظية من Firebase
+        onValue(rootRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) {
+                set(rootRef, initialSeedData).catch(console.error);
+                return;
+            }
+
+            const usersList = Array.isArray(data.users) ? data.users : (data.users ? Object.values(data.users) : []);
+            const casesList = Array.isArray(data.cases) ? data.cases : (data.cases ? Object.values(data.cases) : []);
+            const donationsList = Array.isArray(data.donations) ? data.donations : (data.donations ? Object.values(data.donations) : []);
+            const expensesList = Array.isArray(data.expenses) ? data.expenses : (data.expenses ? Object.values(data.expenses) : []);
+            const settingsObj = data.settings || initialSeedData.settings;
+
+            // إذا لم يوجد أي مستخدم بعد، يتم إنشاء المسؤول الأساسي الأول (أيمن)
+            if (usersList.length === 0) {
+                usersList.push(initialSeedData.users[0]);
+                state = { users: usersList, cases: casesList, donations: donationsList, expenses: expensesList, settings: settingsObj };
+                persistState();
+                return;
+            }
+
+            state = {
+                users: usersList,
+                cases: casesList,
+                donations: donationsList,
+                expenses: expensesList,
+                settings: settingsObj
+            };
+
+            // تحديث بيانات الجلسة إن تغيرت
+            if (currentUser) {
+                const updatedSelf = state.users.find(u => u.id === currentUser.id);
+                if (!updatedSelf) {
+                    saveSessionUser(null);
+                    updateNavUI();
+                    switchView('public');
+                } else {
+                    saveSessionUser(updatedSelf);
+                }
+            }
+
+            saveLocalCache(state);
+            renderAll();
+        });
+
+        // =====================================================================
+        // التهيئة والعرض العام
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateNavUI();
+            renderAll();
+            if (currentUser) {
+                if (currentUser.role === 'super_admin' || currentUser.role === 'sub_admin') {
+                    switchView('admin');
+                } else if (currentUser.role === 'delegate') {
+                    switchView('delegate');
+                }
+            }
+        });
+
+        function renderAll() {
+            renderPublicView();
+            if (currentUser && currentUser.role === 'delegate') {
+                renderDelegateDashboard();
+            }
+            if (currentUser && (currentUser.role === 'super_admin' || currentUser.role === 'sub_admin')) {
+                renderAdminDashboard();
+            }
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 1. الواجهة العامة للمتبرعين
+        // =====================================================================
+        window.setCategoryFilter = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-thimar-gradient text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-filter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+            renderPublicView();
+        };
+
+        window.renderPublicView = function() {
+            const totalApproved = state.donations
+                .filter(d => d.status === 'approved')
+                .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+            const totalExpenses = state.expenses
+                .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+            const netTreasury = totalApproved - totalExpenses;
+            const publicCases = state.cases.filter(c => c.isPublic !== false);
+
+            document.getElementById('kpi-approved').innerText = totalApproved.toLocaleString('ar-EG');
+            document.getElementById('kpi-expenses').innerText = totalExpenses.toLocaleString('ar-EG');
+            document.getElementById('kpi-net').innerText = netTreasury.toLocaleString('ar-EG');
+            document.getElementById('kpi-active-cases').innerText = publicCases.length;
+
+            const query = (document.getElementById('public-search')?.value || '').trim().toLowerCase();
+            const filtered = publicCases.filter(c => {
+                const matchCat = activeCategory === 'all' || c.category === activeCategory;
+                const matchSearch = !query ||
+                    (c.title || '').toLowerCase().includes(query) ||
+                    (c.code || '').toLowerCase().includes(query) ||
+                    (c.description || '').toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            const grid = document.getElementById('public-cases-grid');
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200 text-slate-500 font-bold">لا توجد حالات مطروحة مطابقة للبحث حالياً.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const target = Number(item.target || 0);
+                const collected = Number(item.collected || 0);
+                const pct = target > 0 ? Math.min(100, Math.round((collected / target) * 100)) : 0;
+                const remaining = Math.max(0, target - collected);
+                const done = remaining === 0;
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">${item.code}</span>
+                                    <span class="text-xs font-bold text-thimarBlue bg-sky-50 px-3 py-1 rounded-lg border border-sky-100">${item.category}</span>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${done ? 'bg-emerald-50 text-thimarGreen' : 'bg-rose-50 text-rose-600'}">
+                                    ${done ? 'مكتملة ✓' : 'نشطة'}
+                                </span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-900 mb-2 leading-snug">${item.title}</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6">${item.description}</p>
+                        </div>
+
+                        <div>
+                            <div class="mb-4">
+                                <div class="flex justify-between text-xs font-bold mb-1.5">
+                                    <span class="text-thimarBlue">المُجمّع: ${collected.toLocaleString('ar-EG')} ج.م</span>
+                                    <span class="text-thimarGreen">${pct}%</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-thimar-gradient rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
+                                    <div>
+                                        <span class="text-slate-400 block">المبلغ المطلوب</span>
+                                        <strong class="text-slate-800">${target.toLocaleString('ar-EG')} ج.م</strong>
+                                    </div>
+                                    <div class="text-left">
+                                        <span class="text-slate-400 block">المتبقي</span>
+                                        <strong class="${done ? 'text-thimarGreen' : 'text-rose-600'}">${remaining.toLocaleString('ar-EG')} ج.م</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="openDonationModal(${item.id})" ${done ? 'disabled' : ''} 
+                                class="w-full py-3.5 rounded-2xl font-bold text-sm transition flex items-center justify-center gap-2 ${done ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-thimar-gradient bg-thimar-gradient-hover text-white shadow-sm active:scale-95'}">
+                                <i data-lucide="${done ? 'check-circle-2' : 'heart'}" class="w-4 h-4"></i>
+                                ${done ? 'تمت تغطية الحالة' : 'ساهم في هذه الحالة'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (window.lucide) window.lucide.createIcons();
+        };
+
+        // =====================================================================
+        // 2. نافذة التبرع للمتبرعين (تُقرأ إعدادات الدفع ديناميكياً من Firebase)
+        // =====================================================================
+        window.openDonationModal = function(caseId) {
+            const c = state.cases.find(x => x.id === caseId);
+            if (!c) return;
+            activeDonationCaseId = caseId;
+            const remaining = Math.max(0, Number(c.target || 0) - Number(c.collected || 0));
+
+            document.getElementById('don-modal-code').innerText = c.code;
+            document.getElementById('don-modal-title').innerText = c.title;
+            document.getElementById('don-modal-remaining').innerText = remaining.toLocaleString('ar-EG') + ' ج.م';
+
+            const methodsBox = document.getElementById('dynamic-payment-methods');
+            methodsBox.innerHTML = '';
+
+            const s = state.settings || {};
+            let hasAnyChannel = false;
+
+            if (s.vfCash && s.vfCash.trim() !== '') {
+                hasAnyChannel = true;
+                methodsBox.innerHTML += `
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-rose-800 block mb-1.5">التحويل عبر فودافون كاش:</span>
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-rose-100">
+                            <span class="font-mono font-extrabold text-base text-slate-800">${s.vfCash}</span>
+                            <button type="button" onclick="copyToClipboard('${s.vfCash}', 'تم نسخ رقم فودافون كاش')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (s.instaPay && s.instaPay.trim() !== '') {
+                hasAnyChannel = true;
+                methodsBox.innerHTML += `
+                    <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-purple-900 block mb-1.5">التحويل عبر إنستا باي (InstaPay):</span>
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-purple-100">
+                            <span class="font-mono font-bold text-sm text-slate-800">${s.instaPay}</span>
+                            <button type="button" onclick="copyToClipboard('${s.instaPay}', 'تم نسخ حساب إنستا باي')" class="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (!hasAnyChannel) {
+                methodsBox.innerHTML = `
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-xs text-thimarDark leading-relaxed">
+                        يمكنك التواصل مع أحد مناديب المبادرة المعتمدين لتسليم المساهمة أو انتظار تحديث أرقام المحافظ من الإدارة.
+                    </div>
+                `;
+            }
+
+            if (s.instructions && s.instructions.trim() !== '') {
+                methodsBox.innerHTML += `<p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/70">${s.instructions}</p>`;
+            }
+
+            const waBox = document.getElementById('dynamic-whatsapp-box');
+            const waLink = document.getElementById('dynamic-whatsapp-link');
+            if (s.whatsapp && s.whatsapp.trim() !== '') {
+                const cleanWa = s.whatsapp.replace(/[^0-9]/g, '');
+                const msg = encodeURIComponent(`السلام عليكم، أرغب في إرسال إيصال تبرع لمبادرة ثمار تكافل بخصوص الحالة [${c.code}] - ${c.title}`);
+                waLink.href = `https://wa.me/${cleanWa}?text=${msg}`;
+                waBox.classList.remove('hidden');
+            } else {
+                waBox.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('donation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) window.lucide.createIcons();
+        };
+
+        window.closeDonationModal = function() {
+            const modal = document.getElementById('donation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handlePublicDonation = function(e) {
+            e.preventDefault();
+            const amount = Number(document.getElementById('don-amount').value);
+            const donorName = document.getElementById('don-name').value.trim() || 'فاعل خير';
+            const method = document.getElementById('don-method').value;
+            const refCode = document.getElementById('don-ref').value.trim();
+
+            if (!amount || amount <= 0) return;
+
+            state.donations.unshift({
+                id: Date.now(),
+                caseId: activeDonationCaseId,
+                source: 'public',
+                submittedBy: refCode ? `${donorName} (${refCode})` : donorName,
+                amount: amount,
+                method: method,
+                note: 'تحويل مباشر عبر المنصة',
+                status: 'pending',
+                createdAt: new Date().toLocaleString('ar-EG')
+            });
+
+            e.target.reset();
+            closeDonationModal();
+            persistState();
+            renderAll();
+            showToast('جزاك الله خيراً! تم تسجيل بيانات تبرعك وسيتم اعتماده فور مراجعة الخزينة.', 'success');
+        };
+
+        // =====================================================================
+        // 3. تسجيل الدخول النظيف وإدارة الجلسة
+        // =====================================================================
+        window.handlePortalButtonClick = function() {
+            if (currentUser) {
+                if (currentUser.role === 'super_admin' || currentUser.role === 'sub_admin') {
+                    switchView('admin');
+                } else {
+                    switchView('delegate');
+                }
+            } else {
+                openLoginModal();
+            }
+        };
+
+        window.openLoginModal = function() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeLoginModal = function() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleLoginSubmit = function(e) {
+            e.preventDefault();
+            const rawUser = document.getElementById('login-user-input').value.trim();
+            const pass = document.getElementById('login-pass-input').value.trim();
+            const normInput = normalizeArabic(rawUser);
+
+            const foundUser = state.users.find(u => {
+                const normStored = normalizeArabic(u.username);
+                return normStored === normInput && u.password === pass;
+            });
+
+            if (!foundUser) {
+                showToast('بيانات الدخول غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.', 'info');
+                return;
+            }
+
+            saveSessionUser(foundUser);
+            updateNavUI();
+            e.target.reset();
+            closeLoginModal();
+
+            if (foundUser.role === 'super_admin' || foundUser.role === 'sub_admin') {
+                switchView('admin');
+            } else {
+                switchView('delegate');
+            }
+            showToast(`مرحباً بك، ${foundUser.fullName}`, 'success');
+        };
+
+        window.logoutUser = function() {
+            saveSessionUser(null);
+            updateNavUI();
+            switchView('public');
+            showToast('تم تسجيل الخروج بنجاح.', 'info');
+        };
+
+        function updateNavUI() {
+            const badge = document.getElementById('nav-user-badge');
+            const nameEl = document.getElementById('nav-user-name');
+            const logoutBtn = document.getElementById('nav-logout-btn');
+            const portalText = document.getElementById('nav-portal-text');
+
+            if (currentUser) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                nameEl.innerText = currentUser.username;
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.classList.add('flex');
+                portalText.innerText = 'لوحة التحكم';
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+                portalText.innerText = 'بوابة المناديب والمسؤولين';
+            }
+        }
+
+        window.switchView = function(view) {
+            document.getElementById('view-public').classList.add('hidden');
+            document.getElementById('view-delegate').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAll();
+        };
+
+        // =====================================================================
+        // 4. لوحة تحكم المندوب
+        // =====================================================================
+        function renderDelegateDashboard() {
+            if (!currentUser) return;
+            document.getElementById('del-header-name').innerText = currentUser.fullName;
+
+            const select = document.getElementById('del-case-select');
+            select.innerHTML = '';
+            state.cases.forEach(c => {
+                const vis = c.isPublic !== false ? 'عامة' : 'خاصة';
+                select.innerHTML += `<option value="${c.id}">[${c.code} - ${vis}] ${c.title}</option>`;
+            });
+
+            const myRecords = state.donations.filter(d => d.source === 'delegate' && d.userId === currentUser.id);
+            const totalSum = myRecords.filter(d => d.status !== 'rejected').reduce((s, d) => s + Number(d.amount || 0), 0);
+            const approvedSum = myRecords.filter(d => d.status === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
+            const pendingSum = myRecords.filter(d => d.status === 'pending').reduce((s, d) => s + Number(d.amount || 0), 0);
+
+            document.getElementById('del-kpi-total').innerText = totalSum.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('del-kpi-approved').innerText = approvedSum.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('del-kpi-pending').innerText = pendingSum.toLocaleString('ar-EG') + ' ج.م';
+
+            const tbody = document.getElementById('del-records-table');
+            tbody.innerHTML = '';
+            if (myRecords.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">لا توجد تحصيلات مسجلة باسمك حتى الآن</td></tr>`;
+                return;
+            }
+
+            myRecords.forEach(rec => {
+                const cObj = state.cases.find(c => c.id === rec.caseId);
+                let badge = '';
+                if (rec.status === 'approved') {
+                    badge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-thimarGreen font-bold text-xs">معتمد بالخزينة ✓</span>`;
+                } else if (rec.status === 'pending') {
+                    badge = `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-bold text-xs">عهدة قيد المراجعة</span>`;
+                } else {
+                    badge = `<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-xs">مرفوض</span>`;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-3.5 font-bold text-slate-800">${cObj ? `[${cObj.code}] ${cObj.title}` : 'حالة'}</td>
+                        <td class="py-3.5 font-black text-thimarBlue">${Number(rec.amount).toLocaleString('ar-EG')} ج.م</td>
+                        <td class="py-3.5 text-xs text-slate-500">${rec.method}</td>
+                        <td class="py-3.5">${badge}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        window.handleDelegateDonationSubmit = function(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const caseId = Number(document.getElementById('del-case-select').value);
+            const amount = Number(document.getElementById('del-amount').value);
+            const method = document.getElementById('del-method').value;
+            const note = document.getElementById('del-note').value.trim();
+
+            if (!amount || amount <= 0) return;
+
+            state.donations.unshift({
+                id: Date.now(),
+                caseId: caseId,
+                source: 'delegate',
+                userId: currentUser.id,
+                submittedBy: currentUser.fullName,
+                amount: amount,
+                method: method,
+                note: note || 'تحصيل ميداني',
+                status: 'pending',
+                createdAt: new Date().toLocaleString('ar-EG')
+            });
+
+            e.target.reset();
+            persistState();
+            renderAll();
+            showToast('تم قيد المبلغ في عهدتك بنجاح بانتظار اعتماد المسؤول.', 'success');
+        };
+
+        // =====================================================================
+        // 5. لوحة تحكم المسؤولين والصلاحيات الهرمية
+        // =====================================================================
+        window.switchAdminTab = function(tabName) {
+            document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`adm-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+                btn.className = 'adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 text-slate-600 hover:bg-slate-100';
+            });
+            const active = document.getElementById(`tab-btn-${tabName}`);
+            active.className = 'adm-tab-btn px-4 py-3 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 bg-thimar-gradient text-white shadow-sm';
+        };
+
+        function renderAdminDashboard() {
+            if (!currentUser) return;
+            const isSuper = currentUser.role === 'super_admin';
+
+            document.getElementById('admin-role-badge').innerText = isSuper ? 'مسؤول أساسي' : 'مسؤول فرعي';
+            document.getElementById('admin-greeting').innerText = `مرحباً، ${currentUser.fullName}`;
+
+            // المؤشرات المالية
+            const totalApproved = state.donations.filter(d => d.status === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
+            const totalExpenses = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            const netBalance = totalApproved - totalExpenses;
+            const pendingList = state.donations.filter(d => d.status === 'pending');
+            const totalPending = pendingList.reduce((s, d) => s + Number(d.amount || 0), 0);
+
+            document.getElementById('adm-kpi-approved').innerText = totalApproved.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('adm-kpi-expenses').innerText = totalExpenses.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('adm-kpi-net').innerText = netBalance.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('adm-kpi-pending').innerText = totalPending.toLocaleString('ar-EG') + ' ج.م';
+            document.getElementById('adm-pending-count').innerText = pendingList.length;
+
+            // التبويب 1: العُهد المعلقة
+            const pendingContainer = document.getElementById('adm-pending-list');
+            pendingContainer.innerHTML = '';
+            if (pendingList.length === 0) {
+                pendingContainer.innerHTML = `<div class="p-8 text-center bg-thimarBg rounded-2xl text-slate-500 font-bold text-sm">لا توجد عُهد أو تبرعات معلقة بانتظار المراجعة حالياً.</div>`;
+            } else {
+                pendingList.forEach(item => {
+                    const cObj = state.cases.find(c => c.id === item.caseId);
+                    const typeTag = item.source === 'delegate'
+                        ? `<span class="text-[11px] bg-sky-100 text-thimarBlue font-bold px-2.5 py-0.5 rounded">عهدة مندوب</span>`
+                        : `<span class="text-[11px] bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded">تحويل متبرع</span>`;
+
+                    pendingContainer.innerHTML += `
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-thimarBg/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    ${typeTag}
+                                    <span class="font-extrabold text-slate-900 text-sm">${item.submittedBy}</span>
+                                    <span class="text-xs text-slate-400">• ${item.method}</span>
+                                </div>
+                                <p class="text-xs text-slate-600">الحالة: <strong>${cObj ? `[${cObj.code}] ${cObj.title}` : 'عام'}</strong></p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">${item.note || ''} ${item.createdAt ? '• ' + item.createdAt : ''}</p>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-3 sm:pt-0">
+                                <span class="font-black text-lg text-thimarBlue ml-2">${Number(item.amount).toLocaleString('ar-EG')} ج.م</span>
+                                <button onclick="approveDonation(${item.id})" class="px-3.5 py-2.5 rounded-xl bg-thimarGreen hover:bg-emerald-600 text-white font-bold text-xs transition flex items-center gap-1 shadow-sm">
+                                    <i data-lucide="check" class="w-4 h-4"></i> اعتماد للخزينة
+                                </button>
+                                <button onclick="rejectDonation(${item.id})" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition">
+                                    رفض
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // التبويب 2: جدول الحالات
+            const casesTbody = document.getElementById('adm-cases-table');
+            casesTbody.innerHTML = '';
+            state.cases.forEach(c => {
+                const target = Number(c.target || 0);
+                const collected = Number(c.collected || 0);
+                const rem = Math.max(0, target - collected);
+                const isPub = c.isPublic !== false;
+
+                casesTbody.innerHTML += `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="p-3.5">
+                            <span class="font-mono text-xs font-bold text-thimarBlue bg-sky-50 px-2 py-0.5 rounded ml-1.5">${c.code}</span>
+                            <span class="font-bold text-slate-900">${c.title}</span>
+                        </td>
+                        <td class="p-3.5 text-xs font-bold text-slate-500">${c.category}</td>
+                        <td class="p-3.5 font-bold text-slate-700">${target.toLocaleString('ar-EG')} ج.م</td>
+                        <td class="p-3.5 font-bold text-thimarGreen">${collected.toLocaleString('ar-EG')} ج.م</td>
+                        <td class="p-3.5 font-extrabold ${rem === 0 ? 'text-slate-400' : 'text-rose-600'}">${rem.toLocaleString('ar-EG')} ج.م</td>
+                        <td class="p-3.5 text-center">
+                            <button onclick="toggleCasePublic(${c.id})" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border ${isPub ? 'bg-sky-50 text-thimarBlue border-sky-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">
+                                <i data-lucide="${isPub ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i>
+                                ${isPub ? 'ظاهرة' : 'مخفية'}
+                            </button>
+                        </td>
+                        <td class="p-3.5 text-center">
+                            <div class="flex items-center justify-center gap-1">
+                                <button onclick="openCaseFormModal(${c.id})" title="تعديل" class="p-2 rounded-lg text-slate-500 hover:text-thimarBlue hover:bg-sky-50 transition">
+                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteCaseItem(${c.id})" title="حذف" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // التبويب 3: المصروفات
+            const expCaseSelect = document.getElementById('exp-case-select');
+            expCaseSelect.innerHTML = `<option value="">مصروف عام للمبادرة</option>`;
+            state.cases.forEach(c => {
+                expCaseSelect.innerHTML += `<option value="${c.id}">[${c.code}] ${c.title}</option>`;
+            });
+
+            const expTbody = document.getElementById('adm-expenses-table');
+            expTbody.innerHTML = '';
+            if (state.expenses.length === 0) {
+                expTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">لا توجد مصروفات مسجلة حتى الآن</td></tr>`;
+            } else {
+                state.expenses.forEach(exp => {
+                    const cObj = state.cases.find(c => c.id === exp.caseId);
+                    expTbody.innerHTML += `
+                        <tr>
+                            <td class="py-3.5 font-bold text-slate-800">${exp.title}</td>
+                            <td class="py-3.5 text-xs text-slate-500">${cObj ? `[${cObj.code}]` : 'عام'}</td>
+                            <td class="py-3.5 text-xs text-slate-500">${exp.recipient || '-'}</td>
+                            <td class="py-3.5 font-extrabold text-rose-600">${Number(exp.amount).toLocaleString('ar-EG')} ج.م</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // التبويب 4: الفريق والصلاحيات (المسؤول الأساسي يضيف مسؤول أساسي + فرعي + مندوب)
+            const roleSelect = document.getElementById('new-user-role');
+            const roleDesc = document.getElementById('team-role-description');
+            if (isSuper) {
+                roleSelect.innerHTML = `
+                    <option value="super_admin">مسؤول أساسي (صلاحيات كاملة لإدارة المسؤولين والمناديب)</option>
+                    <option value="sub_admin">مسؤول فرعي (يضيف مناديب ويدير الحالات والعُهد)</option>
+                    <option value="delegate">مندوب (يسجل التحصيلات في عهدته)</option>
+                `;
+                roleDesc.innerText = 'بصفتك مسؤولاً أساسياً، يمكنك إضافة مسؤول أساسي مثلك أو مسؤول فرعي أو مندوب.';
+            } else {
+                roleSelect.innerHTML = `
+                    <option value="delegate">مندوب (يسجل التحصيلات في عهدته)</option>
+                `;
+                roleDesc.innerText = 'بصفتك مسؤولاً فرعياً، يمكنك إضافة مناديب جدد للمبادرة.';
+            }
+
+            const superAdminsCount = state.users.filter(u => u.role === 'super_admin').length;
+            const teamTbody = document.getElementById('adm-team-table');
+            teamTbody.innerHTML = '';
+
+            state.users.forEach(u => {
+                let rBadge = '';
+                if (u.role === 'super_admin') {
+                    rBadge = `<span class="px-2.5 py-1 rounded-lg bg-sky-100 text-thimarBlue font-bold text-xs">مسؤول أساسي</span>`;
+                } else if (u.role === 'sub_admin') {
+                    rBadge = `<span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-bold text-xs">مسؤول فرعي</span>`;
+                } else {
+                    rBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-thimarGreen font-bold text-xs">مندوب</span>`;
+                }
+
+                // حماية: لا يمكن حذف النفس، ولا يمكن حذف آخر مسؤول أساسي متبقٍ، والمسؤول الفرعي يحذف المناديب فقط
+                const isSelf = u.id === currentUser.id;
+                const isLastSuper = u.role === 'super_admin' && superAdminsCount <= 1;
+                const canDelete = !isSelf && !isLastSuper && (isSuper || u.role === 'delegate');
+
+                teamTbody.innerHTML += `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="p-3.5 font-bold text-slate-900">${u.fullName} ${isSelf ? '<span class="text-[10px] text-thimarBlue">(أنت)</span>' : ''}</td>
+                        <td class="p-3.5 font-mono text-xs font-bold text-slate-600">${u.username}</td>
+                        <td class="p-3.5">${rBadge}</td>
+                        <td class="p-3.5 text-xs text-slate-500">${u.addedBy || '-'}</td>
+                        <td class="p-3.5 text-center">
+                            ${canDelete ? `
+                                <button onclick="deleteTeamUser('${u.id}')" title="حذف العضو" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : `<span class="text-[11px] text-slate-300 font-bold">محمي</span>`}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // التبويب 5: تعبئة نموذج إعدادات التحويل والتواصل بالقيم المحفوظة في Firebase
+            const s = state.settings || {};
+            document.getElementById('set-vfcash').value = s.vfCash || '';
+            document.getElementById('set-instapay').value = s.instaPay || '';
+            document.getElementById('set-whatsapp').value = s.whatsapp || '';
+            document.getElementById('set-instructions').value = s.instructions || '';
+        }
+
+        // اعتماد / رفض العهدة
+        window.approveDonation = function(donationId) {
+            const don = state.donations.find(d => d.id === donationId);
+            if (!don || don.status === 'approved') return;
+
+            don.status = 'approved';
+            don.approvedBy = currentUser ? currentUser.username : 'الإدارة';
+            don.approvedAt = new Date().toLocaleString('ar-EG');
+
+            const cObj = state.cases.find(c => c.id === don.caseId);
+            if (cObj) {
+                cObj.collected = Number(cObj.collected || 0) + Number(don.amount || 0);
+            }
+
+            persistState();
+            renderAll();
+            showToast(`تم اعتماد ${Number(don.amount).toLocaleString('ar-EG')} ج.م وإضافتها للخزينة.`, 'success');
+        };
+
+        window.rejectDonation = function(donationId) {
+            const don = state.donations.find(d => d.id === donationId);
+            if (!don) return;
+            don.status = 'rejected';
+            don.rejectedBy = currentUser ? currentUser.username : 'الإدارة';
+            persistState();
+            renderAll();
+            showToast('تم رفض العملية وإزالتها من العُهد المعلقة.', 'info');
+        };
+
+        // إدارة الحالات (إضافة / تعديل / إظهار-إخفاء / حذف)
+        window.openCaseFormModal = function(caseId = null) {
+            const modal = document.getElementById('case-form-modal');
+            const heading = document.getElementById('case-modal-heading');
+            if (caseId) {
+                const c = state.cases.find(x => x.id === caseId);
+                if (!c) return;
+                heading.innerText = `تعديل الحالة [${c.code}]`;
+                document.getElementById('edit-case-id').value = c.id;
+                document.getElementById('form-case-code').value = c.code;
+                document.getElementById('form-case-title').value = c.title;
+                document.getElementById('form-case-category').value = c.category;
+                document.getElementById('form-case-target').value = c.target;
+                document.getElementById('form-case-public').value = c.isPublic !== false ? 'true' : 'false';
+                document.getElementById('form-case-desc').value = c.description;
+            } else {
+                heading.innerText = 'إضافة حالة جديدة';
+                document.getElementById('edit-case-id').value = '';
+                document.getElementById('form-case-code').value = `TH-${101 + state.cases.length}`;
+                document.getElementById('form-case-title').value = '';
+                document.getElementById('form-case-category').value = 'إيجار سكن';
+                document.getElementById('form-case-target').value = '';
+                document.getElementById('form-case-public').value = 'true';
+                document.getElementById('form-case-desc').value = '';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCaseFormModal = function() {
+            const modal = document.getElementById('case-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleSaveCaseForm = function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-case-id').value;
+            const code = document.getElementById('form-case-code').value.trim();
+            const title = document.getElementById('form-case-title').value.trim();
+            const category = document.getElementById('form-case-category').value;
+            const target = Number(document.getElementById('form-case-target').value);
+            const isPublic = document.getElementById('form-case-public').value === 'true';
+            const description = document.getElementById('form-case-desc').value.trim();
+
+            if (editId) {
+                const c = state.cases.find(x => x.id === Number(editId));
+                if (c) {
+                    c.code = code;
+                    c.title = title;
+                    c.category = category;
+                    c.target = target;
+                    c.isPublic = isPublic;
+                    c.description = description;
+                }
+                showToast('تم تحديث بيانات الحالة بنجاح.', 'success');
+            } else {
+                state.cases.unshift({
+                    id: Date.now(),
+                    code,
+                    title,
+                    category,
+                    target,
+                    collected: 0,
+                    isPublic,
+                    description
+                });
+                showToast('تمت إضافة الحالة الجديدة بنجاح.', 'success');
+            }
+
+            closeCaseFormModal();
+            persistState();
+            renderAll();
+        };
+
+        window.toggleCasePublic = function(caseId) {
+            const c = state.cases.find(x => x.id === caseId);
+            if (!c) return;
+            c.isPublic = c.isPublic === false ? true : false;
+            persistState();
+            renderAll();
+            showToast(c.isPublic ? 'تم إظهار الحالة للعامة.' : 'تم إخفاء الحالة عن العامة.', 'info');
+        };
+
+        window.deleteCaseItem = function(caseId) {
+            state.cases = state.cases.filter(x => x.id !== caseId);
+            persistState();
+            renderAll();
+            showToast('تم حذف الحالة.', 'info');
+        };
+
+        // المصروفات
+        window.handleAddExpense = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('exp-title').value.trim();
+            const amount = Number(document.getElementById('exp-amount').value);
+            const caseIdVal = document.getElementById('exp-case-select').value;
+            const recipient = document.getElementById('exp-recipient').value.trim();
+
+            if (!title || !amount || amount <= 0) return;
+
+            state.expenses.unshift({
+                id: Date.now(),
+                title,
+                amount,
+                caseId: caseIdVal ? Number(caseIdVal) : null,
+                recipient: recipient || 'إيصال داخلي',
+                recordedBy: currentUser ? currentUser.username : 'الإدارة',
+                createdAt: new Date().toLocaleString('ar-EG')
+            });
+
+            e.target.reset();
+            persistState();
+            renderAll();
+            showToast('تم تسجيل المصروف وخصمه من رصيد الخزينة.', 'success');
+        };
+
+        // إدارة المستخدمين والصلاحيات
+        window.handleAddUser = function(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const isSuper = currentUser.role === 'super_admin';
+            const role = document.getElementById('new-user-role').value;
+            const fullName = document.getElementById('new-user-fullname').value.trim();
+            const username = document.getElementById('new-user-username').value.trim();
+            const password = document.getElementById('new-user-password').value.trim();
+
+            if (!isSuper && role !== 'delegate') {
+                showToast('المسؤول الفرعي يمكنه إضافة مناديب فقط.', 'info');
+                return;
+            }
+
+            const normNew = normalizeArabic(username);
+            if (state.users.some(u => normalizeArabic(u.username) === normNew)) {
+                showToast('اسم المستخدم مسجل مسبقاً، اختر اسماً آخر.', 'info');
+                return;
+            }
+
+            state.users.push({
+                id: 'usr_' + Date.now(),
+                username,
+                password,
+                fullName,
+                role,
+                addedBy: currentUser.username
+            });
+
+            e.target.reset();
+            persistState();
+            renderAll();
+            showToast(`تمت إضافة (${fullName}) بنجاح.`, 'success');
+        };
+
+        window.deleteTeamUser = function(userId) {
+            if (!currentUser) return;
+            const target = state.users.find(u => u.id === userId);
+            if (!target) return;
+
+            const superCount = state.users.filter(u => u.role === 'super_admin').length;
+            if (target.id === currentUser.id) {
+                showToast('لا يمكنك حذف حسابك الشخصي أثناء تسجيل الدخول.', 'info');
+                return;
+            }
+            if (target.role === 'super_admin' && superCount <= 1) {
+                showToast('لا يمكن حذف آخر مسؤول أساسي في النظام.', 'info');
+                return;
+            }
+            if (currentUser.role !== 'super_admin' && target.role !== 'delegate') {
+                showToast('لا تملك صلاحية حذف هذا العضو.', 'info');
+                return;
+            }
+
+            state.users = state.users.filter(u => u.id !== userId);
+            persistState();
+            renderAll();
+            showToast(`تم حذف العضو (${target.fullName}).`, 'info');
+        };
+
+        window.handleChangeMyPassword = function(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const newPass = document.getElementById('my-new-password').value.trim();
+            if (newPass.length < 4) {
+                showToast('كلمة المرور يجب ألا تقل عن 4 أحرف أو أرقام.', 'info');
+                return;
+            }
+
+            const me = state.users.find(u => u.id === currentUser.id);
+            if (me) {
+                me.password = newPass;
+                saveSessionUser(me);
+                persistState();
+                e.target.reset();
+                showToast('تم تحديث كلمة المرور الخاصة بك بنجاح.', 'success');
+            }
+        };
+
+        // حفظ إعدادات التحويل والتواصل
+        window.handleSavePaymentSettings = function(e) {
+            e.preventDefault();
+            state.settings = {
+                vfCash: document.getElementById('set-vfcash').value.trim(),
+                instaPay: document.getElementById('set-instapay').value.trim(),
+                whatsapp: document.getElementById('set-whatsapp').value.trim(),
+                instructions: document.getElementById('set-instructions').value.trim()
+            };
+            persistState();
+            renderAll();
+            showToast('تم حفظ إعدادات التحويل والتواصل في قاعدة البيانات بنجاح.', 'success');
+        };
+
+        // =====================================================================
+        // 6. التصدير والنسخ الاحتياطي والأدوات المساعدة
+        // =====================================================================
+        window.exportFullCSVReport = function() {
+            let csv = "\uFEFF"; // BOM لدعم اللغة العربية في Excel
+            csv += "=== التقرير المالي الشامل - مبادرة ثمار تكافل ===\n\n";
+            
+            csv += "--- أولاً: الحالات ---\n";
+            csv += "الكود,العنوان,التصنيف,الظهور,المطلوب,المعتمد,المتبقي\n";
+            state.cases.forEach(c => {
+                const rem = Math.max(0, Number(c.target || 0) - Number(c.collected || 0));
+                csv += `"${c.code}","${c.title}","${c.category}","${c.isPublic !== false ? 'عامة' : 'مخفية'}",${c.target},${c.collected},${rem}\n`;
+            });
+
+            csv += "\n--- ثانياً: التبرعات والعُهد ---\n";
+            csv += "المُدخل / المتبرع,المصدر,المبلغ,الوسيلة,الحالة المحاسبية,اعتماد بواسطة,التاريخ\n";
+            state.donations.forEach(d => {
+                const st = d.status === 'approved' ? 'معتمد' : (d.status === 'pending' ? 'معلق' : 'مرفوض');
+                csv += `"${d.submittedBy}","${d.source === 'delegate' ? 'مندوب' : 'متبرع مباشر'}",${d.amount},"${d.method}","${st}","${d.approvedBy || '-'}","${d.createdAt || '-'}"\n`;
+            });
+
+            csv += "\n--- ثالثاً: المصروفات ---\n";
+            csv += "بيان الصرف,المبلغ,المستلم,سُجل بواسطة,التاريخ\n";
+            state.expenses.forEach(e => {
+                csv += `"${e.title}",${e.amount},"${e.recipient || '-'}","${e.recordedBy || '-'}","${e.createdAt || '-'}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `تقرير_ثمار_تكافل_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('تم تصدير التقرير المالي (CSV) بنجاح.', 'success');
+        };
+
+        window.downloadJSONBackup = function() {
+            const backupPayload = {
+                exportedAt: new Date().toISOString(),
+                initiative: 'مبادرة ثمار تكافل',
+                data: state
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `نسخة_احتياطية_ثمار_تكافل_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('تم تحميل النسخة الاحتياطية (JSON) بنجاح.', 'success');
+        };
+
+        window.copyToClipboard = function(text, msg) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            el.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(msg, 'success');
+        };
+
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const style = type === 'success' ? 'bg-thimar-gradient text-white' : 'bg-slate-800 text-white';
+            toast.className = `${style} px-5 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-5 h-5 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            if (window.lucide) window.lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+    </script>
+</body>
+</html>
