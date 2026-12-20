@@ -808,9 +808,17 @@
 
     function parseArabicOrIsoDate(val) {
       if (!val) return null;
-      const norm = String(val).replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+      if (typeof val === 'number') {
+        const d = new Date(val > 1e12 ? val : val * 1000);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      const norm = String(val).trim().replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
       if (/^\d{4}-\d{2}-\d{2}/.test(norm)) {
-        const d = new Date(norm.slice(0, 10) + 'T00:00:00');
+        const d = new Date(norm.slice(0, 10) + 'T12:00:00');
+        return isNaN(d.getTime()) ? null : d;
+      }
+      if (/^\d{4}-\d{2}$/.test(norm)) {
+        const d = new Date(norm + '-15T12:00:00');
         return isNaN(d.getTime()) ? null : d;
       }
       const m = norm.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
@@ -818,10 +826,11 @@
         const p1 = Number(m[1]), p2 = Number(m[2]), yr = Number(m[3]);
         const day = p1 > 12 ? p1 : (p2 > 12 ? p2 : p1);
         const month = p1 > 12 ? p2 : (p2 > 12 ? p1 : p2);
-        const d = new Date(yr, month - 1, day);
+        const d = new Date(yr, month - 1, day, 12, 0, 0);
         return isNaN(d.getTime()) ? null : d;
       }
-      return null;
+      const parsed = new Date(norm);
+      return isNaN(parsed.getTime()) ? null : parsed;
     }
 
     function hydrateBundle(bundle, isLive) {
@@ -1306,41 +1315,54 @@
     function matchesDateFilter(dateStr, monthVal, fromD, toD) {
       if (!monthVal && !fromD && !toD) return true;
       const dt = parseArabicOrIsoDate(dateStr);
-      if (!dt) return false;
+      if (!dt) return true;
       if (monthVal) {
         const [yr, mo] = monthVal.split('-').map(Number);
         if (dt.getFullYear() !== yr || (dt.getMonth() + 1) !== mo) return false;
       }
-      if (fromD && dt < fromD) return false;
-      if (toD && dt > toD) return false;
+      if (fromD) {
+        const fStart = new Date(fromD.getFullYear(), fromD.getMonth(), fromD.getDate(), 0, 0, 0);
+        if (dt < fStart) return false;
+      }
+      if (toD) {
+        const tEnd = new Date(toD.getFullYear(), toD.getMonth(), toD.getDate(), 23, 59, 59);
+        if (dt > tEnd) return false;
+      }
       return true;
     }
 
     function normalizeRecordDate(rec) {
-      if (!rec) return '';
-      if (rec.createdAt) return rec.createdAt;
-      if (rec.approvedAt) return rec.approvedAt;
-      if (typeof rec.timestamp === 'number') return new Date(rec.timestamp).toISOString().slice(0, 10);
+      if (!rec || typeof rec !== 'object') return '';
+      const candidates = [rec.createdAt, rec.approvedAt, rec.date, rec.updatedAt, rec.timestamp];
+      for (const c of candidates) {
+        if (c !== undefined && c !== null && String(c).trim() !== '') {
+          const dt = parseArabicOrIsoDate(c);
+          if (dt) return dt.toISOString().slice(0, 10);
+        }
+      }
       const idMatch = String(rec.id || '').match(/(\d{13})/);
       if (idMatch) return new Date(Number(idMatch[1])).toISOString().slice(0, 10);
       return '';
     }
 
     function getFilteredReportData() {
-      const monthVal = document.getElementById('repMonth')?.value || '';
+      const monthVal = (document.getElementById('repMonth')?.value || '').trim();
       const fac = document.getElementById('repFaculty')?.value || 'all';
-      const fromVal = document.getElementById('repFromDate')?.value || '';
-      const toVal = document.getElementById('repToDate')?.value || '';
+      const fromVal = (document.getElementById('repFromDate')?.value || '').trim();
+      const toVal = (document.getElementById('repToDate')?.value || '').trim();
       const st = document.getElementById('repStatus')?.value || 'all';
       const fromD = fromVal ? new Date(fromVal + 'T00:00:00') : null;
       const toD = toVal ? new Date(toVal + 'T23:59:59') : null;
       const hasDateFilter = Boolean(monthVal || fromVal || toVal);
 
-      const rows = Object.values(state.donations || {}).filter(d => {
+      const allDonations = Object.values(state.donations || {});
+      const rows = allDonations.filter(d => {
+        if (!d || typeof d !== 'object') return false;
         const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
-        const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name);
+        const df = String(d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '').trim();
         if (fac !== 'all' && df !== fac) return false;
-        if (st !== 'all' && (d.status || 'pending') !== st) return false;
+        const dStatus = String(d.status || 'pending').toLowerCase();
+        if (st !== 'all' && dStatus !== st) return false;
         if (!hasDateFilter) return true;
         const rawDate = normalizeRecordDate(d);
         if (!rawDate) return true;
@@ -1348,6 +1370,7 @@
       });
 
       const expensesFiltered = Object.values(state.expenses || {}).filter(ex => {
+        if (!ex || typeof ex !== 'object') return false;
         if (fac !== 'all') return false;
         if (!hasDateFilter) return true;
         const rawDate = normalizeRecordDate(ex);
@@ -1355,9 +1378,9 @@
         return matchesDateFilter(rawDate, monthVal, fromD, toD);
       });
 
-      const collected = rows.filter(d => d.status === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
+      const collected = rows.filter(d => String(d.status || '').toLowerCase() === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
       const delivered = expensesFiltered.reduce((s, e) => s + Number(e.amount || 0), 0);
-      return { monthVal, fac, fromVal, toVal, st, rows, collected, delivered, diff: collected - delivered };
+      return { monthVal, fac, fromVal, toVal, st, rows, collected, delivered, diff: collected - delivered, totalAll: allDonations.length };
     }
 
     function renderFilteredReport() {
@@ -1371,17 +1394,17 @@
 
       const tbody = document.getElementById('reportTableBody');
       if (tbody) {
-        const totalDonations = Object.keys(state.donations || {}).length;
-        const emptyMsg = totalDonations === 0
+        const emptyMsg = m.totalAll === 0
           ? 'لا توجد عُهد أو تبرعات مسجلة في قاعدة البيانات حالياً.'
-          : 'لا توجد سجلات تطابق الفلتر المحدد — جرّب «إعادة ضبط الفلاتر (عرض الكل)».';
+          : `لا توجد سجلات تطابق الفلتر المحدد (إجمالي السجلات في القاعدة: ${m.totalAll}) — اضغط «إعادة ضبط الفلاتر (عرض الكل)».`;
         tbody.innerHTML = m.rows.length ? m.rows.map(d => {
           const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
           const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '—';
-          const ok = d.status === 'approved';
+          const ok = String(d.status || '').toLowerCase() === 'approved';
           const dtLabel = normalizeRecordDate(d) || '—';
+          const sourceLabel = d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : '—');
           return `<tr>
-            <td class="py-2.5 px-3 font-bold">${d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : '—')}</td>
+            <td class="py-2.5 px-3 font-bold">${sourceLabel}</td>
             <td class="py-2.5 px-3 text-xs">${df}</td>
             <td class="py-2.5 px-3">${d.note || '—'}</td>
             <td class="py-2.5 px-3 text-xs">${d.method || '—'}</td>
