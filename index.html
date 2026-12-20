@@ -114,7 +114,7 @@
       </div>
     </section>
 
-    <!-- صفحة 1: الرئيسية (نبذة بسيطة + زر قراءة المزيد + ملخص الفترات + الحالات) -->
+    <!-- صفحة 1: الرئيسية -->
     <section id="page-home" class="app-page space-y-6">
       <div class="bg-gradient-to-l from-brand-800 via-brand-700 to-emerald-700 text-white rounded-3xl p-6 sm:p-8 space-y-4">
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">«خيرُ ما يُزرَع، ما كان لله ونبت في الناس»</span>
@@ -144,7 +144,7 @@
         <div id="periodsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- الحالات المفتوحة -->
+      <!-- الحالات العامة -->
       <div class="space-y-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3">
           <input id="caseSearch" oninput="renderCases()" type="text" placeholder="ابحث في الحالات..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
@@ -158,7 +158,7 @@
       </div>
     </section>
 
-    <!-- صفحة 2: عن المبادرة (النبذة التعريفية الكاملة) -->
+    <!-- صفحة 2: عن المبادرة -->
     <section id="page-about" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -226,9 +226,8 @@
       </div>
     </section>
 
-    <!-- صفحة 5: لوحة التحكم (للفريق والمسؤولين فقط) -->
+    <!-- صفحة 5: لوحة التحكم -->
     <section id="page-dashboard" class="app-page hidden space-y-5">
-      <!-- بطاقات الخزينة الداخلية (تظهر داخل لوحة التحكم فقط) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
           <p class="text-xs text-slate-500 font-semibold">عُهد معتمدة</p>
@@ -260,7 +259,6 @@
         </div>
       </div>
 
-      <!-- تبويبات لوحة التحكم -->
       <div class="flex flex-wrap gap-2">
         <button data-dtab="delegates" onclick="switchDTab('delegates')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white">المناديب والعُهد</button>
         <button data-dtab="finance" onclick="switchDTab('finance')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الحالات والمصروفات</button>
@@ -350,7 +348,7 @@
         </div>
       </div>
 
-      <!-- تبويب 4: الأثر والفترات (خاص بالمسؤول العام فقط super_admin) -->
+      <!-- تبويب 4: الأثر والفترات -->
       <div id="dtab-impact" class="dtab-panel hidden space-y-5">
         <form onsubmit="handleSaveImpact(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">تعديل أرقام الأثر العام (تظهر للزوار)</h3>
@@ -388,13 +386,13 @@
         <div id="adminPeriodsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- تبويب 5: الإعدادات والصور (خاص بالمسؤول العام فقط) -->
+      <!-- تبويب 5: الإعدادات والصور -->
       <div id="dtab-settings" class="dtab-panel hidden">
         <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input id="sVodafone" type="text" placeholder="رقم فودافون كاش" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <input id="sInstapay" type="text" placeholder="حساب إنستا باي" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="sWhatsapp" type="text" placeholder="رقم واتساب (مثال 2010...)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="sWhatsapp" type="text" placeholder="رقم واتساب (مثال 00201552233298)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <input id="sLogo" type="text" placeholder="مسار الشعار (مثال logo.png)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
           <input id="sGallery" type="text" placeholder="روابط صور المعرض مفصولة بفاصلة (مثال: assets/media/award.jpg, assets/media/report.jpg)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -422,11 +420,9 @@
 
   <script>
     const DB_URL = 'https://thimar-takaful-default-rtdb.firebaseio.com';
+    const ACTIVE_PATH = 'thimar_takaful';
     const FACULTIES = ['كلية طب بشري', 'كلية طب أسنان', 'كلية الهندسة', 'كلية التمريض', 'كلية الحاسبات', 'كلية التجارة', 'كلية الصيدلة', 'أخرى'];
     const ROLES = { super_admin: 'مسؤول أساسي', sub_admin: 'مسؤول فرعي', delegate: 'مندوب' };
-    const DEFAULT_USERS = {
-      u_ayman: { id: 'u_ayman', name: 'أيمن', username: 'أيمن', password: 'ChangeMe@2026', role: 'super_admin', faculty: '' }
-    };
     const DEFAULT_SETTINGS = {
       vodafone: '',
       instapay: '',
@@ -434,12 +430,12 @@
       logoUrl: 'logo.png',
       gallery: [],
       impact: { students: '55', families: '92', ramadan: '3 مواسم', medical: 'موثّقة' },
-      notes: 'يرجى إرسال صورة إشعار التحويل وتحديد الحالة.',
+      notes: 'يرجى تسجيل بيانات التحويل بعد الإرسال ليتم اعتماده من أمين الخزينة.',
       updatedAt: ''
     };
 
     let state = {
-      users: { ...DEFAULT_USERS },
+      users: {},
       cases: {},
       donations: {},
       expenses: {},
@@ -459,7 +455,7 @@
       window.__t = setTimeout(() => b.classList.add('hidden'), 3200);
     };
 
-    const api = (path, method = 'GET', body = null) => fetch(`${DB_URL}/${path}.json`, {
+    const api = (path, method = 'GET', body = null) => fetch(`${DB_URL}/${path ? path + '.json' : '.json'}`, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : null
@@ -471,48 +467,78 @@
       const entries = Array.isArray(raw) ? raw.map((v, i) => [`${prefix}_${i}`, v]) : Object.entries(raw);
       entries.forEach(([k, val]) => {
         if (val && typeof val === 'object') {
-          const id = val.id || k;
+          const id = String(val.id || k);
           out[id] = { ...val, id };
         }
       });
       return out;
     }
 
+    function normalizeRole(val) {
+      const r = String(val || '').toLowerCase();
+      if (r === 'super_admin' || r === 'superadmin' || r === 'admin' || r === 'owner') return 'super_admin';
+      if (r === 'sub_admin' || r === 'subadmin' || r === 'moderator') return 'sub_admin';
+      return 'delegate';
+    }
+
+    function inferFacultyFromText(text) {
+      const t = String(text || '');
+      if (t.includes('حاسبات')) return 'كلية الحاسبات';
+      if (t.includes('طب') && t.includes('أسنان')) return 'كلية طب أسنان';
+      if (t.includes('طب')) return 'كلية طب بشري';
+      if (t.includes('هندسة')) return 'كلية الهندسة';
+      if (t.includes('تمريض')) return 'كلية التمريض';
+      if (t.includes('تجارة')) return 'كلية التجارة';
+      if (t.includes('صيدلة')) return 'كلية الصيدلة';
+      return '';
+    }
+
     async function syncDB() {
       try {
         const root = await api('');
-        const source = (root && typeof root === 'object')
-          ? (root.thimarData || root.appData || root.data || root)
-          : {};
+        const active = (root && root.thimar_takaful) || {};
+        const legacy = (root && root.thimar_takaful_data) || {};
+        const rootUsers = (root && root.users) || {};
 
-        const rawUsers = source.users || source.team || source.accounts || {};
-        const normUsers = normalizeRecordMap(rawUsers, 'u');
+        const mergedUsers = {};
+        const addUsers = (src) => {
+          Object.values(normalizeRecordMap(src, 'u')).forEach(u => {
+            const uname = String(u.username || u.name || u.fullName || '').trim();
+            const key = uname.toLowerCase() || u.id;
+            const role = normalizeRole(u.role);
+            const name = String(u.fullName || u.name || uname).trim();
+            const faculty = String(u.faculty || inferFacultyFromText(name)).trim();
+            // لا نسمح لسجل قديم بالكتابة فوق مسؤول أساسي موجود
+            if (mergedUsers[key] && mergedUsers[key].role === 'super_admin' && role !== 'super_admin') return;
+            mergedUsers[key] = { ...u, id: u.id || key, name, username: uname, role, faculty };
+          });
+        };
 
-        // توحيد مسميات الأدوار القديمة والجديدة دون مسح بياناتك من القاعدة
-        Object.values(normUsers).forEach(u => {
-          const r = String(u.role || '').toLowerCase();
-          if (r === 'super_admin' || r === 'superadmin' || r === 'admin' || r === 'owner' || u.isSuperAdmin) u.role = 'super_admin';
-          else if (r === 'sub_admin' || r === 'subadmin' || r === 'moderator') u.role = 'sub_admin';
-          else u.role = 'delegate';
-          if (!u.username && u.name) u.username = u.name;
-        });
+        addUsers(rootUsers);
+        addUsers(legacy.users);
+        addUsers(active.users);
 
-        if (Object.keys(normUsers).length === 0) {
-          await api('users', 'PUT', DEFAULT_USERS);
-          state.users = { ...DEFAULT_USERS };
-        } else {
-          state.users = normUsers;
-        }
+        state.users = mergedUsers;
+        state.cases = normalizeRecordMap(active.cases, 'case');
+        state.donations = normalizeRecordMap(active.donations, 'don');
+        state.expenses = normalizeRecordMap(legacy.expenses, 'exp');
+        state.periods = normalizeRecordMap(active.periods || legacy.periods, 'per');
 
-        state.cases = normalizeRecordMap(source.cases, 'case');
-        state.donations = normalizeRecordMap(source.donations || source.custodies, 'don');
-        state.expenses = normalizeRecordMap(source.expenses, 'exp');
-        state.periods = normalizeRecordMap(source.periods, 'per');
+        const rawSettings = active.settings || {};
         state.settings = {
           ...DEFAULT_SETTINGS,
-          ...(source.settings || {}),
-          impact: { ...DEFAULT_SETTINGS.impact, ...((source.settings && source.settings.impact) || {}) }
+          ...rawSettings,
+          vodafone: rawSettings.vfCash || rawSettings.vodafone || '',
+          instapay: rawSettings.instaPay || rawSettings.instapay || '',
+          whatsapp: rawSettings.whatsapp || '',
+          notes: rawSettings.instructions || rawSettings.notes || DEFAULT_SETTINGS.notes,
+          impact: { ...DEFAULT_SETTINGS.impact, ...(rawSettings.impact || {}) }
         };
+
+        if (state.currentUser) {
+          const k = String(state.currentUser.username || '').toLowerCase();
+          if (state.users[k]) state.currentUser = state.users[k];
+        }
 
         document.getElementById('dbStatusText').textContent = 'متصل بالقاعدة';
         document.getElementById('dbStatusDot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
@@ -556,23 +582,16 @@
 
     async function handleLogin(e) {
       e.preventDefault();
-      // مزامنة فورية قبل التحقق لضمان قراءة أحدث البيانات من Firebase
-      if (Object.keys(state.users).length <= 1) {
-        await syncDB();
-      }
+      if (Object.keys(state.users).length === 0) await syncDB();
+
       const uInput = document.getElementById('lUser').value.trim().toLowerCase();
       const pInput = document.getElementById('lPass').value.trim();
 
-      let found = Object.values(state.users).find(x => {
-        const uname = String(x.username || x.name || '').trim().toLowerCase();
+      const found = Object.values(state.users).find(x => {
+        const candidates = [x.username, x.name, x.fullName].map(v => String(v || '').trim().toLowerCase()).filter(Boolean);
         const pass = String(x.password || x.pass || '').trim();
-        return uname === uInput && pass === pInput;
+        return candidates.includes(uInput) && pass === pInput;
       });
-
-      // دخول احتياطي للمسؤول الأساسي إذا تغيرت كلمة المرور الافتراضية أثناء التحديث
-      if (!found && (uInput === 'أيمن' || uInput === 'ayman') && (pInput === 'Thimar@2026' || pInput === 'ChangeMe@2026')) {
-        found = Object.values(state.users).find(x => x.role === 'super_admin') || DEFAULT_USERS.u_ayman;
-      }
 
       if (!found) {
         toast('اسم المستخدم أو كلمة المرور غير صحيحة', true);
@@ -626,10 +645,16 @@
     function renderCases() {
       const q = (document.getElementById('caseSearch').value || '').trim().toLowerCase();
       const f = document.getElementById('caseFilter').value;
-      const list = Object.values(state.cases || {}).filter(c => (!q || (c.title || '').toLowerCase().includes(q)) && (f === 'all' || (c.status || 'open') === f));
+      const list = Object.values(state.cases || {})
+        .filter(c => c.isPublic !== false)
+        .filter(c => (!q || (c.title || '').toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q)) && (f === 'all' || (c.status || 'open') === f));
+
       document.getElementById('casesGrid').innerHTML = list.length ? list.map(c => `
         <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${c.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700'}">${c.status === 'completed' ? 'مكتملة' : 'مفتوحة'}</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-800">${c.category || 'دعم طلابي'}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${c.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700'}">${c.status === 'completed' ? 'مكتملة' : 'مفتوحة'}</span>
+          </div>
           <h3 class="font-extrabold text-base">${c.title}</h3>
           <p class="text-xs text-slate-600">${c.description || ''}</p>
           <p class="text-xs font-bold text-brand-800 pt-1">المستهدف: ${fmt(c.target)}</p>
@@ -677,12 +702,18 @@
       document.getElementById('uFaculty').classList.toggle('hidden', document.getElementById('uRole').value !== 'delegate');
     }
 
+    function findUserByIdOrName(id, name) {
+      const users = Object.values(state.users || {});
+      return users.find(u => String(u.id) === String(id)) ||
+             users.find(u => name && String(u.name).toLowerCase() === String(name).toLowerCase()) ||
+             {};
+    }
+
     function renderDashboard() {
       const u = state.currentUser; if (!u) return;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const isSuper = u.role === 'super_admin';
 
-      // إحصاءات الخزينة الداخلية داخل لوحة التحكم فقط
       const dons = Object.values(state.donations || {});
       const exps = Object.values(state.expenses || {});
       const app = dons.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
@@ -732,31 +763,34 @@
       const fac = document.getElementById('filterFaculty').value;
       const st = document.getElementById('filterStatus').value;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
+
       const dons = Object.values(state.donations || {}).filter(d => {
-        if (!isAdmin && d.delegateId !== u.id) return false;
-        const du = state.users[d.delegateId] || {};
-        const df = d.faculty || du.faculty || '';
-        const dn = (d.delegateName || du.name || '').toLowerCase();
+        const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
+        if (!isAdmin && du.id !== u.id && String(d.userId) !== String(u.id)) return false;
+        const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name);
+        const dn = String(d.submittedBy || d.delegateName || du.name || '').toLowerCase();
         if (fac !== 'all' && df !== fac) return false;
         if (st !== 'all' && (d.status || 'pending') !== st) return false;
-        if (q && !dn.includes(q) && !(d.donorName || '').toLowerCase().includes(q)) return false;
+        if (q && !dn.includes(q) && !(d.note || '').toLowerCase().includes(q)) return false;
         return true;
       });
 
       document.getElementById('delegateCards').innerHTML = isAdmin ? Object.values(state.users).filter(x => x.role === 'delegate' && (fac === 'all' || x.faculty === fac)).map(del => {
-        const dd = Object.values(state.donations).filter(x => x.delegateId === del.id);
+        const dd = Object.values(state.donations).filter(x => String(x.userId || x.delegateId) === String(del.id) || (x.submittedBy && x.submittedBy === del.name));
         const app = dd.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
         const pen = dd.filter(x => x.status !== 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
         return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="flex justify-between text-xs font-extrabold"><span>${del.name}</span><span class="text-brand-800">${del.faculty || ''}</span></div><div class="flex justify-between text-[11px] mt-1"><span class="text-emerald-700">معتمد: ${fmt(app)}</span><span class="text-amber-700">غير معتمد: ${fmt(pen)}</span></div></div>`;
       }).join('') : '';
 
       document.getElementById('donationsBody').innerHTML = dons.map(d => {
-        const du = state.users[d.delegateId] || {};
+        const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
         const ok = d.status === 'approved';
+        const delName = d.submittedBy || d.delegateName || du.name || '—';
+        const delFac = d.faculty || du.faculty || inferFacultyFromText(delName) || '—';
         return `<tr>
-          <td class="py-2.5 px-3 font-bold">${d.delegateName || du.name || ''}</td>
-          <td class="py-2.5 px-3 text-xs">${d.faculty || du.faculty || '—'}</td>
-          <td class="py-2.5 px-3">${d.donorName || ''}</td>
+          <td class="py-2.5 px-3 font-bold">${delName}</td>
+          <td class="py-2.5 px-3 text-xs">${delFac}</td>
+          <td class="py-2.5 px-3">${d.note || d.method || ''}</td>
           <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمدة' : 'غير معتمدة'}</span></td>
           <td class="py-2.5 px-3">${isAdmin ? `<button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button>` : '—'}</td>
@@ -766,39 +800,69 @@
 
     async function handleAddDonation(e) {
       e.preventDefault();
-      const del = state.users[document.getElementById('donDelegate').value] || state.currentUser;
+      const del = Object.values(state.users).find(x => String(x.id) === String(document.getElementById('donDelegate').value)) || state.currentUser;
       const id = `don_${Date.now()}`;
-      const rec = { id, donorName: document.getElementById('donDonor').value.trim(), amount: Number(document.getElementById('donAmount').value), delegateId: del.id, delegateName: del.name, faculty: del.faculty || '', status: 'pending' };
-      await api(`donations/${id}`, 'PUT', rec);
+      const rec = {
+        id,
+        note: document.getElementById('donDonor').value.trim(),
+        amount: Number(document.getElementById('donAmount').value),
+        userId: del.id,
+        submittedBy: del.name,
+        faculty: del.faculty || '',
+        status: 'pending',
+        createdAt: new Date().toLocaleString('ar-EG')
+      };
+      await api(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec);
       state.donations[id] = rec; e.target.reset(); renderDashboard(); toast('تم حفظ العهدة');
     }
 
     async function setDonStatus(id, status) {
-      await api(`donations/${id}`, 'PATCH', { status });
-      state.donations[id].status = status; renderDashboard(); toast('تم التحديث');
+      const patch = { status };
+      if (status === 'approved') {
+        patch.approvedBy = state.currentUser.username || state.currentUser.name;
+        patch.approvedAt = new Date().toLocaleString('ar-EG');
+      }
+      await api(`${ACTIVE_PATH}/donations/${id}`, 'PATCH', patch);
+      state.donations[id] = { ...state.donations[id], ...patch };
+      renderDashboard();
+      toast('تم التحديث');
     }
 
     async function handleAddCase(e) {
       e.preventDefault();
       const id = `case_${Date.now()}`;
-      const rec = { id, title: document.getElementById('caseTitle').value.trim(), target: Number(document.getElementById('caseTarget').value), description: document.getElementById('caseDesc').value.trim(), status: 'open' };
-      await api(`cases/${id}`, 'PUT', rec); state.cases[id] = rec; e.target.reset(); renderCases(); toast('تم نشر الحالة');
+      const rec = { id, title: document.getElementById('caseTitle').value.trim(), target: Number(document.getElementById('caseTarget').value), description: document.getElementById('caseDesc').value.trim(), status: 'open', isPublic: true };
+      await api(`${ACTIVE_PATH}/cases/${id}`, 'PUT', rec);
+      state.cases[id] = rec; e.target.reset(); renderCases(); toast('تم نشر الحالة');
     }
 
     async function handleAddExpense(e) {
       e.preventDefault();
       const id = `exp_${Date.now()}`;
       const rec = { id, title: document.getElementById('expTitle').value.trim(), amount: Number(document.getElementById('expAmount').value) };
-      await api(`expenses/${id}`, 'PUT', rec); state.expenses[id] = rec; e.target.reset(); renderDashboard(); toast('تم تسجيل المصروف');
+      await api(`thimar_takaful_data/expenses/${id}`, 'PUT', rec);
+      state.expenses[id] = rec; e.target.reset(); renderDashboard(); toast('تم تسجيل المصروف');
     }
 
     async function handleAddUser(e) {
       e.preventDefault();
       const role = document.getElementById('uRole').value;
       if (role === 'super_admin' && state.currentUser.role !== 'super_admin') { toast('غير مصرح', true); return; }
-      const id = `u_${Date.now()}`;
-      const rec = { id, name: document.getElementById('uName').value.trim(), username: document.getElementById('uUsername').value.trim(), password: document.getElementById('uPassword').value, role, faculty: role === 'delegate' ? document.getElementById('uFaculty').value : '' };
-      await api(`users/${id}`, 'PUT', rec); state.users[id] = rec; e.target.reset(); renderDashboard(); toast('تمت الإضافة');
+      const id = `usr_${Date.now()}`;
+      const uname = document.getElementById('uUsername').value.trim();
+      const rec = {
+        id,
+        fullName: document.getElementById('uName').value.trim(),
+        name: document.getElementById('uName').value.trim(),
+        username: uname,
+        password: document.getElementById('uPassword').value,
+        role,
+        faculty: role === 'delegate' ? document.getElementById('uFaculty').value : '',
+        addedBy: state.currentUser.username || state.currentUser.name
+      };
+      await api(`${ACTIVE_PATH}/users/${id}`, 'PUT', rec);
+      state.users[uname.toLowerCase()] = rec;
+      e.target.reset(); renderDashboard(); toast('تمت الإضافة');
     }
 
     function renderTeam() {
@@ -809,10 +873,10 @@
         <td class="py-2.5 px-3 text-xs">${x.username || ''}</td>
         <td class="py-2.5 px-3">${ROLES[x.role]}</td>
         <td class="py-2.5 px-3 text-xs">${x.faculty || '—'}</td>
-        <td class="py-2.5 px-3">${state.currentUser.role === 'super_admin' && x.id !== state.currentUser.id && !(x.role === 'super_admin' && supers <= 1) ? `<button onclick="delUser('${x.id}')" class="text-rose-600 text-xs font-bold">حذف</button>` : '—'}</td>
+        <td class="py-2.5 px-3">${state.currentUser.role === 'super_admin' && x.id !== state.currentUser.id && !(x.role === 'super_admin' && supers <= 1) ? `<button onclick="delUser('${x.id}','${(x.username || '').toLowerCase()}')" class="text-rose-600 text-xs font-bold">حذف</button>` : '—'}</td>
       </tr>`).join('');
     }
-    async function delUser(id) { await api(`users/${id}`, 'DELETE'); delete state.users[id]; renderTeam(); toast('تم الحذف'); }
+    async function delUser(id, key) { await api(`${ACTIVE_PATH}/users/${id}`, 'DELETE'); delete state.users[key]; renderTeam(); toast('تم الحذف'); }
 
     async function handleSaveImpact(e) {
       e.preventDefault();
@@ -823,7 +887,7 @@
         ramadan: document.getElementById('impRamadanInput').value.trim(),
         medical: document.getElementById('impMedicalInput').value.trim()
       };
-      await api('settings/impact', 'PUT', impact);
+      await api(`${ACTIVE_PATH}/settings/impact`, 'PUT', impact);
       state.settings.impact = impact;
       renderPublicImpactAndPeriods();
       toast('تم حفظ أرقام الأثر العام');
@@ -833,27 +897,16 @@
       e.preventDefault();
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
       const id = `per_${Date.now()}`;
-      const rec = {
-        id,
-        label: document.getElementById('perLabel').value.trim(),
-        collected: Number(document.getElementById('perCollected').value || 0),
-        note: document.getElementById('perNote').value.trim()
-      };
-      await api(`periods/${id}`, 'PUT', rec);
+      const rec = { id, label: document.getElementById('perLabel').value.trim(), collected: Number(document.getElementById('perCollected').value || 0), note: document.getElementById('perNote').value.trim() };
+      await api(`${ACTIVE_PATH}/periods/${id}`, 'PUT', rec);
       state.periods[id] = rec;
-      e.target.reset();
-      renderPublicImpactAndPeriods();
-      renderAdminPeriodsList();
-      toast('تمت إضافة الفترة');
+      e.target.reset(); renderPublicImpactAndPeriods(); renderAdminPeriodsList(); toast('تمت إضافة الفترة');
     }
 
     async function deletePeriod(id) {
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
-      await api(`periods/${id}`, 'DELETE');
-      delete state.periods[id];
-      renderPublicImpactAndPeriods();
-      renderAdminPeriodsList();
-      toast('تم حذف الفترة');
+      await api(`${ACTIVE_PATH}/periods/${id}`, 'DELETE');
+      delete state.periods[id]; renderPublicImpactAndPeriods(); renderAdminPeriodsList(); toast('تم حذف الفترة');
     }
 
     function renderAdminPeriodsList() {
@@ -874,17 +927,24 @@
       e.preventDefault();
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
       const gallery = document.getElementById('sGallery').value.split(',').map(x => x.trim()).filter(Boolean);
+      const vodafone = document.getElementById('sVodafone').value.trim();
+      const instapay = document.getElementById('sInstapay').value.trim();
+      const whatsapp = document.getElementById('sWhatsapp').value.trim();
+      const notes = document.getElementById('sNotes').value.trim();
       const rec = {
         ...state.settings,
-        vodafone: document.getElementById('sVodafone').value.trim(),
-        instapay: document.getElementById('sInstapay').value.trim(),
-        whatsapp: document.getElementById('sWhatsapp').value.trim(),
+        vfCash: vodafone,
+        instaPay: instapay,
+        vodafone,
+        instapay,
+        whatsapp,
+        instructions: notes,
+        notes,
         logoUrl: document.getElementById('sLogo').value.trim() || 'logo.png',
         gallery,
-        notes: document.getElementById('sNotes').value.trim(),
         updatedAt: new Date().toLocaleDateString('ar-EG')
       };
-      await api('settings', 'PUT', rec);
+      await api(`${ACTIVE_PATH}/settings`, 'PUT', rec);
       state.settings = rec;
       renderGalleryAndTransfer();
       toast('تم حفظ الإعدادات والصور');
@@ -892,7 +952,7 @@
 
     function copyVal(v) { if (!v) return toast('لا توجد قيمة', true); navigator.clipboard?.writeText(v); toast('تم النسخ'); }
     function exportCSV() {
-      const rows = [['المندوب', 'الكلية', 'البيان', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.delegateName || '', d.faculty || '', d.donorName || '', d.amount || 0, d.status || 'pending']));
+      const rows = [['المندوب', 'الكلية', 'البيان', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.submittedBy || d.delegateName || '', d.faculty || '', d.note || '', d.amount || 0, d.status || 'pending']));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-report.csv'; a.click();
     }
