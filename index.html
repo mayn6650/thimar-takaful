@@ -1215,7 +1215,13 @@
 
       const dels = Object.values(state.users).filter(x => x.role === 'delegate');
       const sel = document.getElementById('donDelegate');
-      sel.innerHTML = u.role === 'delegate' ? `<option value="${u.id}">${u.name}</option>` : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
+      if (u.role === 'delegate') {
+        sel.innerHTML = `<option value="${u.id}">${u.name}</option>`;
+      } else {
+        const selfOption = `<option value="${u.id}" selected>${u.name} (${ROLES[u.role]} - استلام مباشر)</option>`;
+        const delOptions = dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || 'مندوب'})</option>`).join('');
+        sel.innerHTML = selfOption + delOptions;
+      }
       sel.disabled = u.role === 'delegate';
 
       if (isAdmin) {
@@ -1516,7 +1522,11 @@
     async function handleAddDonation(e) {
       e.preventDefault();
       const isAdmin = ['super_admin', 'sub_admin'].includes(state.currentUser.role);
-      const del = isAdmin ? (Object.values(state.users).find(x => String(x.id) === String(document.getElementById('donDelegate').value)) || state.currentUser) : state.currentUser;
+      const selectedId = document.getElementById('donDelegate').value;
+      const del = isAdmin
+        ? (Object.values(state.users).find(x => String(x.id) === String(selectedId)) || state.currentUser)
+        : state.currentUser;
+      const isSelfAdminReceipt = isAdmin && String(del.id) === String(state.currentUser.id);
       const id = `don_${Date.now()}`;
       const rec = {
         id,
@@ -1525,15 +1535,16 @@
         method: document.getElementById('donMethod').value,
         userId: del.id,
         submittedBy: del.name,
-        faculty: del.faculty || '',
+        faculty: del.faculty || (isSelfAdminReceipt ? 'إدارة المبادرة' : ''),
         whatsapp: del.whatsapp || '',
-        status: 'pending',
+        status: isSelfAdminReceipt ? 'approved' : 'pending',
+        ...(isSelfAdminReceipt ? { approvedBy: state.currentUser.username || state.currentUser.name, approvedAt: new Date().toLocaleString('ar-EG') } : {}),
         createdAt: new Date().toLocaleString('ar-EG')
       };
       await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec, () => { state.donations[id] = rec; });
       e.target.reset();
       renderDashboard();
-      toast('تم تسجيل الاستلام بنجاح');
+      toast(isSelfAdminReceipt ? 'تم تسجيل واعتماد استلامك المباشر بنجاح' : 'تم تسجيل الاستلام بنجاح');
     }
 
     async function setDonStatus(id, status) {
