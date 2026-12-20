@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ثمار تكافل" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="logo-clean.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -45,9 +45,9 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button onclick="navigatePage('home')" class="flex items-center gap-3 min-w-0 text-right">
-        <div id="brandLogoBox" class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-800 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0 p-0.5">
-  <img src="logo-clean.png" alt="ثمار تكافل" class="w-full h-full object-contain" onerror="this.remove(); this.parentElement.textContent='ث';" />
-</div>
+        <div id="brandLogoBox" class="w-10 h-10 bg-transparent flex items-center justify-center font-extrabold text-lg shrink-0">
+          <img src="logo.png" alt="ثمار تكافل" class="w-full h-full object-contain" onerror="this.remove(); this.parentElement.textContent='ث';" />
+        </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-sm sm:text-base text-slate-900 truncate">ثمار تكافل</span>
@@ -63,7 +63,6 @@
       <nav class="hidden md:flex items-center gap-1.5">
         <button data-page="home" onclick="navigatePage('home')" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-bold">الرئيسية</button>
         <button data-page="about" onclick="navigatePage('about')" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-bold">عن المبادرة</button>
-        <button data-page="reports" onclick="navigatePage('reports')" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-bold">التقارير والصور</button>
         <button data-page="transfer" onclick="navigatePage('transfer')" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-bold">التحويل</button>
         <span id="authDesktopSlot"></span>
       </nav>
@@ -81,7 +80,6 @@
     <div id="mobileDrawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 shadow-lg">
       <button onclick="navigatePage('home'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">الرئيسية</button>
       <button onclick="navigatePage('about'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">عن المبادرة (النبذة الكاملة)</button>
-      <button onclick="navigatePage('reports'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">التقارير والصور</button>
       <button onclick="navigatePage('transfer'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">بيانات التحويل والتواصل</button>
       <div id="authMobileSlot" class="pt-2 border-t border-slate-100 space-y-1.5"></div>
     </div>
@@ -91,8 +89,8 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- بطاقات الأثر العام للزوار -->
-    <section id="publicImpactSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <!-- بطاقات الأثر العام للزوار (3 بطاقات بدون كفالات وعلاج وسفر) -->
+    <section id="publicImpactSection" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
         <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">طلاب مستفيدون</p>
         <p id="impactStudents" class="text-xl sm:text-2xl font-extrabold text-brand-800 mt-1">55</p>
@@ -105,10 +103,6 @@
         <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">حقائب رمضانية</p>
         <p id="impactRamadan" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">3 مواسم</p>
       </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200">
-        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">كفالات وعلاج وسفر</p>
-        <p id="impactMedical" class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">موثّقة</p>
-      </div>
     </section>
 
     <!-- صفحة 1: الرئيسية -->
@@ -117,7 +111,7 @@
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">«خيرُ ما يُزرَع، ما كان لله ونبت في الناس»</span>
         <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug">مبادرة ثمار تكافل لدعم الطلاب والأسر في المنصورة</h1>
         <p class="text-xs sm:text-sm text-white/90 max-w-2xl leading-relaxed">
-          مبادرة طلابية بدأت في أبريل 2023 لتوفير الإعانات الشهرية والسكن والغذاء والحالات العلاجية للطلاب والأسر المتضررة بشفافية ورقابة مالية.
+          مبادرة طلابية بدأت في أبريل 2023 لتوفير الإعانات الشهرية والسكن والغذاء للطلاب والأسر المتضررة بشفافية ورقابة مالية.
         </p>
         <div class="flex flex-wrap gap-2.5 pt-1">
           <button onclick="navigatePage('about')" class="px-4 py-2.5 rounded-xl bg-white text-brand-900 font-extrabold text-xs sm:text-sm hover:bg-brand-50">
@@ -131,12 +125,9 @@
 
       <!-- ملخص المبالغ المجمّعة حسب الفترة -->
       <div class="bg-white rounded-3xl p-5 border border-slate-200 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">المبالغ المجمّعة حسب الفترة</h2>
-            <p class="text-xs text-slate-500">ملخص عام لمساهمات المبادرة الدورية</p>
-          </div>
-          <button onclick="navigatePage('reports')" class="text-xs font-bold text-brand-800 hover:underline">عرض التقارير والصور ←</button>
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">المبالغ المجمّعة حسب الفترة</h2>
+          <p class="text-xs text-slate-500">ملخص عام لمساهمات المبادرة الدورية</p>
         </div>
         <div id="periodsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -168,7 +159,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-2xl bg-brand-50 border border-brand-100">
             <h3 class="font-extrabold text-sm text-brand-900 mb-1">الأثر الموثق</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">إعانة 55 طالباً و92 أسرة في الإيجار والمعيشة، وكفالة حالات علاجية وتوفير مصروفات السفر، وتوزيع الحقائب الرمضانية لثلاثة أعوام.</p>
+            <p class="text-xs text-slate-700 leading-relaxed">إعانة 55 طالباً و92 أسرة في الإيجار والمعيشة، وتوزيع الحقائب الرمضانية لثلاثة أعوام متتالية.</p>
           </div>
           <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
             <h3 class="font-extrabold text-sm text-emerald-900 mb-1">التكريمات</h3>
@@ -182,18 +173,7 @@
       </div>
     </section>
 
-    <!-- صفحة 3: التقارير والصور -->
-    <section id="page-reports" class="app-page hidden space-y-5">
-      <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">معرض التقارير والدروع والصور</h2>
-          <p class="text-xs text-slate-500 mt-1">تُدار روابط الصور من لوحة تحكم المسؤول العام وتُرفع ملفاتها داخل مجلد <code>assets/media/</code> في GitHub.</p>
-        </div>
-        <div id="mediaGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- صفحة 4: التحويل والتواصل -->
+    <!-- صفحة 3: التحويل والتواصل -->
     <section id="page-transfer" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-5">
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -217,9 +197,10 @@
       </div>
     </section>
 
-    <!-- صفحة 5: لوحة التحكم -->
+    <!-- صفحة 4: لوحة التحكم -->
     <section id="page-dashboard" class="app-page hidden space-y-5">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- بطاقات الخزينة (للمسؤولين فقط - مخفية عن المندوب تماماً) -->
+      <div id="adminTreasuryCards" class="admin-only grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
           <p class="text-xs text-slate-500 font-semibold">عُهد معتمدة</p>
           <p id="dashStatApproved" class="text-lg sm:text-xl font-extrabold text-brand-800 mt-1">0 ج.م</p>
@@ -244,33 +225,43 @@
           <p id="dashUserSub" class="text-xs text-slate-500 mt-1.5"></p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">تصدير CSV</button>
-          <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">نسخة JSON</button>
+          <button onclick="exportCSV()" class="admin-only px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">تصدير CSV</button>
+          <button onclick="exportJSON()" class="admin-only px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">نسخة JSON</button>
           <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">خروج</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <!-- أزرار التبويبات (تظهر للمسؤولين فقط؛ المندوب يرى واجهة الاستلام مباشرة دون تبويبات إضافية) -->
+      <div id="adminNavTabs" class="admin-only flex flex-wrap gap-2">
         <button data-dtab="delegates" onclick="switchDTab('delegates')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white">المناديب والعُهد</button>
-        <button data-dtab="reportsTab" onclick="switchDTab('reportsTab')" class="dtab-btn admin-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">التقارير والصورة</button>
+        <button data-dtab="reportsTab" onclick="switchDTab('reportsTab')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">التقارير والصورة</button>
         <button data-dtab="finance" onclick="switchDTab('finance')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الحالات والمصروفات</button>
-        <button data-dtab="payments" onclick="switchDTab('payments')" class="dtab-btn admin-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">طرق الدفع</button>
-        <button data-dtab="team" onclick="switchDTab('team')" class="dtab-btn admin-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الفريق</button>
+        <button data-dtab="payments" onclick="switchDTab('payments')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">طرق الدفع</button>
+        <button data-dtab="team" onclick="switchDTab('team')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الفريق</button>
         <button data-dtab="impact" onclick="switchDTab('impact')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الأثر والفترات</button>
-        <button data-dtab="settings" onclick="switchDTab('settings')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الإعدادات والصور</button>
+        <button data-dtab="settings" onclick="switchDTab('settings')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الإعدادات</button>
       </div>
 
-      <!-- تبويب 1: المناديب والعُهد -->
+      <!-- تبويب 1: المناديب والعُهد (واجهة المندوب المبسطة + إدارة المسؤولين) -->
       <div id="dtab-delegates" class="dtab-panel space-y-4">
-        <form onsubmit="handleAddDonation(event)" class="bg-white rounded-2xl p-5 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input id="donDonor" type="text" required placeholder="اسم المتبرع / البيان" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="donAmount" type="number" min="1" step="any" required placeholder="المبلغ (ج.م)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <select id="donDelegate" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-sm font-bold">تسجيل عهدة</button>
+        <form onsubmit="handleAddDonation(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">تسجيل استلام عهدة / تبرع</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input id="donDonor" type="text" required placeholder="اسم المتبرع / البيان" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="donAmount" type="number" min="1" step="any" required placeholder="المبلغ (ج.م)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <select id="donMethod" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="كاش (يد بيد)">عن طريق كاش (يد بيد)</option>
+              <option value="محفظة إلكترونية">عن طريق محفظة</option>
+              <option value="تحويل بنكي">عن طريق بنك</option>
+            </select>
+            <select id="donDelegate" class="admin-only px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">تسجيل الاستلام</button>
         </form>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- فلاتر البحث للمسؤولين فقط -->
+          <div class="admin-only grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input id="filterName" oninput="renderDonations()" type="text" placeholder="بحث باسم المندوب..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             <select id="filterFaculty" onchange="renderDonations()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
               <option value="all">كل الكليات</option>
@@ -281,18 +272,21 @@
               <option value="pending">لم يتم اعتماد العهدة</option>
             </select>
           </div>
-          <div id="delegateCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+          <div id="delegateCards" class="admin-only grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
           <div class="overflow-x-auto scrollbar-thin">
             <table class="w-full text-right text-xs sm:text-sm">
               <thead class="bg-slate-50 border-b border-slate-200">
                 <tr>
-                  <th class="py-3 px-3">المندوب</th>
-                  <th class="py-3 px-3">واتساب</th>
-                  <th class="py-3 px-3">الكلية</th>
-                  <th class="py-3 px-3">البيان</th>
+                  <th class="admin-only py-3 px-3">المندوب</th>
+                  <th class="admin-only py-3 px-3">واتساب</th>
+                  <th class="admin-only py-3 px-3">الكلية</th>
+                  <th class="py-3 px-3">المتبرع / البيان</th>
+                  <th class="py-3 px-3">طريقة الاستلام</th>
                   <th class="py-3 px-3">المبلغ</th>
                   <th class="py-3 px-3">الحالة</th>
-                  <th class="py-3 px-3">إجراء</th>
+                  <th class="admin-only py-3 px-3">إجراء</th>
                 </tr>
               </thead>
               <tbody id="donationsBody" class="divide-y divide-slate-100"></tbody>
@@ -301,7 +295,7 @@
         </div>
       </div>
 
-      <!-- تبويب 2: التقارير المفلترة وتصدير الصورة -->
+      <!-- تبويب 2: التقارير المفلترة وتصدير الصورة (للمسؤولين فقط) -->
       <div id="dtab-reportsTab" class="dtab-panel hidden space-y-4">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">فلترة التقارير وحفظها كصورة (بهوية ثمار تكافل)</h3>
@@ -348,12 +342,12 @@
         </div>
       </div>
 
-      <!-- تبويب 3: الحالات والمصروفات -->
+      <!-- تبويب 3: الحالات والمصروفات (للمسؤولين فقط) -->
       <div id="dtab-finance" class="dtab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
         <form onsubmit="handleAddCase(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <h3 class="font-extrabold text-sm">إضافة حالة دعم</h3>
           <input id="caseTitle" type="text" required placeholder="عنوان الحالة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="caseCategory" type="text" placeholder="التصنيف (مثال: إيجار سكن، علاج)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="caseCategory" type="text" placeholder="التصنيف (مثال: إيجار سكن، إعاشة)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <input id="caseTarget" type="number" min="1" required placeholder="المبلغ المستهدف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <textarea id="caseDesc" rows="2" required placeholder="الوصف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">نشر الحالة</button>
@@ -366,7 +360,7 @@
         </form>
       </div>
 
-      <!-- تبويب 4: طرق الدفع اليدوية (للمسؤول الأساسي والفرعي) -->
+      <!-- تبويب 4: طرق الدفع اليدوية -->
       <div id="dtab-payments" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleAddPaymentMethod(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">إضافة طريقة دفع أو تحويل يدوية</h3>
@@ -379,7 +373,6 @@
               </select>
             </div>
 
-            <!-- حقول المحفظة -->
             <div class="pm-wallet-fields">
               <label class="block text-xs font-bold text-slate-600 mb-1">اسم المحفظة</label>
               <input id="pmWalletName" type="text" placeholder="مثال: فودافون كاش / إنستا باي" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -389,7 +382,6 @@
               <input id="pmWalletNumber" type="text" placeholder="010..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             </div>
 
-            <!-- حقول البنك -->
             <div class="pm-bank-fields hidden">
               <label class="block text-xs font-bold text-slate-600 mb-1">اسم البنك</label>
               <input id="pmBankName" type="text" placeholder="مثال: بنكك / QNB" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -419,7 +411,7 @@
           <input id="uName" type="text" required placeholder="الاسم" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <input id="uUsername" type="text" required placeholder="اسم المستخدم" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <input id="uPassword" type="text" required placeholder="كلمة المرور" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="uWhatsapp" type="text" placeholder="واتساب المندوب (مثال 2010...)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="uWhatsapp" type="text" placeholder="واتساب المندوب (2010...)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <select id="uRole" onchange="toggleFacultySelect()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
             <option value="delegate">مندوب</option>
             <option value="sub_admin">مسؤول فرعي</option>
@@ -438,11 +430,11 @@
         </div>
       </div>
 
-      <!-- تبويب 6: الأثر والفترات (المسؤول العام فقط) -->
+      <!-- تبويب 6: الأثر والفترات (بدون كفالات وعلاج وسفر) -->
       <div id="dtab-impact" class="dtab-panel hidden space-y-5">
         <form onsubmit="handleSaveImpact(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">تعديل أرقام الأثر العام (تظهر للزوار)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">طلاب مستفيدون</label>
               <input id="impStudentsInput" type="text" placeholder="55" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -454,10 +446,6 @@
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">حقائب رمضانية</label>
               <input id="impRamadanInput" type="text" placeholder="3 مواسم" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">كفالات وعلاج وسفر</label>
-              <input id="impMedicalInput" type="text" placeholder="موثّقة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             </div>
           </div>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-xs sm:text-sm font-bold">حفظ أرقام الأثر</button>
@@ -476,16 +464,24 @@
         <div id="adminPeriodsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- تبويب 7: الإعدادات والصور -->
+      <!-- تبويب 7: الإعدادات (بدون صور أو معرض) -->
       <div id="dtab-settings" class="dtab-panel hidden">
         <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <input id="sWhatsapp" type="text" placeholder="واتساب الإشعارات (مثال 00201552233298)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="sLogo" type="text" placeholder="مسار الشعار (مثال logo.png)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">واتساب الإشعارات</label>
+              <input id="sWhatsapp" type="text" placeholder="00201552233298" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">اسم ملف الشعار في المستودع</label>
+              <input id="sLogo" type="text" placeholder="logo.png" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
           </div>
-          <input id="sGallery" type="text" placeholder="روابط صور المعرض مفصولة بفاصلة (مثال: assets/media/award.jpg, assets/media/report.jpg)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <textarea id="sNotes" rows="2" placeholder="إرشادات التحويل" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات والصور</button>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">إرشادات التحويل العامة</label>
+            <textarea id="sNotes" rows="2" placeholder="إرشادات التحويل" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات</button>
         </form>
       </div>
     </section>
@@ -512,12 +508,9 @@
     const FACULTIES = ['كلية طب بشري', 'كلية طب أسنان', 'كلية الهندسة', 'كلية التمريض', 'كلية الحاسبات', 'كلية التجارة', 'كلية الصيدلة', 'أخرى'];
     const ROLES = { super_admin: 'مسؤول أساسي', sub_admin: 'مسؤول فرعي', delegate: 'مندوب' };
     const DEFAULT_SETTINGS = {
-      vodafone: '',
-      instapay: '',
       whatsapp: '',
       logoUrl: 'logo.png',
-      gallery: [],
-      impact: { students: '55', families: '92', ramadan: '3 مواسم', medical: 'موثّقة' },
+      impact: { students: '55', families: '92', ramadan: '3 مواسم' },
       notes: 'يرجى تسجيل بيانات التحويل بعد الإرسال ليتم اعتماده من أمين الخزينة.',
       updatedAt: ''
     };
@@ -549,6 +542,16 @@
       headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : null
     }).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+
+    function loadLogoForCanvas(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src || 'logo.png';
+      });
+    }
 
     function normalizeRecordMap(raw, prefix) {
       if (!raw || typeof raw !== 'object') return {};
@@ -648,8 +651,6 @@
         state.settings = {
           ...DEFAULT_SETTINGS,
           ...rawSettings,
-          vodafone: rawSettings.vfCash || rawSettings.vodafone || '',
-          instapay: rawSettings.instaPay || rawSettings.instapay || '',
           whatsapp: rawSettings.whatsapp || '',
           notes: rawSettings.instructions || rawSettings.notes || DEFAULT_SETTINGS.notes,
           impact: { ...DEFAULT_SETTINGS.impact, ...(rawSettings.impact || {}) }
@@ -716,6 +717,7 @@
       if (!found) return toast('اسم المستخدم أو كلمة المرور غير صحيحة', true);
 
       state.currentUser = found;
+      state.dtab = 'delegates';
       closeLogin();
       renderAuth();
       toast(`مرحباً ${found.name}`);
@@ -743,7 +745,6 @@
       document.getElementById('impactStudents').textContent = imp.students || '55';
       document.getElementById('impactFamilies').textContent = imp.families || '92';
       document.getElementById('impactRamadan').textContent = imp.ramadan || '3 مواسم';
-      document.getElementById('impactMedical').textContent = imp.medical || 'موثّقة';
 
       const periods = Object.values(state.periods || {});
       document.getElementById('periodsGrid').innerHTML = periods.length
@@ -756,7 +757,7 @@
               <span class="text-sm font-extrabold text-brand-800">${fmt(p.collected)}</span>
             </div>
           `).join('')
-        : `<p class="col-span-full text-xs text-slate-500">يمكن للمسؤول العام إضافة ملخصات الفترات الدورية من تبويب «الأثر والفترات».</p>`;
+        : `<p class="col-span-full text-xs text-slate-500">يمكن للمسؤول العام إضافة ملخصات الفترات الدورية من لوحة التحكم.</p>`;
     }
 
     function renderCases() {
@@ -784,7 +785,7 @@
       `).join('') : `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">لا توجد حالات مطابقة حالياً.</div>`;
     }
 
-    function renderGalleryAndTransfer() {
+    function renderTransferAndLogo() {
       const s = state.settings;
       document.getElementById('outWhatsapp').textContent = s.whatsapp || 'غير محدد';
       document.getElementById('outNotes').textContent = s.notes || '';
@@ -810,22 +811,17 @@
         </div>`;
       }).join('') : `<p class="col-span-full text-sm text-slate-500">لم تُضف طرق دفع بعد.</p>`;
 
-      if (s.logoUrl) {
-        document.getElementById('brandLogoBox').innerHTML = `<img src="${s.logoUrl}" alt="شعار" class="w-full h-full object-cover" onerror="this.parentElement.textContent='ث'" />`;
+      const logoBox = document.getElementById('brandLogoBox');
+      if (logoBox && s.logoUrl) {
+        logoBox.innerHTML = `<img src="${s.logoUrl}" alt="شعار" class="w-full h-full object-contain" onerror="this.remove(); this.parentElement.textContent='ث';" />`;
       }
-
-      const imgs = Array.isArray(s.gallery) ? s.gallery : [];
-      document.getElementById('mediaGalleryGrid').innerHTML = imgs.length ? imgs.map((url, i) => `
-        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
-          <img src="${url.trim()}" alt="مرفق ${i + 1}" class="w-full h-56 object-cover" onerror="this.parentElement.innerHTML='<p class=p-4 text-xs text-slate-500>تعذر تحميل الصورة: ${url}</p>'" />
-        </div>
-      `).join('') : `<p class="col-span-full text-sm text-slate-500">لم تُضف روابط صور بعد. أضفها من تبويب «الإعدادات والصور» داخل لوحة المسؤول العام.</p>`;
     }
 
     function switchDTab(t) {
-      if (t === 'impact' && (!state.currentUser || state.currentUser.role !== 'super_admin')) return toast('للمسؤول العام فقط', true);
-      if (t === 'settings' && (!state.currentUser || state.currentUser.role !== 'super_admin')) return toast('للمسؤول العام فقط', true);
-      if (['team', 'payments', 'reportsTab'].includes(t) && (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role))) return toast('للمسؤولين فقط', true);
+      if (!state.currentUser) return;
+      if (state.currentUser.role === 'delegate') t = 'delegates';
+      if ((t === 'impact' || t === 'settings') && state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      if (['team', 'payments', 'reportsTab'].includes(t) && !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
       state.dtab = t;
       document.querySelectorAll('.dtab-panel').forEach(el => el.classList.toggle('hidden', el.id !== `dtab-${t}`));
       document.querySelectorAll('.dtab-btn').forEach(b => b.className = `dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${b.dataset.dtab === t ? 'bg-brand-700 text-white' : 'bg-white border border-slate-200'}`);
@@ -854,20 +850,13 @@
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const isSuper = u.role === 'super_admin';
 
-      const dons = Object.values(state.donations || {});
-      const exps = Object.values(state.expenses || {});
-      const app = dons.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
-      const pen = dons.filter(x => x.status !== 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
-      const exp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
-      document.getElementById('dashStatApproved').textContent = fmt(app);
-      document.getElementById('dashStatPending').textContent = fmt(pen);
-      document.getElementById('dashStatExpenses').textContent = fmt(exp);
-      document.getElementById('dashStatBalance').textContent = fmt(app - exp);
-
-      document.getElementById('dashUserBadge').textContent = `${u.name} — ${ROLES[u.role]}`;
-      document.getElementById('dashUserSub').textContent = isAdmin ? 'تصفية المناديب حسب الكلية وحالة الاعتماد' : `الكلية: ${u.faculty || 'غير محددة'}`;
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
       document.querySelectorAll('.super-only').forEach(el => el.classList.toggle('hidden', !isSuper));
+
+      document.getElementById('dashUserBadge').textContent = `${u.name} — ${ROLES[u.role]}`;
+      document.getElementById('dashUserSub').textContent = isAdmin
+        ? 'إدارة العُهد والتقارير وطرق الدفع والمناديب'
+        : `الكلية: ${u.faculty || 'غير محددة'} — تسجيل استلام العُهد والتبرعات`;
 
       const dels = Object.values(state.users).filter(x => x.role === 'delegate');
       const sel = document.getElementById('donDelegate');
@@ -876,39 +865,49 @@
         : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
       sel.disabled = u.role === 'delegate';
 
-      renderDonations();
       if (isAdmin) {
+        const dons = Object.values(state.donations || {});
+        const exps = Object.values(state.expenses || {});
+        const app = dons.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
+        const pen = dons.filter(x => x.status !== 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
+        const exp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
+        document.getElementById('dashStatApproved').textContent = fmt(app);
+        document.getElementById('dashStatPending').textContent = fmt(pen);
+        document.getElementById('dashStatExpenses').textContent = fmt(exp);
+        document.getElementById('dashStatBalance').textContent = fmt(app - exp);
+
         renderTeam();
         renderAdminPaymentMethods();
         renderFilteredReport();
       }
+
       if (isSuper) {
         const imp = state.settings.impact || DEFAULT_SETTINGS.impact;
         document.getElementById('impStudentsInput').value = imp.students || '55';
         document.getElementById('impFamiliesInput').value = imp.families || '92';
         document.getElementById('impRamadanInput').value = imp.ramadan || '3 مواسم';
-        document.getElementById('impMedicalInput').value = imp.medical || 'موثّقة';
         renderAdminPeriodsList();
 
         const s = state.settings;
         document.getElementById('sWhatsapp').value = s.whatsapp || '';
-        document.getElementById('sLogo').value = s.logoUrl || '';
-        document.getElementById('sGallery').value = (s.gallery || []).join(', ');
+        document.getElementById('sLogo').value = s.logoUrl || 'logo.png';
         document.getElementById('sNotes').value = s.notes || '';
       }
-      switchDTab(state.dtab);
+
+      renderDonations();
+      switchDTab(isAdmin ? state.dtab : 'delegates');
     }
 
     function renderDonations() {
       const u = state.currentUser; if (!u) return;
-      const q = (document.getElementById('filterName').value || '').trim().toLowerCase();
-      const fac = document.getElementById('filterFaculty').value;
-      const st = document.getElementById('filterStatus').value;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
+      const q = isAdmin ? (document.getElementById('filterName').value || '').trim().toLowerCase() : '';
+      const fac = isAdmin ? document.getElementById('filterFaculty').value : 'all';
+      const st = isAdmin ? document.getElementById('filterStatus').value : 'all';
 
       const dons = Object.values(state.donations || {}).filter(d => {
         const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
-        if (!isAdmin && du.id !== u.id && String(d.userId) !== String(u.id)) return false;
+        if (!isAdmin && String(du.id) !== String(u.id) && String(d.userId) !== String(u.id) && d.submittedBy !== u.name) return false;
         const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name);
         const dn = String(d.submittedBy || d.delegateName || du.name || '').toLowerCase();
         if (fac !== 'all' && df !== fac) return false;
@@ -928,21 +927,22 @@
         </div>`;
       }).join('') : '';
 
-      document.getElementById('donationsBody').innerHTML = dons.map(d => {
+      document.getElementById('donationsBody').innerHTML = dons.length ? dons.map(d => {
         const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
         const ok = d.status === 'approved';
         const delName = d.submittedBy || d.delegateName || du.name || '—';
         const delFac = d.faculty || du.faculty || inferFacultyFromText(delName) || '—';
         return `<tr>
-          <td class="py-2.5 px-3 font-bold">${delName}</td>
-          <td class="py-2.5 px-3">${waLinkHtml(du.whatsapp || d.whatsapp, 'تواصل')}</td>
-          <td class="py-2.5 px-3 text-xs">${delFac}</td>
-          <td class="py-2.5 px-3">${d.note || d.method || ''}</td>
+          ${isAdmin ? `<td class="py-2.5 px-3 font-bold">${delName}</td>` : ''}
+          ${isAdmin ? `<td class="py-2.5 px-3">${waLinkHtml(du.whatsapp || d.whatsapp, 'تواصل')}</td>` : ''}
+          ${isAdmin ? `<td class="py-2.5 px-3 text-xs">${delFac}</td>` : ''}
+          <td class="py-2.5 px-3 font-semibold">${d.note || '—'}</td>
+          <td class="py-2.5 px-3 text-xs">${d.method || 'كاش (يد بيد)'}</td>
           <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
-          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمدة' : 'غير معتمدة'}</span></td>
-          <td class="py-2.5 px-3">${isAdmin ? `<button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button>` : '—'}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمدة' : 'بانتظار الاعتماد'}</span></td>
+          ${isAdmin ? `<td class="py-2.5 px-3"><button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button></td>` : ''}
         </tr>`;
-      }).join('');
+      }).join('') : `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-500">لا توجد عُهد مسجلة بعد.</td></tr>`;
     }
 
     function getFilteredReportMetrics() {
@@ -994,6 +994,7 @@
       const dateSpan = (m.fromVal || m.toVal) ? ` (${m.fromVal || 'البداية'} ← ${m.toVal || 'اليوم'})` : '';
       const periodLabel = (customTitle || 'تقرير مفلتر') + dateSpan;
       const facultyLabel = m.fac !== 'all' ? m.fac : '';
+      const logoImg = await loadLogoForCanvas(state.settings.logoUrl || 'logo.png');
 
       const W = 1200, H = 1250;
       const c = document.createElement('canvas');
@@ -1014,6 +1015,12 @@
       ctx.quadraticCurveTo(W * 0.15, 155, 0, 235);
       ctx.closePath(); ctx.fill();
       ctx.fillRect(0, H - 36, W, 36);
+
+      // رسم الشعار في الزاوية العلوية اليمنى بوضوح
+      if (logoImg) {
+        const lw = 150, lh = 150, lx = W - 210, ly = 195;
+        ctx.drawImage(logoImg, lx, ly, lw, lh);
+      }
 
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
       ctx.fillStyle = '#065f46'; ctx.font = '800 56px Cairo, sans-serif';
@@ -1073,6 +1080,7 @@
       const id = decodeURIComponent(encodedId);
       const cCase = Object.values(state.cases || {}).find(x => String(x.id) === String(id));
       if (!cCase) return;
+      const logoImg = await loadLogoForCanvas(state.settings.logoUrl || 'logo.png');
 
       const W = 1080, H = 1280;
       const c = document.createElement('canvas');
@@ -1080,25 +1088,31 @@
       const ctx = c.getContext('2d');
 
       const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#0f766e'); bg.addColorStop(0.26, '#115e59'); bg.addColorStop(0.26, '#f8fafc'); bg.addColorStop(1, '#f8fafc');
+      bg.addColorStop(0, '#0f766e'); bg.addColorStop(0.28, '#115e59'); bg.addColorStop(0.28, '#f8fafc'); bg.addColorStop(1, '#f8fafc');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
+      if (logoImg) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(W / 2, 115, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(logoImg, W / 2 - 52, 63, 104, 104);
+      }
+
       ctx.direction = 'rtl'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff'; ctx.font = '800 54px Cairo, sans-serif';
-      ctx.fillText('مُبادرة ثمار تكافل', W / 2, 145);
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 50px Cairo, sans-serif';
+      ctx.fillText('مُبادرة ثمار تكافل', W / 2, 245);
       ctx.font = '700 28px Cairo, sans-serif';
-      ctx.fillText(cCase.category || 'حالة دعم طلابي', W / 2, 210);
+      ctx.fillText(cCase.category || 'حالة دعم طلابي', W / 2, 305);
 
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.roundRect(70, 380, W - 140, 560, 40); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(70, 390, W - 140, 540, 40); ctx.fill();
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
 
       ctx.fillStyle = '#0f172a'; ctx.font = '800 44px Cairo, sans-serif';
-      ctx.fillText(cCase.title || '', W / 2, 470);
+      ctx.fillText(cCase.title || '', W / 2, 480);
 
       ctx.fillStyle = '#334155'; ctx.font = '600 30px Cairo, sans-serif';
       const words = String(cCase.description || '').split(' ');
-      let line = '', ly = 560;
+      let line = '', ly = 570;
       for (const w of words) {
         const test = line ? `${line} ${w}` : w;
         if (ctx.measureText(test).width > W - 240) {
@@ -1132,11 +1146,25 @@
 
     async function handleAddDonation(e) {
       e.preventDefault();
-      const del = Object.values(state.users).find(x => String(x.id) === String(document.getElementById('donDelegate').value)) || state.currentUser;
+      const isAdmin = ['super_admin', 'sub_admin'].includes(state.currentUser.role);
+      const del = isAdmin
+        ? (Object.values(state.users).find(x => String(x.id) === String(document.getElementById('donDelegate').value)) || state.currentUser)
+        : state.currentUser;
       const id = `don_${Date.now()}`;
-      const rec = { id, note: document.getElementById('donDonor').value.trim(), amount: Number(document.getElementById('donAmount').value), userId: del.id, submittedBy: del.name, faculty: del.faculty || '', whatsapp: del.whatsapp || '', status: 'pending', createdAt: new Date().toLocaleString('ar-EG') };
+      const rec = {
+        id,
+        note: document.getElementById('donDonor').value.trim(),
+        amount: Number(document.getElementById('donAmount').value),
+        method: document.getElementById('donMethod').value,
+        userId: del.id,
+        submittedBy: del.name,
+        faculty: del.faculty || '',
+        whatsapp: del.whatsapp || '',
+        status: 'pending',
+        createdAt: new Date().toLocaleString('ar-EG')
+      };
       await api(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec);
-      state.donations[id] = rec; e.target.reset(); renderDashboard(); toast('تم حفظ العهدة');
+      state.donations[id] = rec; e.target.reset(); renderDashboard(); toast('تم تسجيل الاستلام بنجاح');
     }
 
     async function setDonStatus(id, status) {
@@ -1172,13 +1200,13 @@
         : { id, type: 'wallet', walletName: document.getElementById('pmWalletName').value.trim(), walletNumber: document.getElementById('pmWalletNumber').value.trim() };
       await api(`${ACTIVE_PATH}/paymentMethods/${id}`, 'PUT', rec);
       state.paymentMethods[id] = rec;
-      e.target.reset(); togglePaymentFields(); renderAdminPaymentMethods(); renderGalleryAndTransfer(); toast('تم حفظ طريقة الدفع');
+      e.target.reset(); togglePaymentFields(); renderAdminPaymentMethods(); renderTransferAndLogo(); toast('تم حفظ طريقة الدفع');
     }
 
     async function deletePaymentMethod(id) {
       if (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
       await api(`${ACTIVE_PATH}/paymentMethods/${id}`, 'DELETE');
-      delete state.paymentMethods[id]; renderAdminPaymentMethods(); renderGalleryAndTransfer(); toast('تم الحذف');
+      delete state.paymentMethods[id]; renderAdminPaymentMethods(); renderTransferAndLogo(); toast('تم الحذف');
     }
 
     function renderAdminPaymentMethods() {
@@ -1226,7 +1254,7 @@
     async function handleSaveImpact(e) {
       e.preventDefault();
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
-      const impact = { students: document.getElementById('impStudentsInput').value.trim(), families: document.getElementById('impFamiliesInput').value.trim(), ramadan: document.getElementById('impRamadanInput').value.trim(), medical: document.getElementById('impMedicalInput').value.trim() };
+      const impact = { students: document.getElementById('impStudentsInput').value.trim(), families: document.getElementById('impFamiliesInput').value.trim(), ramadan: document.getElementById('impRamadanInput').value.trim() };
       await api(`${ACTIVE_PATH}/settings/impact`, 'PUT', impact);
       state.settings.impact = impact; renderPublicImpactAndPeriods(); toast('تم حفظ أرقام الأثر العام');
     }
@@ -1260,17 +1288,16 @@
     async function handleSaveSettings(e) {
       e.preventDefault();
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
-      const gallery = document.getElementById('sGallery').value.split(',').map(x => x.trim()).filter(Boolean);
       const whatsapp = document.getElementById('sWhatsapp').value.trim();
       const notes = document.getElementById('sNotes').value.trim();
-      const rec = { ...state.settings, whatsapp, instructions: notes, notes, logoUrl: document.getElementById('sLogo').value.trim() || 'logo.png', gallery, updatedAt: new Date().toLocaleDateString('ar-EG') };
+      const rec = { ...state.settings, whatsapp, instructions: notes, notes, logoUrl: document.getElementById('sLogo').value.trim() || 'logo.png', updatedAt: new Date().toLocaleDateString('ar-EG') };
       await api(`${ACTIVE_PATH}/settings`, 'PUT', rec);
-      state.settings = rec; renderGalleryAndTransfer(); toast('تم حفظ الإعدادات والصور');
+      state.settings = rec; renderTransferAndLogo(); toast('تم حفظ الإعدادات');
     }
 
     function copyVal(v) { if (!v) return toast('لا توجد قيمة', true); navigator.clipboard?.writeText(v); toast('تم النسخ'); }
     function exportCSV() {
-      const rows = [['المندوب', 'الكلية', 'البيان', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.submittedBy || d.delegateName || '', d.faculty || '', d.note || '', d.amount || 0, d.status || 'pending']));
+      const rows = [['المندوب', 'الكلية', 'البيان', 'طريقة الاستلام', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.submittedBy || d.delegateName || '', d.faculty || '', d.note || '', d.method || '', d.amount || 0, d.status || 'pending']));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-report.csv'; a.click();
     }
@@ -1283,7 +1310,7 @@
       renderAuth();
       renderPublicImpactAndPeriods();
       renderCases();
-      renderGalleryAndTransfer();
+      renderTransferAndLogo();
       if (state.currentUser && state.page === 'dashboard') renderDashboard();
     }
 
@@ -1293,7 +1320,7 @@
       el.innerHTML = prefix + FACULTIES.map(f => `<option value="${f}">${f}</option>`).join('');
     });
     const initialPage = (location.hash || '#home').replace('#', '');
-    navigatePage(['home', 'about', 'reports', 'transfer', 'dashboard'].includes(initialPage) ? initialPage : 'home');
+    navigatePage(['home', 'about', 'transfer', 'dashboard'].includes(initialPage) ? initialPage : 'home');
     renderAll();
     syncDB();
     setInterval(syncDB, 15000);
