@@ -1304,8 +1304,8 @@
     }
 
     function matchesDateFilter(dateStr, monthVal, fromD, toD) {
-      const dt = parseArabicOrIsoDate(dateStr);
       if (!monthVal && !fromD && !toD) return true;
+      const dt = parseArabicOrIsoDate(dateStr);
       if (!dt) return false;
       if (monthVal) {
         const [yr, mo] = monthVal.split('-').map(Number);
@@ -1316,6 +1316,16 @@
       return true;
     }
 
+    function normalizeRecordDate(rec) {
+      if (!rec) return '';
+      if (rec.createdAt) return rec.createdAt;
+      if (rec.approvedAt) return rec.approvedAt;
+      if (typeof rec.timestamp === 'number') return new Date(rec.timestamp).toISOString().slice(0, 10);
+      const idMatch = String(rec.id || '').match(/(\d{13})/);
+      if (idMatch) return new Date(Number(idMatch[1])).toISOString().slice(0, 10);
+      return '';
+    }
+
     function getFilteredReportData() {
       const monthVal = document.getElementById('repMonth')?.value || '';
       const fac = document.getElementById('repFaculty')?.value || 'all';
@@ -1324,18 +1334,26 @@
       const st = document.getElementById('repStatus')?.value || 'all';
       const fromD = fromVal ? new Date(fromVal + 'T00:00:00') : null;
       const toD = toVal ? new Date(toVal + 'T23:59:59') : null;
+      const hasDateFilter = Boolean(monthVal || fromVal || toVal);
 
       const rows = Object.values(state.donations || {}).filter(d => {
         const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
         const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name);
         if (fac !== 'all' && df !== fac) return false;
         if (st !== 'all' && (d.status || 'pending') !== st) return false;
-        return matchesDateFilter(d.createdAt || d.approvedAt, monthVal, fromD, toD);
+        if (!hasDateFilter) return true;
+        const rawDate = normalizeRecordDate(d);
+        if (!rawDate) return true;
+        return matchesDateFilter(rawDate, monthVal, fromD, toD);
       });
 
-      const expensesFiltered = Object.values(state.expenses || {}).filter(ex =>
-        fac === 'all' && matchesDateFilter(ex.createdAt, monthVal, fromD, toD)
-      );
+      const expensesFiltered = Object.values(state.expenses || {}).filter(ex => {
+        if (fac !== 'all') return false;
+        if (!hasDateFilter) return true;
+        const rawDate = normalizeRecordDate(ex);
+        if (!rawDate) return true;
+        return matchesDateFilter(rawDate, monthVal, fromD, toD);
+      });
 
       const collected = rows.filter(d => d.status === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
       const delivered = expensesFiltered.reduce((s, e) => s + Number(e.amount || 0), 0);
@@ -1353,10 +1371,15 @@
 
       const tbody = document.getElementById('reportTableBody');
       if (tbody) {
+        const totalDonations = Object.keys(state.donations || {}).length;
+        const emptyMsg = totalDonations === 0
+          ? 'لا توجد عُهد أو تبرعات مسجلة في قاعدة البيانات حالياً.'
+          : 'لا توجد سجلات تطابق الفلتر المحدد — جرّب «إعادة ضبط الفلاتر (عرض الكل)».';
         tbody.innerHTML = m.rows.length ? m.rows.map(d => {
           const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
           const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '—';
           const ok = d.status === 'approved';
+          const dtLabel = normalizeRecordDate(d) || '—';
           return `<tr>
             <td class="py-2.5 px-3 font-bold">${d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : '—')}</td>
             <td class="py-2.5 px-3 text-xs">${df}</td>
@@ -1364,9 +1387,9 @@
             <td class="py-2.5 px-3 text-xs">${d.method || '—'}</td>
             <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمد' : 'معلق'}</span></td>
-            <td class="py-2.5 px-3 text-xs text-slate-500">${d.createdAt || '—'}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${dtLabel}</td>
           </tr>`;
-        }).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">لا توجد سجلات تطابق الفلتر المحدد.</td></tr>`;
+        }).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">${emptyMsg}</td></tr>`;
       }
     }
 
