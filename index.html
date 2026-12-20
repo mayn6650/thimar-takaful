@@ -350,6 +350,7 @@
           <div class="flex flex-wrap gap-2">
             <button onclick="exportFilteredReportCSV()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">تصدير التقرير المفلتر CSV</button>
             <button onclick="exportFilteredReportJSON()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold">تصدير التقرير المفلتر JSON</button>
+            <button onclick="printFilteredReportPDF()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold">طباعة / حفظ PDF</button>
             <button onclick="resetReportFilters()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">إعادة ضبط الفلاتر</button>
           </div>
 
@@ -373,21 +374,46 @@
       </div>
 
       <!-- تبويب 3: الحالات والمصروفات -->
-      <div id="dtab-finance" class="dtab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <form onsubmit="handleAddCase(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-          <h3 class="font-extrabold text-sm">إضافة حالة دعم</h3>
-          <input id="caseTitle" type="text" required placeholder="عنوان الحالة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="caseCategory" type="text" placeholder="التصنيف (مثال: إيجار سكن، إعاشة)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="caseTarget" type="number" min="1" required placeholder="المبلغ المستهدف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <textarea id="caseDesc" rows="2" required placeholder="الوصف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">نشر الحالة</button>
-        </form>
-        <form onsubmit="handleAddExpense(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-          <h3 class="font-extrabold text-sm">تسجيل مصروف</h3>
-          <input id="expTitle" type="text" required placeholder="بند المصروف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="expAmount" type="number" min="1" required placeholder="القيمة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">حفظ المصروف</button>
-        </form>
+      <div id="dtab-finance" class="dtab-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <form onsubmit="handleAddCase(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-sm">إضافة حالة دعم</h3>
+            <input id="caseTitle" type="text" required placeholder="عنوان الحالة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="caseCategory" type="text" placeholder="التصنيف (مثال: إيجار سكن، إعاشة)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="caseTarget" type="number" min="1" required placeholder="المبلغ المستهدف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <textarea id="caseDesc" rows="2" required placeholder="الوصف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">نشر الحالة</button>
+          </form>
+          <form onsubmit="handleAddExpense(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-sm">تسجيل مصروف</h3>
+            <input id="expTitle" type="text" required placeholder="بند المصروف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="expAmount" type="number" min="1" required placeholder="القيمة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">حفظ المصروف</button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-900">إدارة الحالات المنشورة (إغلاق / فتح / حذف)</h3>
+            <div id="adminCasesList" class="space-y-2.5 max-h-80 overflow-y-auto scrollbar-thin"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-900">سجل المصروفات المسجلة</h3>
+            <div class="overflow-x-auto scrollbar-thin max-h-80">
+              <table class="w-full text-right text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-2.5">البند</th>
+                    <th class="py-2 px-2.5">القيمة</th>
+                    <th class="py-2 px-2.5">التاريخ</th>
+                    <th class="py-2 px-2.5">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="adminExpensesBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- تبويب 4: طرق الدفع اليدوية -->
@@ -425,6 +451,10 @@
             <div class="pm-bank-fields hidden">
               <label class="block text-xs font-bold text-slate-600 mb-1">الآيبان (اختياري)</label>
               <input id="pmIban" type="text" placeholder="EG..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة / تعليمات التحويل لهذه الوسيلة (اختياري)</label>
+              <input id="pmNote" type="text" placeholder="مثال: التحويل متاح 24 ساعة - يرجى كتابة اسم الحالة في الملاحظات" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
             </div>
           </div>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-xs sm:text-sm font-bold">حفظ طريقة الدفع</button>
@@ -510,7 +540,7 @@
         <button onclick="closeDonateModal()" class="p-1.5 rounded-lg hover:bg-slate-100">✕</button>
       </div>
 
-      <form onsubmit="submitPublicDonation(event)" class="space-y-3">
+      <form id="donateFormBox" onsubmit="submitPublicDonation(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">اختر وسيلة الدفع / التحويل</label>
           <select id="pubPmSelect" onchange="renderSelectedPmDetails()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"></select>
@@ -530,6 +560,20 @@
 
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">إرسال إشعار التبرع</button>
       </form>
+
+      <!-- شاشة التأكيد بعد إرسال التبرع -->
+      <div id="donateSuccessBox" class="hidden space-y-4 text-center py-2">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-extrabold">✓</div>
+        <div class="space-y-1">
+          <h4 class="font-extrabold text-base text-slate-900">تم استلام إشعار تبرعك بنجاح!</h4>
+          <p class="text-xs text-slate-500">الرقم المرجعي للمتابعة: <span id="donateRefBadge" class="font-extrabold text-brand-800 px-2 py-0.5 rounded-lg bg-brand-50"></span></p>
+        </div>
+        <div id="donateSummaryCard" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-right text-xs space-y-1 text-slate-700"></div>
+        <div class="space-y-2 pt-1">
+          <a id="donateWaSendBtn" href="#" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">💬 إرسال التفاصيل عبر واتساب المبادرة</a>
+          <button type="button" onclick="closeDonateModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إغلاق</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -553,7 +597,14 @@
       </div>
       <form onsubmit="handleLogin(event)" class="space-y-3">
         <input id="lUser" type="text" required autocomplete="username" placeholder="اسم المستخدم" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-        <input id="lPass" type="password" required autocomplete="current-password" placeholder="كلمة المرور" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="relative">
+          <input id="lPass" type="password" required autocomplete="current-password" placeholder="كلمة المرور" class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="button" onclick="togglePassVisibility()" id="lPassToggle" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-700 hover:text-brand-900">إظهار</button>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+          <input id="lRemember" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-600" />
+          <span>تذكر تسجيل دخولي على هذا الجهاز</span>
+        </label>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 text-white font-extrabold text-sm">دخول</button>
       </form>
       <p class="text-[11px] text-slate-500 text-center">في حال عدم الاتصال بالقاعدة يمكن الدخول التجريبي: <span class="font-bold">admin / 1234</span></p>
@@ -565,39 +616,15 @@
     const ACTIVE_PATH = 'thimar_takaful';
     const LOGO_SRC = 'logo.png';
     const LOCAL_CACHE_KEY = 'thimar_takaful_local_state_v1';
+    const AUTH_SESSION_KEY = 'thimar_takaful_saved_user_v1';
     const FACULTIES = ['كلية طب بشري', 'كلية طب أسنان', 'كلية الهندسة', 'كلية التمريض', 'كلية الحاسبات', 'كلية التجارة', 'كلية الصيدلة', 'أخرى'];
     const ROLES = { super_admin: 'مسؤول أساسي', sub_admin: 'مسؤول فرعي', delegate: 'مندوب' };
     const DEFAULT_SETTINGS = {
-      whatsapp: '201552233298',
+      whatsapp: '',
+      logoUrl: LOGO_SRC,
       impact: { students: '55', families: '92', ramadan: '3 مواسم' },
-      notes: 'يرجى إرفاق صورة الإيصال بعد التحويل ليتم اعتماده من أمين الخزينة.',
+      notes: 'يرجى تسجيل بيانات التحويل بعد الإرسال ليتم اعتماده من أمين الخزينة.',
       updatedAt: ''
-    };
-
-    const MOCK_INITIAL_DATA = {
-      users: {
-        admin: { id: 'usr_admin', name: 'محمد فضل المولى', username: 'admin', password: '1234', role: 'super_admin', faculty: '', whatsapp: '201552233298' },
-        del_eng: { id: 'usr_eng', name: 'أحمد علي حاج', username: 'eng_del', password: '123', role: 'delegate', faculty: 'كلية الهندسة', whatsapp: '201000526222' }
-      },
-      cases: {
-        case_1: { id: 'case_1', title: 'سكن طالب جامعي', category: 'إيجار سكن', target: 7000, description: 'مساندة طالب في سداد متأخرات إيجار السكن الجامعي بالمنصورة.', status: 'open', isPublic: true },
-        case_2: { id: 'case_2', title: 'كفالة أسرة متضررة', category: 'إعاشة شهرية', target: 4500, description: 'توفير سلة غذائية واحتياجات شهرية لأسرة سودانية.', status: 'open', isPublic: true }
-      },
-      donations: {
-        don_1: { id: 'don_1', caseId: 'case_1', note: 'فاعل خير (سكن طالب جامعي)', amount: 3200, method: 'إنستا باي - 01000526222', source: 'public', userId: 'usr_eng', submittedBy: 'أحمد علي حاج', faculty: 'كلية الهندسة', status: 'approved', createdAt: '2026-12-10' },
-        don_2: { id: 'don_2', caseId: 'case_2', note: 'مساهمة كلية الهندسة', amount: 1500, method: 'كاش (يد بيد)', source: 'delegate', userId: 'usr_eng', submittedBy: 'أحمد علي حاج', faculty: 'كلية الهندسة', status: 'pending', createdAt: '2026-12-15' }
-      },
-      expenses: {
-        exp_1: { id: 'exp_1', title: 'تحويل إيجار سكن', amount: 2500 }
-      },
-      periods: {
-        per_1: { id: 'per_1', label: 'ديسمبر 2026', collected: 3200, spent: 2500, note: 'ملخص إيجارات السكن والإعاشة' }
-      },
-      paymentMethods: {
-        pm_1: { id: 'pm_1', type: 'wallet', walletName: 'إنستا باي', walletNumber: '01000526222' },
-        pm_2: { id: 'pm_2', type: 'bank', bankName: 'بنكك', accountName: 'أحمد علي حاج', accountNumber: '56373783', iban: '' }
-      },
-      settings: { ...DEFAULT_SETTINGS }
     };
 
     let state = {
@@ -613,7 +640,7 @@
       dtab: 'delegates',
       donatingCaseId: null,
       receiptDataUrl: '',
-      isOfflineFallback: false
+      offlineMode: false
     };
 
     const toast = (m, err = false) => {
@@ -625,15 +652,21 @@
       window.__t = setTimeout(() => b.classList.add('hidden'), 3200);
     };
 
-    const api = async (path, method = 'GET', body = null) => {
-      const res = await fetch(`${DB_URL}/${path ? path + '.json' : '.json'}`, {
-        method,
-        headers: body ? { 'Content-Type': 'application/json' } : {},
-        body: body ? JSON.stringify(body) : null
-      });
-      if (!res.ok) throw new Error('Network error');
-      return res.json();
-    };
+    const api = (path, method = 'GET', body = null) => fetch(`${DB_URL}/${path ? path + '.json' : '.json'}`, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : null
+    }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+
+    const loadLogoForCanvas = src => new Promise(res => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+      img.src = src || LOGO_SRC;
+    });
+
+    const fmt = n => `${Number(n || 0).toLocaleString('ar-EG')} ج.م`;
 
     function saveLocalCache() {
       try {
@@ -652,20 +685,47 @@
     function loadLocalCacheOrMock() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
       } catch (_) {}
-      return MOCK_INITIAL_DATA;
+
+      return {
+        users: {
+          admin: { id: 'usr_admin', name: 'مسؤول المبادرة', username: 'admin', password: '1234', role: 'super_admin', faculty: '', whatsapp: '201000000000' },
+          del1: { id: 'usr_del1', name: 'أحمد محمد (مندوب الطب)', username: 'ahmed', password: '1234', role: 'delegate', faculty: 'كلية طب بشري', whatsapp: '201011111111' }
+        },
+        cases: {
+          case_1: { id: 'case_1', title: 'إيجار سكن طالب متعثر', category: 'إيجار سكن', target: 7000, description: 'مساهمة عاجلة لتغطية متأخرات إيجار سكن طالب سوداني بجامعة المنصورة.', status: 'open', isPublic: true },
+          case_2: { id: 'case_2', title: 'دعم إعاشة شهرية لأسرة', category: 'إعاشة', target: 4500, description: 'توفير سلة غذائية ومصروفات أساسية لأسرة متضررة.', status: 'open', isPublic: true }
+        },
+        donations: {
+          don_1: { id: 'don_1', caseId: 'case_1', note: 'فاعل خير (إيجار سكن طالب متعثر)', amount: 2500, method: 'إنستا باي - 010005262622', submittedBy: 'أحمد محمد (مندوب الطب)', userId: 'usr_del1', faculty: 'كلية طب بشري', status: 'approved', createdAt: new Date().toLocaleDateString('ar-EG') }
+        },
+        expenses: {},
+        periods: {
+          per_1: { id: 'per_1', label: 'مارس 2026', collected: 18500, spent: 16200, note: 'إعانات شهرية وإيجارات' }
+        },
+        paymentMethods: {
+          pm_ip: { id: 'pm_ip', type: 'wallet', walletName: 'إنستا باي', walletNumber: '010005262622', note: 'يرجى إرسال صورة الإيصال بعد التحويل' },
+          pm_bk: { id: 'pm_bk', type: 'bank', bankName: 'بنكك', accountName: 'مبادرة ثمار تكافل', accountNumber: '56373783', iban: '', note: '' }
+        },
+        settings: { ...DEFAULT_SETTINGS, whatsapp: '201552233298' }
+      };
     }
 
-    const loadLogoForCanvas = () => new Promise(res => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => res(img);
-      img.onerror = () => res(null);
-      img.src = LOGO_SRC;
-    });
-
-    const fmt = n => `${Number(n || 0).toLocaleString('ar-EG')} ج.م`;
+    async function persistWrite(path, method, body, applyLocalFn) {
+      applyLocalFn();
+      saveLocalCache();
+      if (!state.offlineMode) {
+        try {
+          await api(path, method, body);
+        } catch (_) {
+          state.offlineMode = true;
+        }
+      }
+    }
 
     function normalizeRecordMap(raw, prefix) {
       if (!raw || typeof raw !== 'object') return {};
@@ -713,7 +773,9 @@
       return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
     }
 
-    function applyDataBundle(bundle) {
+    function hydrateBundle(bundle, isLive) {
+      const active = (bundle && bundle.thimar_takaful) ? bundle.thimar_takaful : (bundle || {});
+      const legacy = (bundle && bundle.thimar_takaful_data) || {};
       const mergedUsers = {};
       const addUsers = src => Object.values(normalizeRecordMap(src, 'u')).forEach(u => {
         const uname = String(u.username || u.name || u.fullName || '').trim();
@@ -723,76 +785,55 @@
         if (mergedUsers[key] && mergedUsers[key].role === 'super_admin' && role !== 'super_admin') return;
         mergedUsers[key] = { ...u, id: u.id || key, name, username: uname, role, faculty: String(u.faculty || inferFacultyFromText(name)).trim(), whatsapp: u.whatsapp || u.phone || '' };
       });
-      addUsers(bundle.users);
+      if (bundle && bundle.users && !bundle.thimar_takaful) addUsers(bundle.users);
+      if (bundle && bundle.users && bundle.thimar_takaful) addUsers(bundle.users);
+      addUsers(legacy.users);
+      addUsers(active.users);
 
       state.users = mergedUsers;
-      state.cases = normalizeRecordMap(bundle.cases, 'case');
-      state.donations = normalizeRecordMap(bundle.donations, 'don');
-      state.expenses = normalizeRecordMap(bundle.expenses, 'exp');
-      state.periods = normalizeRecordMap(bundle.periods, 'per');
+      state.cases = normalizeRecordMap(active.cases, 'case');
+      state.donations = normalizeRecordMap(active.donations, 'don');
+      state.expenses = normalizeRecordMap(active.expenses || legacy.expenses, 'exp');
+      state.periods = normalizeRecordMap(active.periods || legacy.periods, 'per');
 
-      const rawSettings = bundle.settings || {};
-      const pmMap = normalizeRecordMap(bundle.paymentMethods, 'pm');
+      const rawSettings = active.settings || {};
+      const pmMap = normalizeRecordMap(active.paymentMethods, 'pm');
+      if (!Object.keys(pmMap).length) {
+        if (rawSettings.vfCash || rawSettings.vodafone) pmMap.pm_vf = { id: 'pm_vf', type: 'wallet', walletName: 'فودافون كاش', walletNumber: rawSettings.vfCash || rawSettings.vodafone };
+        if (rawSettings.instaPay || rawSettings.instapay) pmMap.pm_ip = { id: 'pm_ip', type: 'wallet', walletName: 'إنستا باي', walletNumber: rawSettings.instaPay || rawSettings.instapay };
+      }
       state.paymentMethods = pmMap;
       state.settings = {
         ...DEFAULT_SETTINGS,
         ...rawSettings,
+        logoUrl: LOGO_SRC,
         whatsapp: rawSettings.whatsapp || '',
         notes: rawSettings.instructions || rawSettings.notes || DEFAULT_SETTINGS.notes,
         impact: { ...DEFAULT_SETTINGS.impact, ...(rawSettings.impact || {}) }
       };
-
       if (state.currentUser) {
         const k = String(state.currentUser.username || '').toLowerCase();
         if (state.users[k]) state.currentUser = state.users[k];
       }
+      state.offlineMode = !isLive;
+      saveLocalCache();
     }
 
     async function syncDB() {
       try {
         const root = await api('');
-        const active = (root && root.thimar_takaful) || {};
-        const legacy = (root && root.thimar_takaful_data) || {};
-        const rawSettings = active.settings || {};
-        const pmMap = normalizeRecordMap(active.paymentMethods, 'pm');
-        if (!Object.keys(pmMap).length) {
-          if (rawSettings.vfCash || rawSettings.vodafone) pmMap.pm_vf = { id: 'pm_vf', type: 'wallet', walletName: 'فودافون كاش', walletNumber: rawSettings.vfCash || rawSettings.vodafone };
-          if (rawSettings.instaPay || rawSettings.instapay) pmMap.pm_ip = { id: 'pm_ip', type: 'wallet', walletName: 'إنستا باي', walletNumber: rawSettings.instaPay || rawSettings.instapay };
-        }
-
-        applyDataBundle({
-          users: { ...(root.users || {}), ...(legacy.users || {}), ...(active.users || {}) },
-          cases: active.cases || {},
-          donations: active.donations || {},
-          expenses: active.expenses || legacy.expenses || {},
-          periods: active.periods || legacy.periods || {},
-          paymentMethods: pmMap,
-          settings: rawSettings
-        });
-
-        state.isOfflineFallback = false;
-        saveLocalCache();
+        hydrateBundle(root || {}, true);
         document.getElementById('dbStatusText').textContent = 'متصل بالقاعدة';
         document.getElementById('dbStatusDot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
         document.getElementById('dbStatusBadge').className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
         renderAll();
-      } catch (_) {
-        state.isOfflineFallback = true;
-        applyDataBundle(loadLocalCacheOrMock());
+      } catch {
+        const fallback = loadLocalCacheOrMock();
+        hydrateBundle(fallback, false);
         document.getElementById('dbStatusText').textContent = 'وضع محلي';
         document.getElementById('dbStatusDot').className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
         document.getElementById('dbStatusBadge').className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
         renderAll();
-      }
-    }
-
-    async function persistWrite(path, method, payload, localUpdater) {
-      if (localUpdater) localUpdater();
-      saveLocalCache();
-      try {
-        await api(path, method, payload);
-      } catch (_) {
-        toast('تم الحفظ محلياً (سيتم المزامنة عند عودة الاتصال)', true);
       }
     }
 
@@ -801,9 +842,7 @@
       state.page = p;
       location.hash = p;
       document.querySelectorAll('.app-page').forEach(el => el.classList.toggle('hidden', el.id !== `page-${p}`));
-      document.querySelectorAll('.top-nav-btn').forEach(btn => {
-        btn.className = `top-nav-btn px-3 py-2 rounded-xl text-xs font-bold ${btn.dataset.page === p ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
-      });
+      document.querySelectorAll('.top-nav-btn').forEach(btn => btn.className = `top-nav-btn px-3 py-2 rounded-xl text-xs font-bold ${btn.dataset.page === p ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`);
       if (p === 'dashboard') renderDashboard();
     }
 
@@ -822,9 +861,19 @@
     function openLogin() {
       document.getElementById('lUser').value = '';
       document.getElementById('lPass').value = '';
+      document.getElementById('lPass').type = 'password';
+      document.getElementById('lPassToggle').textContent = 'إظهار';
       document.getElementById('loginModal').classList.remove('hidden');
     }
     const closeLogin = () => document.getElementById('loginModal').classList.add('hidden');
+
+    function togglePassVisibility() {
+      const inp = document.getElementById('lPass');
+      const btn = document.getElementById('lPassToggle');
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'إخفاء' : 'إظهار';
+    }
 
     async function handleLogin(e) {
       e.preventDefault();
@@ -838,6 +887,13 @@
       if (!found) return toast('اسم المستخدم أو كلمة المرور غير صحيحة', true);
       state.currentUser = found;
       state.dtab = 'delegates';
+      try {
+        if (document.getElementById('lRemember').checked) {
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ username: found.username, id: found.id }));
+        } else {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (_) {}
       closeLogin();
       renderAuth();
       toast(`مرحباً ${found.name}`);
@@ -846,6 +902,7 @@
 
     function logoutUser() {
       state.currentUser = null;
+      try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (_) {}
       renderAuth();
       navigatePage('home');
     }
@@ -863,10 +920,10 @@
     }
 
     function getCaseDonationStats(caseId) {
-      const target = Number(state.cases[caseId]?.target || 0);
-      const collected = Object.values(state.donations || {})
-        .filter(d => String(d.caseId || '') === String(caseId) && d.status === 'approved')
-        .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+      const c = Object.values(state.cases || {}).find(x => String(x.id) === String(caseId)) || {};
+      const target = Number(c.target || 0);
+      const approvedList = Object.values(state.donations || {}).filter(d => String(d.caseId) === String(caseId) && d.status === 'approved');
+      const collected = approvedList.reduce((s, d) => s + Number(d.amount || 0), 0);
       const remaining = Math.max(0, target - collected);
       const pct = target > 0 ? Math.min(100, Math.round((collected / target) * 100)) : 0;
       return { target, collected, remaining, pct };
@@ -880,49 +937,34 @@
       const periods = Object.values(state.periods || {});
       document.getElementById('periodsGrid').innerHTML = periods.length
         ? periods.map(p => {
-            const collected = Number(p.collected || 0);
-            const spent = Number(p.spent || 0);
-            const diff = collected - spent;
+            const col = Number(p.collected || 0);
+            const sp = Number(p.spent || 0);
+            const diff = col - sp;
             const isDeficit = diff < 0;
-            const isBalanced = diff === 0;
-            const statusLabel = isDeficit ? 'عجز' : (isBalanced ? 'متوازن' : 'فائض');
-            const badgeClass = isDeficit
-              ? 'bg-rose-100 text-rose-800 border-rose-200'
-              : (isBalanced ? 'bg-slate-200 text-slate-800 border-slate-300' : 'bg-emerald-100 text-emerald-800 border-emerald-200');
-            const diffBoxClass = isDeficit
-              ? 'bg-rose-50/80 border-rose-200 text-rose-700'
-              : (isBalanced ? 'bg-slate-100 border-slate-200 text-slate-700' : 'bg-emerald-50/80 border-emerald-200 text-emerald-700');
-
-            return `
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <p class="text-sm font-extrabold text-slate-900">${p.label}</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">${p.note || 'ملخص دوري'}</p>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeClass}">
-                    ${statusLabel}
-                  </span>
+            const statusBadge = diff === 0
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-800">متوازن (0 ج.م)</span>`
+              : isDeficit
+                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">عجز: ${fmt(Math.abs(diff))}</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">فائض: ${fmt(diff)}</span>`;
+            return `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-extrabold text-slate-900">${p.label}</p>
+                ${statusBadge}
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-200/80">
+                <div>
+                  <p class="text-slate-500">المبلغ المجموع</p>
+                  <p class="font-extrabold text-emerald-700 mt-0.5">${fmt(col)}</p>
                 </div>
-
-                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-center">
-                  <div class="p-2 rounded-xl bg-white border border-slate-200/80">
-                    <p class="text-[10px] font-bold text-slate-500">المبلغ المجموع</p>
-                    <p class="text-xs font-extrabold text-brand-800 mt-0.5">${fmt(collected)}</p>
-                  </div>
-                  <div class="p-2 rounded-xl bg-white border border-slate-200/80">
-                    <p class="text-[10px] font-bold text-slate-500">المبلغ المنفق</p>
-                    <p class="text-xs font-extrabold text-slate-800 mt-0.5">${fmt(spent)}</p>
-                  </div>
-                  <div class="p-2 rounded-xl border ${diffBoxClass}">
-                    <p class="text-[10px] font-bold">${isDeficit ? 'قيمة العجز' : (isBalanced ? 'الصافي' : 'قيمة الفائض')}</p>
-                    <p class="text-xs font-extrabold mt-0.5">${fmt(Math.abs(diff))}</p>
-                  </div>
+                <div>
+                  <p class="text-slate-500">المبلغ المنفق</p>
+                  <p class="font-extrabold text-slate-900 mt-0.5">${fmt(sp)}</p>
                 </div>
               </div>
-            `;
+              ${p.note ? `<p class="text-[11px] text-slate-500">${p.note}</p>` : ''}
+            </div>`;
           }).join('')
-        : `<p class="col-span-full text-xs text-slate-500">يمكن للمسؤول العام إضافة الملخصات الدورية من لوحة التحكم.</p>`;
+        : `<p class="col-span-full text-xs text-slate-500">يمكن للمسؤول العام إضافة ملخصات الفترات الدورية من لوحة التحكم.</p>`;
     }
 
     function renderCases() {
@@ -934,12 +976,13 @@
 
       document.getElementById('casesGrid').innerHTML = list.length ? list.map(c => {
         const stats = getCaseDonationStats(c.id);
+        const isDone = c.status === 'completed' || stats.pct >= 100;
         return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 flex flex-col justify-between">
+          <div id="case-card-${c.id}" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 flex flex-col justify-between">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-800">${c.category || 'دعم طلابي'}</span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${c.status === 'completed' || stats.pct >= 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700'}">${c.status === 'completed' || stats.pct >= 100 ? 'مكتملة' : 'مفتوحة'}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700'}">${isDone ? 'مكتملة' : 'مفتوحة'}</span>
               </div>
               <h3 class="font-extrabold text-base">${c.title}</h3>
               <p class="text-xs text-slate-600 leading-relaxed">${c.description || ''}</p>
@@ -957,14 +1000,24 @@
                 <span>المتبقي: ${fmt(stats.remaining)}</span>
                 <span>${stats.pct}%</span>
               </div>
-              <div class="flex items-center gap-2 pt-1">
-                <button onclick="openDonateModal('${encodeURIComponent(c.id)}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">تبرع الآن</button>
-                <button onclick="exportCasePosterPNG('${encodeURIComponent(c.id)}')" class="px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 text-xs font-bold">مشاركة كصورة</button>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                ${isDone
+                  ? `<span class="flex-1 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-center text-xs font-extrabold">اكتمل الدعم بحمد الله</span>`
+                  : `<button onclick="openDonateModal('${encodeURIComponent(c.id)}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">تبرع الآن</button>`
+                }
+                <button onclick="exportCasePosterPNG('${encodeURIComponent(c.id)}')" title="مشاركة كصورة" class="px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 text-xs font-bold">صورة</button>
+                <button onclick="copyCaseDirectLink('${encodeURIComponent(c.id)}')" title="نسخ رابط الحالة" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">رابط</button>
               </div>
             </div>
           </div>
         `;
       }).join('') : `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">لا توجد حالات مطابقة حالياً.</div>`;
+    }
+
+    function copyCaseDirectLink(encodedId) {
+      const base = location.href.split('#')[0];
+      const shareUrl = `${base}#case=${encodedId}`;
+      copyVal(shareUrl);
     }
 
     function openDonateModal(encodedId) {
@@ -974,6 +1027,8 @@
       const stats = getCaseDonationStats(cCase.id);
       state.donatingCaseId = cCase.id;
       state.receiptDataUrl = '';
+      document.getElementById('donateFormBox').classList.remove('hidden');
+      document.getElementById('donateSuccessBox').classList.add('hidden');
       document.getElementById('donateCaseTitle').textContent = `${cCase.title} — تم جمع ${fmt(stats.collected)} من ${fmt(stats.target)}`;
       document.getElementById('pubDonorName').value = '';
       document.getElementById('pubAmount').value = '';
@@ -996,9 +1051,10 @@
       const pm = state.paymentMethods[id];
       const box = document.getElementById('pubPmDetailsBox');
       if (!pm) { box.innerHTML = `<p>${state.settings.notes || 'تواصل مع واتساب المبادرة لتأكيد التحويل.'}</p>`; return; }
+      const noteHtml = pm.note ? `<p class="text-[11px] text-brand-800 font-semibold pt-1 border-t border-brand-200/70">ملاحظة: ${pm.note}</p>` : '';
       box.innerHTML = pm.type === 'bank'
-        ? `<p><strong>البنك:</strong> ${pm.bankName || ''}</p><p><strong>صاحب الحساب:</strong> ${pm.accountName || '—'}</p><p><strong>رقم الحساب:</strong> ${pm.accountNumber || ''}</p>${pm.iban ? `<p><strong>IBAN:</strong> ${pm.iban}</p>` : ''}`
-        : `<p><strong>المحفظة:</strong> ${pm.walletName || ''}</p><p><strong>الرقم:</strong> ${pm.walletNumber || ''}</p>`;
+        ? `<p><strong>البنك:</strong> ${pm.bankName || ''}</p><p><strong>صاحب الحساب:</strong> ${pm.accountName || '—'}</p><p><strong>رقم الحساب:</strong> ${pm.accountNumber || ''}</p>${pm.iban ? `<p><strong>IBAN:</strong> ${pm.iban}</p>` : ''}${noteHtml}`
+        : `<p><strong>المحفظة:</strong> ${pm.walletName || ''}</p><p><strong>الرقم:</strong> ${pm.walletNumber || ''}</p>${noteHtml}`;
     }
 
     function previewReceipt(e) {
@@ -1017,7 +1073,8 @@
           const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
           state.receiptDataUrl = dataUrl;
           const prev = document.getElementById('pubReceiptPreview');
-          prev.src = dataUrl; prev.classList.remove('hidden');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
         };
         img.src = reader.result;
       };
@@ -1029,22 +1086,41 @@
       if (!state.receiptDataUrl) return toast('يرجى اختيار صورة الإيصال أولاً', true);
       const pm = state.paymentMethods[document.getElementById('pubPmSelect').value];
       const cCase = Object.values(state.cases || {}).find(x => String(x.id) === String(state.donatingCaseId));
+      const donorName = document.getElementById('pubDonorName').value.trim();
+      const amountVal = Number(document.getElementById('pubAmount').value);
+      const methodLabel = pm ? (pm.type === 'bank' ? `${pm.bankName} - ${pm.accountNumber}` : `${pm.walletName} - ${pm.walletNumber}`) : 'تحويل مباشر';
+      const refCode = `#${String(Date.now()).slice(-4)}`;
       const id = `don_${Date.now()}`;
       const rec = {
         id,
+        refCode,
         caseId: state.donatingCaseId,
-        note: `${document.getElementById('pubDonorName').value.trim()} (${cCase ? cCase.title : 'حالة'})`,
-        amount: Number(document.getElementById('pubAmount').value),
-        method: pm ? (pm.type === 'bank' ? `${pm.bankName} - ${pm.accountNumber}` : `${pm.walletName} - ${pm.walletNumber}`) : 'تحويل مباشر',
+        note: `${donorName} (${cCase ? cCase.title : 'حالة'})`,
+        amount: amountVal,
+        method: methodLabel,
         source: 'public',
         receiptUrl: state.receiptDataUrl,
         status: 'pending',
         createdAt: new Date().toLocaleString('ar-EG')
       };
       await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec, () => { state.donations[id] = rec; });
-      closeDonateModal();
       renderCases();
-      toast('تم إرسال إشعار التبرع والإيصال بانتظار الاعتماد');
+
+      document.getElementById('donateFormBox').classList.add('hidden');
+      document.getElementById('donateSuccessBox').classList.remove('hidden');
+      document.getElementById('donateRefBadge').textContent = refCode;
+      document.getElementById('donateSummaryCard').innerHTML = `
+        <p><strong>المتبرع:</strong> ${donorName}</p>
+        <p><strong>الحالة:</strong> ${cCase ? cCase.title : 'دعم عام'}</p>
+        <p><strong>المبلغ:</strong> ${fmt(amountVal)}</p>
+        <p><strong>وسيلة التحويل:</strong> ${methodLabel}</p>
+      `;
+      const waClean = cleanWaNumber(state.settings.whatsapp);
+      const msg = encodeURIComponent(`السلام عليكم، تم تحويل تبرع لمبادرة ثمار تكافل:\n• الرقم المرجعي: ${refCode}\n• المتبرع: ${donorName}\n• الحالة: ${cCase ? cCase.title : ''}\n• المبلغ: ${amountVal} ج.م\n• الوسيلة: ${methodLabel}`);
+      const waBtn = document.getElementById('donateWaSendBtn');
+      waBtn.href = waClean ? `https://wa.me/${waClean}?text=${msg}` : '#';
+      waBtn.classList.toggle('hidden', !waClean);
+      toast('تم تسجيل تبرعك بنجاح');
     }
 
     function openReceiptView(id) {
@@ -1066,12 +1142,14 @@
 
       const methods = Object.values(state.paymentMethods || {});
       document.getElementById('paymentMethodsGrid').innerHTML = methods.length ? methods.map(m => m.type === 'bank'
-        ? `<div class="p-4 rounded-2xl bg-brand-50 border border-brand-100 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-brand-900">بنك: ${m.bankName || ''}</span><button onclick="copyVal('${m.accountNumber || ''}')" class="px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-[11px] font-bold text-brand-800">نسخ</button></div><p class="text-xs text-slate-700">الاسم: <strong>${m.accountName || '—'}</strong></p><p class="text-sm font-extrabold text-slate-900 break-all">${m.accountNumber || ''}</p>${m.iban ? `<p class="text-[11px] text-slate-600 break-all">IBAN: ${m.iban}</p>` : ''}</div>`
-        : `<div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-rose-800">محفظة: ${m.walletName || ''}</span><button onclick="copyVal('${m.walletNumber || ''}')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold text-rose-700">نسخ</button></div><p class="text-sm font-extrabold text-slate-900 break-all">${m.walletNumber || ''}</p></div>`
+        ? `<div class="p-4 rounded-2xl bg-brand-50 border border-brand-100 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-brand-900">بنك: ${m.bankName || ''}</span><button onclick="copyVal('${m.accountNumber || ''}')" class="px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-[11px] font-bold text-brand-800">نسخ</button></div><p class="text-xs text-slate-700">الاسم: <strong>${m.accountName || '—'}</strong></p><p class="text-sm font-extrabold text-slate-900 break-all">${m.accountNumber || ''}</p>${m.iban ? `<p class="text-[11px] text-slate-600 break-all">IBAN: ${m.iban}</p>` : ''}${m.note ? `<p class="text-[11px] text-brand-800 font-semibold pt-1 border-t border-brand-200/70">${m.note}</p>` : ''}</div>`
+        : `<div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-rose-800">محفظة: ${m.walletName || ''}</span><button onclick="copyVal('${m.walletNumber || ''}')" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold text-rose-700">نسخ</button></div><p class="text-sm font-extrabold text-slate-900 break-all">${m.walletNumber || ''}</p>${m.note ? `<p class="text-[11px] text-rose-900 font-semibold pt-1 border-t border-rose-200/70">${m.note}</p>` : ''}</div>`
       ).join('') : `<p class="col-span-full text-sm text-slate-500">لم تُضف طرق دفع بعد.</p>`;
 
       const logoBox = document.getElementById('brandLogoBox');
-      if (logoBox) logoBox.innerHTML = `<img src="${LOGO_SRC}" alt="شعار" class="w-full h-full object-contain" onerror="const p=this.parentElement; this.remove(); if(p) p.textContent='ث';" />`;
+      if (logoBox) {
+        logoBox.innerHTML = `<img src="${LOGO_SRC}" alt="شعار" class="w-full h-full object-contain" onerror="const p=this.parentElement; this.remove(); if(p) p.textContent='ث';" />`;
+      }
     }
 
     function switchDTab(t) {
@@ -1081,9 +1159,7 @@
       if (['team', 'payments', 'reportsTab'].includes(t) && !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
       state.dtab = t;
       document.querySelectorAll('.dtab-panel').forEach(el => el.classList.toggle('hidden', el.id !== `dtab-${t}`));
-      document.querySelectorAll('.dtab-btn').forEach(b => {
-        b.className = `dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${b.dataset.dtab === t ? 'bg-brand-700 text-white' : 'bg-white border border-slate-200'}`;
-      });
+      document.querySelectorAll('.dtab-btn').forEach(b => b.className = `dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${b.dataset.dtab === t ? 'bg-brand-700 text-white' : 'bg-white border border-slate-200'}`);
       if (t === 'reportsTab') renderFilteredReport();
     }
 
@@ -1097,7 +1173,8 @@
     const findUserByIdOrName = (id, name) => Object.values(state.users || {}).find(u => String(u.id) === String(id) || (name && String(u.name).toLowerCase() === String(name).toLowerCase())) || {};
 
     function renderDashboard() {
-      const u = state.currentUser; if (!u) return;
+      const u = state.currentUser;
+      if (!u) return;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const isSuper = u.role === 'super_admin';
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
@@ -1107,9 +1184,7 @@
 
       const dels = Object.values(state.users).filter(x => x.role === 'delegate');
       const sel = document.getElementById('donDelegate');
-      sel.innerHTML = u.role === 'delegate'
-        ? `<option value="${u.id}">${u.name}</option>`
-        : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
+      sel.innerHTML = u.role === 'delegate' ? `<option value="${u.id}">${u.name}</option>` : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
       sel.disabled = u.role === 'delegate';
 
       if (isAdmin) {
@@ -1124,6 +1199,7 @@
         document.getElementById('dashStatBalance').textContent = fmt(app - exp);
         renderTeam();
         renderAdminPaymentMethods();
+        renderAdminCasesAndExpenses();
         renderFilteredReport();
       }
       if (isSuper) {
@@ -1140,7 +1216,8 @@
     }
 
     function renderDonations() {
-      const u = state.currentUser; if (!u) return;
+      const u = state.currentUser;
+      if (!u) return;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const q = isAdmin ? (document.getElementById('filterName').value || '').trim().toLowerCase() : '';
       const fac = isAdmin ? document.getElementById('filterFaculty').value : 'all';
@@ -1214,20 +1291,22 @@
       diffEl.className = `text-xl font-extrabold mt-1 ${m.diff < 0 ? 'text-rose-700' : 'text-emerald-700'}`;
 
       const tbody = document.getElementById('reportTableBody');
-      tbody.innerHTML = m.rows.length ? m.rows.map(d => {
-        const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
-        const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '—';
-        const ok = d.status === 'approved';
-        return `<tr>
-          <td class="py-2.5 px-3 font-bold">${d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : '—')}</td>
-          <td class="py-2.5 px-3 text-xs">${df}</td>
-          <td class="py-2.5 px-3">${d.note || '—'}</td>
-          <td class="py-2.5 px-3 text-xs">${d.method || '—'}</td>
-          <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
-          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمد' : 'بانتظار الاعتماد'}</span></td>
-          <td class="py-2.5 px-3 text-xs text-slate-500">${d.createdAt || '—'}</td>
-        </tr>`;
-      }).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">لا توجد سجلات مطابقة للفلاتر المحددة.</td></tr>`;
+      if (tbody) {
+        tbody.innerHTML = m.rows.length ? m.rows.map(d => {
+          const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
+          const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '—';
+          const ok = d.status === 'approved';
+          return `<tr>
+            <td class="py-2.5 px-3 font-bold">${d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : '—')}</td>
+            <td class="py-2.5 px-3 text-xs">${df}</td>
+            <td class="py-2.5 px-3">${d.note || '—'}</td>
+            <td class="py-2.5 px-3 text-xs">${d.method || '—'}</td>
+            <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمد' : 'معلق'}</span></td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${d.createdAt || '—'}</td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">لا توجد سجلات تطابق الفلتر المحدد.</td></tr>`;
+      }
     }
 
     function resetReportFilters() {
@@ -1240,18 +1319,11 @@
 
     function exportFilteredReportCSV() {
       const m = getFilteredReportData();
-      const rows = [['المندوب / المصدر', 'الكلية', 'البيان', 'الطريقة', 'المبلغ', 'الحالة', 'التاريخ']].concat(
+      const rows = [['المندوب / المصدر', 'الكلية', 'البيان', 'طريقة الاستلام', 'المبلغ', 'الحالة', 'التاريخ']].concat(
         m.rows.map(d => {
           const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
-          return [
-            d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : ''),
-            d.faculty || du.faculty || '',
-            d.note || '',
-            d.method || '',
-            d.amount || 0,
-            d.status || 'pending',
-            d.createdAt || ''
-          ];
+          const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name) || '';
+          return [d.submittedBy || d.delegateName || (d.source === 'public' ? 'تبرع مباشر' : ''), df, d.note || '', d.method || '', d.amount || 0, d.status === 'approved' ? 'معتمد' : 'معلق', d.createdAt || ''];
         })
       );
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1275,62 +1347,139 @@
       a.click();
     }
 
+    function printFilteredReportPDF() {
+      const m = getFilteredReportData();
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) return toast('يرجى السماح بالنوافذ المنبثقة للطباعة', true);
+      const rowsHtml = m.rows.map(d => {
+        const du = findUserByIdOrName(d.userId || d.delegateId, d.submittedBy || d.delegateName);
+        const df = d.faculty || du.faculty || '—';
+        return `<tr>
+          <td>${d.submittedBy || d.delegateName || 'تبرع مباشر'}</td>
+          <td>${df}</td>
+          <td>${d.note || '—'}</td>
+          <td>${d.method || '—'}</td>
+          <td>${fmt(d.amount)}</td>
+          <td>${d.status === 'approved' ? 'معتمد' : 'معلق'}</td>
+          <td>${d.createdAt || '—'}</td>
+        </tr>`;
+      }).join('');
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير مبادرة ثمار تكافل</title>
+        <style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#0f172a}h1{color:#0f766e;margin:0 0 6px}p{margin:0 0 14px;color:#475569;font-size:13px}.cards{display:flex;gap:12px;margin-bottom:18px}.card{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:10px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:right}th{background:#f1f5f9}</style>
+      </head><body>
+        <h1>مبادرة ثمار تكافل — التقرير المالي</h1>
+        <p>تاريخ الاستخراج: ${new Date().toLocaleString('ar-EG')} | الكلية: ${m.fac === 'all' ? 'الكل' : m.fac}</p>
+        <div class="cards">
+          <div class="card"><strong>المبلغ المجموع (معتمد):</strong><br>${fmt(m.collected)}</div>
+          <div class="card"><strong>المصروفات / المسلم:</strong><br>${fmt(m.delivered)}</div>
+          <div class="card"><strong>الصافي / الفارق:</strong><br>${fmt(m.diff)}</div>
+        </div>
+        <table><thead><tr><th>المندوب / المصدر</th><th>الكلية</th><th>البيان</th><th>الوسيلة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        <script>window.onload=function(){window.print();}<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
     async function exportCasePosterPNG(encodedId) {
       const id = decodeURIComponent(encodedId);
       const cCase = Object.values(state.cases || {}).find(x => String(x.id) === String(id));
       if (!cCase) return;
       const stats = getCaseDonationStats(cCase.id);
-      const logoImg = await loadLogoForCanvas();
+      const logoImg = await loadLogoForCanvas(LOGO_SRC);
 
-      const W = 1080, H = 1280;
-      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const W = 1080, H = 1320;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
       const ctx = c.getContext('2d');
 
       const grad = ctx.createLinearGradient(0, 0, W, 0);
-      grad.addColorStop(0, '#0f766e'); grad.addColorStop(1, '#115e59');
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 310);
+      grad.addColorStop(0, '#0f766e');
+      grad.addColorStop(1, '#115e59');
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 290);
 
-      if (logoImg) ctx.drawImage(logoImg, W - 195, 58, 125, 125);
-      ctx.direction = 'rtl'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff'; ctx.font = '800 48px Cairo, sans-serif'; ctx.fillText('مُبادرة ثمار تكافل', W / 2, 165);
-      ctx.font = '700 28px Cairo, sans-serif'; ctx.fillText(cCase.category || 'حالة دعم طلابي', W / 2, 238);
+      if (logoImg) { ctx.drawImage(logoImg, W - 190, 52, 120, 120); }
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 48px Cairo, sans-serif';
+      ctx.fillText('مُبادرة ثمار تكافل', W / 2, 155);
+      ctx.font = '700 28px Cairo, sans-serif';
+      ctx.fillText(cCase.category || 'حالة دعم طلابي', W / 2, 225);
 
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(65, 365, W - 130, 535, 38); ctx.fill();
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(65, 340, W - 130, 590, 38);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-      ctx.fillStyle = '#0f172a'; ctx.font = '800 42px Cairo, sans-serif'; ctx.fillText(cCase.title || '', W / 2, 455);
-      ctx.fillStyle = '#334155'; ctx.font = '600 30px Cairo, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 42px Cairo, sans-serif';
+      ctx.fillText(cCase.title || '', W / 2, 425);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 29px Cairo, sans-serif';
       const words = String(cCase.description || '').split(' ');
-      let line = '', ly = 535;
+      let line = '', ly = 500;
       for (const w of words) {
         const t = line ? `${line} ${w}` : w;
-        if (ctx.measureText(t).width > W - 230) { ctx.fillText(line, W / 2, ly); line = w; ly += 46; }
-        else line = t;
+        if (ctx.measureText(t).width > W - 230) {
+          ctx.fillText(line, W / 2, ly);
+          line = w;
+          ly += 44;
+        } else {
+          line = t;
+        }
       }
       if (line) ctx.fillText(line, W / 2, ly);
 
       // شريط التقدم والمبالغ (المجموع / المستهدف / المتبقي)
-      const barX = 125, barY = 675, barW = W - 250, barH = 30;
-      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 15); ctx.fill();
-      ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(12, (barW * stats.pct) / 100), barH, 15); ctx.fill();
+      const barX = 130, barY = 675, barW = W - 260, barH = 26;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 13);
+      ctx.fill();
+      if (stats.pct > 0) {
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.roundRect(barX + barW * (1 - stats.pct / 100), barY, barW * (stats.pct / 100), barH, 13);
+        ctx.fill();
+      }
 
-      ctx.fillStyle = '#047857'; ctx.font = '800 34px Cairo, sans-serif'; ctx.fillText(`تم جمع: ${fmt(stats.collected)} (${stats.pct}%)`, W / 2, 765);
-      ctx.fillStyle = '#0f766e'; ctx.font = '800 34px Cairo, sans-serif'; ctx.fillText(`المستهدف: ${fmt(stats.target)}`, W / 2, 818);
-      ctx.fillStyle = '#334155'; ctx.font = '700 30px Cairo, sans-serif'; ctx.fillText(`المتبقي: ${fmt(stats.remaining)}`, W / 2, 868);
+      ctx.fillStyle = '#047857';
+      ctx.font = '800 32px Cairo, sans-serif';
+      ctx.fillText(`تم جمع: ${fmt(stats.collected)} (${stats.pct}%)`, W / 2, 760);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 32px Cairo, sans-serif';
+      ctx.fillText(`المستهدف: ${fmt(stats.target)}  |  المتبقي: ${fmt(stats.remaining)}`, W / 2, 825);
 
       const methods = Object.values(state.paymentMethods || {}).slice(0, 4);
-      ctx.fillStyle = '#0f172a'; ctx.font = '700 26px Cairo, sans-serif';
-      methods.forEach((pm, idx) => ctx.fillText(pm.type === 'bank' ? `${pm.bankName}: ${pm.accountNumber}` : `${pm.walletName}: ${pm.walletNumber}`, W / 2, 965 + idx * 46));
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 26px Cairo, sans-serif';
+      methods.forEach((pm, idx) => {
+        ctx.fillText(pm.type === 'bank' ? `${pm.bankName}: ${pm.accountNumber}` : `${pm.walletName}: ${pm.walletNumber}`, W / 2, 1000 + idx * 46);
+      });
       if (state.settings.whatsapp) {
-        ctx.fillStyle = '#047857'; ctx.font = '700 26px Cairo, sans-serif';
-        ctx.fillText(`واتساب الإشعارات: ${state.settings.whatsapp}`, W / 2, 1210);
+        ctx.fillStyle = '#047857';
+        ctx.font = '700 26px Cairo, sans-serif';
+        ctx.fillText(`واتساب الإشعارات: ${state.settings.whatsapp}`, W / 2, 1235);
       }
 
       const blob = await new Promise(res => c.toBlob(res, 'image/png'));
       const file = new File([blob], `thimar-case-${id}.png`, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: cCase.title });
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `thimar-case-${id}.png`; a.click(); }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: cCase.title });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `thimar-case-${id}.png`;
+        a.click();
+      }
     }
 
     async function handleAddDonation(e) {
@@ -1338,7 +1487,18 @@
       const isAdmin = ['super_admin', 'sub_admin'].includes(state.currentUser.role);
       const del = isAdmin ? (Object.values(state.users).find(x => String(x.id) === String(document.getElementById('donDelegate').value)) || state.currentUser) : state.currentUser;
       const id = `don_${Date.now()}`;
-      const rec = { id, note: document.getElementById('donDonor').value.trim(), amount: Number(document.getElementById('donAmount').value), method: document.getElementById('donMethod').value, userId: del.id, submittedBy: del.name, faculty: del.faculty || '', whatsapp: del.whatsapp || '', status: 'pending', createdAt: new Date().toLocaleString('ar-EG') };
+      const rec = {
+        id,
+        note: document.getElementById('donDonor').value.trim(),
+        amount: Number(document.getElementById('donAmount').value),
+        method: document.getElementById('donMethod').value,
+        userId: del.id,
+        submittedBy: del.name,
+        faculty: del.faculty || '',
+        whatsapp: del.whatsapp || '',
+        status: 'pending',
+        createdAt: new Date().toLocaleString('ar-EG')
+      };
       await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec, () => { state.donations[id] = rec; });
       e.target.reset();
       renderDashboard();
@@ -1347,11 +1507,34 @@
 
     async function setDonStatus(id, status) {
       const patch = { status };
-      if (status === 'approved') { patch.approvedBy = state.currentUser.username || state.currentUser.name; patch.approvedAt = new Date().toLocaleString('ar-EG'); }
-      await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PATCH', patch, () => { state.donations[id] = { ...state.donations[id], ...patch }; });
+      if (status === 'approved') {
+        patch.approvedBy = state.currentUser.username || state.currentUser.name;
+        patch.approvedAt = new Date().toLocaleString('ar-EG');
+        patch.receiptUrl = null;
+      }
+      await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PATCH', patch, () => {
+        const updated = { ...state.donations[id], ...patch };
+        if (status === 'approved') delete updated.receiptUrl;
+        state.donations[id] = updated;
+      });
+
+      const don = state.donations[id];
+      if (status === 'approved' && don && don.caseId && state.cases[don.caseId]) {
+        const stats = getCaseDonationStats(don.caseId);
+        if (stats.target > 0 && stats.collected >= stats.target && state.cases[don.caseId].status !== 'completed') {
+          await persistWrite(`${ACTIVE_PATH}/cases/${don.caseId}`, 'PATCH', { status: 'completed' }, () => {
+            state.cases[don.caseId].status = 'completed';
+          });
+          toast('تم اعتماد العهدة وإغلاق الحالة تلقائياً لاكتمال المبلغ!');
+          renderDashboard();
+          renderCases();
+          return;
+        }
+      }
+
       renderDashboard();
       renderCases();
-      toast('تم التحديث');
+      toast(status === 'approved' ? 'تم اعتماد العهدة وحذف الإيصال لتخفيف القاعدة' : 'تم التحديث');
     }
 
     async function handleAddCase(e) {
@@ -1361,27 +1544,90 @@
       await persistWrite(`${ACTIVE_PATH}/cases/${id}`, 'PUT', rec, () => { state.cases[id] = rec; });
       e.target.reset();
       renderCases();
+      renderAdminCasesAndExpenses();
       toast('تم نشر الحالة');
+    }
+
+    async function toggleCaseStatus(id) {
+      const c = state.cases[id];
+      if (!c) return;
+      const next = c.status === 'completed' ? 'open' : 'completed';
+      await persistWrite(`${ACTIVE_PATH}/cases/${id}`, 'PATCH', { status: next }, () => { state.cases[id].status = next; });
+      renderCases();
+      renderAdminCasesAndExpenses();
+      toast(next === 'completed' ? 'تم إغلاق الحالة' : 'تمت إعادة فتح الحالة');
+    }
+
+    async function deleteCase(id) {
+      await persistWrite(`${ACTIVE_PATH}/cases/${id}`, 'DELETE', null, () => { delete state.cases[id]; });
+      renderCases();
+      renderAdminCasesAndExpenses();
+      toast('تم حذف الحالة');
     }
 
     async function handleAddExpense(e) {
       e.preventDefault();
       const id = `exp_${Date.now()}`;
-      const rec = { id, title: document.getElementById('expTitle').value.trim(), amount: Number(document.getElementById('expAmount').value) };
+      const rec = {
+        id,
+        title: document.getElementById('expTitle').value.trim(),
+        amount: Number(document.getElementById('expAmount').value),
+        createdAt: new Date().toLocaleDateString('ar-EG'),
+        addedBy: state.currentUser ? state.currentUser.name : ''
+      };
       await persistWrite(`${ACTIVE_PATH}/expenses/${id}`, 'PUT', rec, () => { state.expenses[id] = rec; });
       e.target.reset();
       renderDashboard();
       toast('تم تسجيل المصروف');
     }
 
+    async function deleteExpense(id) {
+      await persistWrite(`${ACTIVE_PATH}/expenses/${id}`, 'DELETE', null, () => { delete state.expenses[id]; });
+      renderDashboard();
+      toast('تم حذف المصروف');
+    }
+
+    function renderAdminCasesAndExpenses() {
+      const casesBox = document.getElementById('adminCasesList');
+      if (casesBox) {
+        const list = Object.values(state.cases || {});
+        casesBox.innerHTML = list.length ? list.map(c => {
+          const stats = getCaseDonationStats(c.id);
+          const isDone = c.status === 'completed';
+          return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-extrabold text-slate-900 truncate">${c.title}</p>
+              <p class="text-slate-500">المجموع: <strong class="text-emerald-700">${fmt(stats.collected)}</strong> / ${fmt(c.target)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="toggleCaseStatus('${c.id}')" class="px-2.5 py-1 rounded-lg font-bold ${isDone ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${isDone ? 'إعادة فتح' : 'إغلاق'}</button>
+              <button onclick="deleteCase('${c.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">حذف</button>
+            </div>
+          </div>`;
+        }).join('') : `<p class="text-xs text-slate-500">لا توجد حالات مضافة.</p>`;
+      }
+
+      const expBody = document.getElementById('adminExpensesBody');
+      if (expBody) {
+        const exps = Object.values(state.expenses || {});
+        expBody.innerHTML = exps.length ? exps.map(ex => `<tr>
+          <td class="py-2 px-2.5 font-bold">${ex.title}</td>
+          <td class="py-2 px-2.5 font-extrabold text-rose-700">${fmt(ex.amount)}</td>
+          <td class="py-2 px-2.5 text-slate-500">${ex.createdAt || '—'}</td>
+          <td class="py-2 px-2.5"><button onclick="deleteExpense('${ex.id}')" class="text-rose-600 font-bold">حذف</button></td>
+        </tr>`).join('') : `<tr><td colspan="4" class="py-4 text-center text-slate-400">لا توجد مصروفات مسجلة.</td></tr>`;
+      }
+    }
+
     async function handleAddPaymentMethod(e) {
       e.preventDefault();
       if (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
       const type = document.getElementById('pmType').value;
+      const note = document.getElementById('pmNote').value.trim();
       const id = `pm_${Date.now()}`;
       const rec = type === 'bank'
-        ? { id, type: 'bank', bankName: document.getElementById('pmBankName').value.trim(), accountName: document.getElementById('pmAccountName').value.trim(), accountNumber: document.getElementById('pmAccountNumber').value.trim(), iban: document.getElementById('pmIban').value.trim() }
-        : { id, type: 'wallet', walletName: document.getElementById('pmWalletName').value.trim(), walletNumber: document.getElementById('pmWalletNumber').value.trim() };
+        ? { id, type: 'bank', bankName: document.getElementById('pmBankName').value.trim(), accountName: document.getElementById('pmAccountName').value.trim(), accountNumber: document.getElementById('pmAccountNumber').value.trim(), iban: document.getElementById('pmIban').value.trim(), note }
+        : { id, type: 'wallet', walletName: document.getElementById('pmWalletName').value.trim(), walletNumber: document.getElementById('pmWalletNumber').value.trim(), note };
       await persistWrite(`${ACTIVE_PATH}/paymentMethods/${id}`, 'PUT', rec, () => { state.paymentMethods[id] = rec; });
       e.target.reset();
       togglePaymentFields();
@@ -1398,8 +1644,9 @@
     }
 
     function renderAdminPaymentMethods() {
-      const box = document.getElementById('adminPaymentMethodsList'); if (!box) return;
-      box.innerHTML = Object.values(state.paymentMethods || {}).map(m => `<div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2"><div class="text-xs space-y-1"><p class="font-extrabold text-brand-900">${m.type === 'bank' ? 'بنك: ' + (m.bankName || '') : 'محفظة: ' + (m.walletName || '')}</p>${m.type === 'bank' ? `<p class="text-slate-600">${m.accountName || ''} — ${m.accountNumber || ''}</p>${m.iban ? `<p class="text-slate-500">IBAN: ${m.iban}</p>` : ''}` : `<p class="font-bold text-slate-900">${m.walletNumber || ''}</p>`}</div><button onclick="deletePaymentMethod('${m.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">حذف</button></div>`).join('');
+      const box = document.getElementById('adminPaymentMethodsList');
+      if (!box) return;
+      box.innerHTML = Object.values(state.paymentMethods || {}).map(m => `<div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2"><div class="text-xs space-y-1"><p class="font-extrabold text-brand-900">${m.type === 'bank' ? 'بنك: ' + (m.bankName || '') : 'محفظة: ' + (m.walletName || '')}</p>${m.type === 'bank' ? `<p class="text-slate-600">${m.accountName || ''} — ${m.accountNumber || ''}</p>${m.iban ? `<p class="text-slate-500">IBAN: ${m.iban}</p>` : ''}` : `<p class="font-bold text-slate-900">${m.walletNumber || ''}</p>`}${m.note ? `<p class="text-[11px] text-brand-700 font-semibold">${m.note}</p>` : ''}</div><button onclick="deletePaymentMethod('${m.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">حذف</button></div>`).join('');
     }
 
     async function handleAddUser(e) {
@@ -1455,27 +1702,23 @@
       renderAdminPeriodsList();
       toast('تم حذف الفترة');
     }
-    function renderAdminPeriodsList() {
-      const box = document.getElementById('adminPeriodsList'); if (!box) return;
-      box.innerHTML = Object.values(state.periods || {}).map(p => {
-        const collected = Number(p.collected || 0);
-        const spent = Number(p.spent || 0);
-        const diff = collected - spent;
-        const isDeficit = diff < 0;
-        const statusText = isDeficit ? `عجز: ${fmt(Math.abs(diff))}` : (diff === 0 ? 'متوازن: 0 ج.م' : `فائض: ${fmt(diff)}`);
-        const statusColor = isDeficit ? 'text-rose-700' : (diff === 0 ? 'text-slate-600' : 'text-emerald-700');
 
-        return `
-          <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2">
-            <div class="space-y-1 text-xs">
-              <p class="text-sm font-extrabold text-slate-900">${p.label}</p>
-              <p class="text-slate-600">المجموع: <strong class="text-brand-800">${fmt(collected)}</strong> • المنفق: <strong>${fmt(spent)}</strong></p>
-              <p class="font-extrabold ${statusColor}">${statusText}</p>
-              ${p.note ? `<p class="text-[11px] text-slate-400">${p.note}</p>` : ''}
-            </div>
-            <button onclick="deletePeriod('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold shrink-0">حذف</button>
+    function renderAdminPeriodsList() {
+      const box = document.getElementById('adminPeriodsList');
+      if (!box) return;
+      box.innerHTML = Object.values(state.periods || {}).map(p => {
+        const col = Number(p.collected || 0);
+        const sp = Number(p.spent || 0);
+        const diff = col - sp;
+        const diffLabel = diff === 0 ? 'متوازن' : diff < 0 ? `عجز: ${fmt(Math.abs(diff))}` : `فائض: ${fmt(diff)}`;
+        return `<div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-extrabold text-slate-900">${p.label}</p>
+            <p class="text-xs text-slate-600">جمع: <strong class="text-emerald-700">${fmt(col)}</strong> | إنفاق: <strong>${fmt(sp)}</strong></p>
+            <p class="text-xs font-extrabold ${diff < 0 ? 'text-rose-700' : 'text-brand-800'}">${diffLabel}</p>
           </div>
-        `;
+          <button onclick="deletePeriod('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">حذف</button>
+        </div>`;
       }).join('');
     }
 
@@ -1489,15 +1732,40 @@
       toast('تم حفظ الإعدادات');
     }
 
-    function copyVal(v) { if (!v) return toast('لا توجد قيمة', true); navigator.clipboard?.writeText(v); toast('تم النسخ'); }
+    function copyVal(v) {
+      if (!v) return toast('لا توجد قيمة', true);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = v;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast('تم النسخ');
+    }
+
     function exportCSV() {
       const rows = [['المندوب', 'الكلية', 'البيان', 'طريقة الاستلام', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.submittedBy || d.delegateName || '', d.faculty || '', d.note || '', d.method || '', d.amount || 0, d.status || 'pending']));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-report.csv'; a.click();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'thimar-report.csv';
+      a.click();
     }
+
     function exportJSON() {
-      const blob = new Blob([JSON.stringify({ users: state.users, cases: state.cases, donations: state.donations, expenses: state.expenses, periods: state.periods, paymentMethods: state.paymentMethods, settings: state.settings }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-backup.json'; a.click();
+      const cleanDonations = Object.fromEntries(Object.entries(state.donations).map(([k, v]) => {
+        const { receiptUrl, ...rest } = v;
+        return [k, rest];
+      }));
+      const blob = new Blob([JSON.stringify({ users: state.users, cases: state.cases, donations: cleanDonations, expenses: state.expenses, periods: state.periods, paymentMethods: state.paymentMethods, settings: state.settings }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'thimar-backup.json';
+      a.click();
     }
 
     function renderAll() {
@@ -1512,8 +1780,28 @@
       const el = document.getElementById(id);
       el.innerHTML = (id === 'uFaculty' ? '' : '<option value="all">كل الكليات</option>') + FACULTIES.map(f => `<option value="${f}">${f}</option>`).join('');
     });
-    const initialPage = (location.hash || '#home').replace('#', '');
-    navigatePage(['home', 'about', 'transfer', 'dashboard'].includes(initialPage) ? initialPage : 'home');
+
+    try {
+      const savedAuth = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
+      if (savedAuth && savedAuth.username) {
+        const cachedBundle = loadLocalCacheOrMock();
+        const found = Object.values(cachedBundle.users || {}).find(u => String(u.username || '').toLowerCase() === String(savedAuth.username).toLowerCase());
+        if (found) state.currentUser = found;
+      }
+    } catch (_) {}
+
+    const rawHash = (location.hash || '#home').replace('#', '');
+    if (rawHash.startsWith('case=')) {
+      navigatePage('home');
+      setTimeout(() => {
+        const cId = decodeURIComponent(rawHash.slice(5));
+        const card = document.getElementById(`case-card-${cId}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openDonateModal(encodeURIComponent(cId));
+      }, 450);
+    } else {
+      navigatePage(['home', 'about', 'transfer', 'dashboard'].includes(rawHash) ? rawHash : 'home');
+    }
     renderAll();
     syncDB();
     setInterval(syncDB, 15000);
