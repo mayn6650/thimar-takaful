@@ -513,7 +513,7 @@
       </div>
 
       <!-- تبويب 7: الإعدادات (بدون حقل اسم ملف الشعار؛ يُستخدم logo.png تلقائياً) -->
-      <div id="dtab-settings" class="dtab-panel hidden">
+      <div id="dtab-settings" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">واتساب الإشعارات</label>
@@ -525,9 +525,40 @@
           </div>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات</button>
         </form>
+
+        <!-- قسم تصفير البيانات التجريبية قبل الإطلاق الفعلي -->
+        <div class="bg-rose-50/70 rounded-2xl p-5 border border-rose-200 space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-rose-900">تنظيف وحذف البيانات التجريبية</h3>
+            <p class="text-xs text-rose-700 mt-1">يحذف جميع المناديب التجريبيين والعُهد والحالات والمصروفات والفترات التجريبية من قاعدة البيانات، مع الإبقاء على حسابك كمسؤول أساسي.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnClearDemoStep1" type="button" onclick="openClearDemoModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">حذف جميع البيانات التجريبية</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- نافذة تأكيد حذف البيانات التجريبية بكلمة السر -->
+  <div id="clearDemoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 border border-rose-200">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-rose-800">تأكيد حذف جميع البيانات التجريبية</h3>
+        <button type="button" onclick="closeClearDemoModal()" class="p-1.5 rounded-lg hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        هذا الإجراء سيقوم بحذف <strong>جميع المناديب والعُهد والحالات والمصروفات والفترات</strong> نهائياً، ولن يبقى سوى حساب المسؤول الأساسي. أدخل كلمة المرور الخاصة بك للمتابعة:
+      </p>
+      <form onsubmit="handleClearDemoWithPassword(event)" class="space-y-3">
+        <input id="clearDemoPassInput" type="password" required autocomplete="current-password" placeholder="أدخل كلمة مرور المسؤول الأساسي" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm">تأكيد الحذف النهائي</button>
+          <button type="button" onclick="closeClearDemoModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- نافذة التبرع للحالة + اختيار وسيلة الدفع + رفع صورة الإيصال -->
   <div id="donateModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
@@ -1252,7 +1283,7 @@
           <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
           <td class="py-2.5 px-3">${d.receiptUrl ? `<button onclick="openReceiptView('${d.id}')" class="px-2 py-1 rounded-lg bg-brand-50 text-brand-900 text-xs font-bold">عرض</button>` : '—'}</td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمدة' : 'بانتظار الاعتماد'}</span></td>
-          ${isAdmin ? `<td class="py-2.5 px-3"><button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button></td>` : ''}
+          ${isAdmin ? `<td class="py-2.5 px-3"><div class="flex items-center gap-1.5"><button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button><button onclick="deleteDonation('${d.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100">حذف</button></div></td>` : ''}
         </tr>`;
       }).join('') : `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-500">لا توجد عُهد مسجلة بعد.</td></tr>`;
     }
@@ -1537,15 +1568,62 @@
       toast(status === 'approved' ? 'تم اعتماد العهدة وحذف الإيصال لتخفيف القاعدة' : 'تم التحديث');
     }
 
-    async function handleAddCase(e) {
+    async function deleteDonation(id) {
+      if (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
+      const targetCaseId = state.donations[id] ? state.donations[id].caseId : null;
+      await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'DELETE', null, () => {
+        delete state.donations[id];
+      });
+      renderDashboard();
+      if (targetCaseId) renderCases();
+      toast('تم حذف الاستلام نهائياً');
+    }
+
+    function openClearDemoModal() {
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      document.getElementById('clearDemoPassInput').value = '';
+      document.getElementById('clearDemoModal').classList.remove('hidden');
+    }
+
+    function closeClearDemoModal() {
+      document.getElementById('clearDemoModal').classList.add('hidden');
+      document.getElementById('clearDemoPassInput').value = '';
+    }
+
+    async function handleClearDemoWithPassword(e) {
       e.preventDefault();
-      const id = `case_${Date.now()}`;
-      const rec = { id, title: document.getElementById('caseTitle').value.trim(), category: document.getElementById('caseCategory').value.trim() || 'دعم طلابي', target: Number(document.getElementById('caseTarget').value), description: document.getElementById('caseDesc').value.trim(), status: 'open', isPublic: true };
-      await persistWrite(`${ACTIVE_PATH}/cases/${id}`, 'PUT', rec, () => { state.cases[id] = rec; });
-      e.target.reset();
-      renderCases();
-      renderAdminCasesAndExpenses();
-      toast('تم نشر الحالة');
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      const entered = document.getElementById('clearDemoPassInput').value.trim();
+      const actualPass = String(state.currentUser.password || state.currentUser.pass || '').trim();
+      if (!entered || entered !== actualPass) {
+        return toast('كلمة المرور غير صحيحة، لم يتم حذف أي بيانات', true);
+      }
+      closeClearDemoModal();
+      await executeClearDemoData();
+    }
+
+    async function executeClearDemoData() {
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      const curKey = String(state.currentUser.username || '').toLowerCase();
+      const keptUsers = {};
+      Object.entries(state.users || {}).forEach(([k, u]) => {
+        if (u.role === 'super_admin' || k === curKey || String(u.id) === String(state.currentUser.id)) {
+          keptUsers[k] = u;
+        }
+      });
+
+      const cleanUsersById = {};
+      Object.values(keptUsers).forEach(u => { cleanUsersById[u.id] = u; });
+
+      await persistWrite(`${ACTIVE_PATH}/users`, 'PUT', cleanUsersById, () => { state.users = keptUsers; });
+      await persistWrite(`${ACTIVE_PATH}/donations`, 'PUT', {}, () => { state.donations = {}; });
+      await persistWrite(`${ACTIVE_PATH}/cases`, 'PUT', {}, () => { state.cases = {}; });
+      await persistWrite(`${ACTIVE_PATH}/expenses`, 'PUT', {}, () => { state.expenses = {}; });
+      await persistWrite(`${ACTIVE_PATH}/periods`, 'PUT', {}, () => { state.periods = {}; });
+
+      renderAll();
+      renderDashboard();
+      toast('تم التحقق وحذف جميع البيانات التجريبية والمناديب بنجاح');
     }
 
     async function toggleCaseStatus(id) {
