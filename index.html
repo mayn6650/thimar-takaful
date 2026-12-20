@@ -10,7 +10,6 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mayn6650.github.io/thimar-takaful/" />
 
-  <!-- بطاقات المشاركة الاجتماعية (واتساب، فيسبوك، تويتر) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_AR" />
   <meta property="og:site_name" content="مبادرة ثمار تكافل" />
@@ -23,7 +22,6 @@
   <meta name="twitter:description" content="مبادرة طلابية لتوفير الإعانات الشهرية والسكن والغذاء للطلاب والأسر المتضررة بالمنصورة." />
   <meta name="twitter:image" content="https://mayn6650.github.io/thimar-takaful/logo.png" />
 
-  <!-- البيانات المنظمة لمحركات البحث (Schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,7 +81,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي الثابت (يتضمن زر الخروج عند تسجيل الدخول) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button onclick="navigatePage('home')" class="flex items-center gap-3 min-w-0 text-right">
@@ -119,7 +116,6 @@
       </button>
     </div>
 
-    <!-- قائمة الجوال -->
     <div id="mobileDrawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 shadow-lg">
       <button onclick="navigatePage('home'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">الرئيسية</button>
       <button onclick="navigatePage('about'); closeMobileMenu();" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-50">عن المبادرة (النبذة الكاملة)</button>
@@ -128,13 +124,10 @@
     </div>
   </header>
 
-  <!-- إشعار عائم -->
   <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-white text-center"></div>
 
-  <!-- المحتوى الرئيسي -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- بطاقات الأثر العام للزوار -->
     <section id="publicImpactSection" aria-label="إحصائيات الأثر العام" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
         <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">طلاب مستفيدون</p>
@@ -150,7 +143,6 @@
       </div>
     </section>
 
-    <!-- صفحة 1: الرئيسية -->
     <section id="page-home" class="app-page space-y-6">
       <div class="bg-gradient-to-l from-brand-800 via-brand-700 to-emerald-700 text-white rounded-3xl p-6 sm:p-8 space-y-4">
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">«خيرُ ما يُزرَع، ما كان لله ونبت في الناس»</span>
@@ -168,7 +160,6 @@
         </div>
       </div>
 
-      <!-- ملخص المبالغ المجمّعة حسب الفترة -->
       <div class="bg-white rounded-3xl p-5 border border-slate-200 space-y-3">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">الملخص الدوري للمبالغ (الجمع والإنفاق)</h2>
@@ -177,7 +168,6 @@
         <div id="periodsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- الحالات العامة -->
       <div class="space-y-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3">
           <input id="caseSearch" oninput="renderCases()" type="text" placeholder="ابحث في الحالات..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
@@ -191,7 +181,6 @@
       </div>
     </section>
 
-    <!-- صفحة 2: عن المبادرة -->
     <section id="page-about" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -218,16 +207,13 @@
       </div>
     </section>
 
-    <!-- صفحة 3: التحويل والتواصل -->
     <section id="page-transfer" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-5">
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <h2 class="text-xl font-extrabold text-slate-900">قنوات التحويل والتواصل</h2>
           <span id="transferUpdatedLabel" class="text-xs text-slate-500"></span>
         </div>
-
         <div id="paymentMethodsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
         <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p class="text-xs font-bold text-emerald-800">واتساب إشعارات التحويل</p>
@@ -235,18 +221,16 @@
           </div>
           <a id="outWaLink" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">مراسلة واتساب</a>
         </div>
-
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <p id="outNotes" class="text-sm text-slate-700 whitespace-pre-line"></p>
         </div>
       </div>
     </section>
 
-    <!-- صفحة 4: لوحة التحكم -->
     <section id="page-dashboard" class="app-page hidden space-y-5">
       <div id="adminTreasuryCards" class="admin-only grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
-          <p class="text-xs text-slate-500 font-semibold">عُهد معتمدة</p>
+          <p class="text-xs text-slate-500 font-semibold">عُهد معتمدة (إجمالي المبادرة)</p>
           <p id="dashStatApproved" class="text-lg sm:text-xl font-extrabold text-brand-800 mt-1">0 ج.م</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
@@ -254,7 +238,7 @@
           <p id="dashStatPending" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">0 ج.م</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
-          <p class="text-xs text-slate-500 font-semibold">المصروفات</p>
+          <p class="text-xs text-slate-500 font-semibold">المصروفات (إجمالي المبادرة)</p>
           <p id="dashStatExpenses" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1">0 ج.م</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200">
@@ -284,7 +268,6 @@
         <button data-dtab="settings" onclick="switchDTab('settings')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الإعدادات</button>
       </div>
 
-      <!-- تبويب 1: المناديب والعُهد -->
       <div id="dtab-delegates" class="dtab-panel space-y-4">
         <form onsubmit="handleAddDonation(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -339,14 +322,17 @@
         </div>
       </div>
 
-      <!-- تبويب 2: التقارير المفلترة وتصدير البيانات -->
       <div id="dtab-reportsTab" class="dtab-panel hidden space-y-4">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm sm:text-base font-extrabold text-slate-900">فلترة وتصدير التقارير المالية</h3>
-            <span class="text-xs text-slate-500">تصدير مباشر بصيغة CSV أو JSON أو PDF</span>
+            <span class="text-xs text-slate-500">تصفية حسب الشهر أو الفترة والكلية + تصدير CSV / JSON / PDF</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">الشهر / السنة</label>
+              <input id="repMonth" onchange="renderFilteredReport()" type="month" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">الكلية</label>
               <select id="repFaculty" onchange="renderFilteredReport()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
@@ -377,8 +363,8 @@
               <p id="repCollected" class="text-xl font-extrabold text-emerald-700 mt-1">0 ج.م</p>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <p class="text-xs text-slate-500 font-bold">المبلغ المسلم / المصروفات</p>
-              <p id="repDelivered" class="text-xl font-extrabold text-slate-900 mt-1">0 ج.م</p>
+              <p class="text-xs text-slate-500 font-bold">المصروفات (في نفس الفترة)</p>
+              <p id="repDelivered" class="text-xl font-extrabold text-rose-700 mt-1">0 ج.م</p>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <p class="text-xs text-slate-500 font-bold">الفارق (فائض / عجز)</p>
@@ -390,7 +376,7 @@
             <button onclick="exportFilteredReportCSV()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">تصدير التقرير المفلتر CSV</button>
             <button onclick="exportFilteredReportJSON()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold">تصدير التقرير المفلتر JSON</button>
             <button onclick="printFilteredReportPDF()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold">طباعة / حفظ PDF</button>
-            <button onclick="resetReportFilters()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">إعادة ضبط الفلاتر</button>
+            <button onclick="resetReportFilters()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">إعادة ضبط الفلاتر (عرض الكل)</button>
           </div>
 
           <div class="overflow-x-auto scrollbar-thin border border-slate-200 rounded-2xl">
@@ -412,7 +398,6 @@
         </div>
       </div>
 
-      <!-- تبويب 3: الحالات والمصروفات -->
       <div id="dtab-finance" class="dtab-panel hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <form onsubmit="handleAddCase(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
@@ -455,7 +440,6 @@
         </div>
       </div>
 
-      <!-- تبويب 4: طرق الدفع اليدوية -->
       <div id="dtab-payments" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleAddPaymentMethod(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">إضافة طريقة دفع أو تحويل يدوية</h3>
@@ -501,7 +485,6 @@
         <div id="adminPaymentMethodsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- تبويب 5: الفريق -->
       <div id="dtab-team" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleAddUser(event)" class="bg-white rounded-2xl p-5 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <input id="uName" type="text" required placeholder="الاسم" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -526,7 +509,6 @@
         </div>
       </div>
 
-      <!-- تبويب 6: الأثر والفترات -->
       <div id="dtab-impact" class="dtab-panel hidden space-y-5">
         <form onsubmit="handleSaveImpact(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">تعديل أرقام الأثر العام (تظهر للزوار)</h3>
@@ -551,7 +533,6 @@
         <div id="adminPeriodsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- تبويب 7: الإعدادات -->
       <div id="dtab-settings" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div>
@@ -565,7 +546,6 @@
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات</button>
         </form>
 
-        <!-- قسم تصفير البيانات التجريبية قبل الإطلاق الفعلي -->
         <div class="bg-rose-50/70 rounded-2xl p-5 border border-rose-200 space-y-3">
           <div>
             <h3 class="text-sm font-extrabold text-rose-900">تنظيف وحذف البيانات التجريبية</h3>
@@ -579,7 +559,6 @@
     </section>
   </main>
 
-  <!-- تذييل الصفحة -->
   <footer class="bg-white border-t border-slate-200 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p class="font-bold text-slate-700">مبادرة ثمار تكافل — الطلاب السودانيون بجامعة المنصورة</p>
@@ -587,7 +566,6 @@
     </div>
   </footer>
 
-  <!-- نافذة تأكيد حذف البيانات التجريبية بكلمة السر -->
   <div id="clearDemoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 border border-rose-200">
       <div class="flex items-center justify-between">
@@ -607,7 +585,6 @@
     </div>
   </div>
 
-  <!-- نافذة التبرع للحالة + اختيار وسيلة الدفع + رفع صورة الإيصال -->
   <div id="donateModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -639,7 +616,6 @@
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">إرسال إشعار التبرع</button>
       </form>
 
-      <!-- شاشة التأكيد بعد إرسال التبرع -->
       <div id="donateSuccessBox" class="hidden space-y-4 text-center py-2">
         <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-extrabold">✓</div>
         <div class="space-y-1">
@@ -655,7 +631,6 @@
     </div>
   </div>
 
-  <!-- معاينة إيصال للمسؤولين -->
   <div id="receiptViewModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
     <div class="bg-white rounded-3xl max-w-lg w-full p-4 space-y-3" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
@@ -666,7 +641,6 @@
     </div>
   </div>
 
-  <!-- نافذة الدخول -->
   <div id="loginModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -771,24 +745,13 @@
 
       return {
         users: {
-          admin: { id: 'usr_admin', name: 'مسؤول المبادرة', username: 'admin', password: '1234', role: 'super_admin', faculty: '', whatsapp: '201000000000' },
-          del1: { id: 'usr_del1', name: 'أحمد محمد (مندوب الطب)', username: 'ahmed', password: '1234', role: 'delegate', faculty: 'كلية طب بشري', whatsapp: '201011111111' }
+          admin: { id: 'usr_admin', name: 'مسؤول المبادرة', username: 'admin', password: '1234', role: 'super_admin', faculty: '', whatsapp: '201000000000' }
         },
-        cases: {
-          case_1: { id: 'case_1', title: 'إيجار سكن طالب متعثر', category: 'إيجار سكن', target: 7000, description: 'مساهمة عاجلة لتغطية متأخرات إيجار سكن طالب سوداني بجامعة المنصورة.', status: 'open', isPublic: true },
-          case_2: { id: 'case_2', title: 'دعم إعاشة شهرية لأسرة', category: 'إعاشة', target: 4500, description: 'توفير سلة غذائية ومصروفات أساسية لأسرة متضررة.', status: 'open', isPublic: true }
-        },
-        donations: {
-          don_1: { id: 'don_1', caseId: 'case_1', note: 'فاعل خير (إيجار سكن طالب متعثر)', amount: 2500, method: 'إنستا باي - 010005262622', submittedBy: 'أحمد محمد (مندوب الطب)', userId: 'usr_del1', faculty: 'كلية طب بشري', status: 'approved', createdAt: new Date().toLocaleDateString('ar-EG') }
-        },
+        cases: {},
+        donations: {},
         expenses: {},
-        periods: {
-          per_1: { id: 'per_1', label: 'مارس 2026', collected: 18500, spent: 16200, note: 'إعانات شهرية وإيجارات' }
-        },
-        paymentMethods: {
-          pm_ip: { id: 'pm_ip', type: 'wallet', walletName: 'إنستا باي', walletNumber: '010005262622', note: 'يرجى إرسال صورة الإيصال بعد التحويل' },
-          pm_bk: { id: 'pm_bk', type: 'bank', bankName: 'بنكك', accountName: 'مبادرة ثمار تكافل', accountNumber: '56373783', iban: '', note: '' }
-        },
+        periods: {},
+        paymentMethods: {},
         settings: { ...DEFAULT_SETTINGS, whatsapp: '201552233298' }
       };
     }
@@ -845,10 +808,20 @@
 
     function parseArabicOrIsoDate(val) {
       if (!val) return null;
-      if (/^\d{4}-\d{2}-\d{2}/.test(val)) return new Date(val.slice(0, 10) + 'T00:00:00');
       const norm = String(val).replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+      if (/^\d{4}-\d{2}-\d{2}/.test(norm)) {
+        const d = new Date(norm.slice(0, 10) + 'T00:00:00');
+        return isNaN(d.getTime()) ? null : d;
+      }
       const m = norm.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
+      if (m) {
+        const p1 = Number(m[1]), p2 = Number(m[2]), yr = Number(m[3]);
+        const day = p1 > 12 ? p1 : (p2 > 12 ? p2 : p1);
+        const month = p1 > 12 ? p2 : (p2 > 12 ? p1 : p2);
+        const d = new Date(yr, month - 1, day);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      return null;
     }
 
     function hydrateBundle(bundle, isLive) {
@@ -873,10 +846,6 @@
 
       const rawSettings = active.settings || {};
       const pmMap = normalizeRecordMap(active.paymentMethods, 'pm');
-      if (!Object.keys(pmMap).length) {
-        if (rawSettings.vfCash || rawSettings.vodafone) pmMap.pm_vf = { id: 'pm_vf', type: 'wallet', walletName: 'فودافون كاش', walletNumber: rawSettings.vfCash || rawSettings.vodafone };
-        if (rawSettings.instaPay || rawSettings.instapay) pmMap.pm_ip = { id: 'pm_ip', type: 'wallet', walletName: 'إنستا باي', walletNumber: rawSettings.instaPay || rawSettings.instapay };
-      }
       state.paymentMethods = pmMap;
       state.settings = {
         ...DEFAULT_SETTINGS,
@@ -1038,14 +1007,8 @@
                 ${statusBadge}
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-200/80">
-                <div>
-                  <p class="text-slate-500">المبلغ المجموع</p>
-                  <p class="font-extrabold text-emerald-700 mt-0.5">${fmt(col)}</p>
-                </div>
-                <div>
-                  <p class="text-slate-500">المبلغ المنفق</p>
-                  <p class="font-extrabold text-slate-900 mt-0.5">${fmt(sp)}</p>
-                </div>
+                <div><p class="text-slate-500">المبلغ المجموع</p><p class="font-extrabold text-emerald-700 mt-0.5">${fmt(col)}</p></div>
+                <div><p class="text-slate-500">المبلغ المنفق</p><p class="font-extrabold text-slate-900 mt-0.5">${fmt(sp)}</p></div>
               </div>
               ${p.note ? `<p class="text-[11px] text-slate-500">${p.note}</p>` : ''}
             </article>`;
@@ -1073,7 +1036,6 @@
               <h3 class="font-extrabold text-base">${c.title}</h3>
               <p class="text-xs text-slate-600 leading-relaxed">${c.description || ''}</p>
             </div>
-
             <div class="space-y-2.5 pt-2 border-t border-slate-100">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="text-emerald-700">تم جمع: ${fmt(stats.collected)}</span>
@@ -1101,9 +1063,7 @@
     }
 
     function copyCaseDirectLink(encodedId) {
-      const base = location.href.split('#')[0];
-      const shareUrl = `${base}#case=${encodedId}`;
-      copyVal(shareUrl);
+      copyVal(`${location.href.split('#')[0]}#case=${encodedId}`);
     }
 
     function openDonateModal(encodedId) {
@@ -1178,16 +1138,11 @@
       const refCode = `#${String(Date.now()).slice(-4)}`;
       const id = `don_${Date.now()}`;
       const rec = {
-        id,
-        refCode,
-        caseId: state.donatingCaseId,
+        id, refCode, caseId: state.donatingCaseId,
         note: `${donorName} (${cCase ? cCase.title : 'حالة'})`,
-        amount: amountVal,
-        method: methodLabel,
-        source: 'public',
-        receiptUrl: state.receiptDataUrl,
-        status: 'pending',
-        createdAt: new Date().toLocaleString('ar-EG')
+        amount: amountVal, method: methodLabel, source: 'public',
+        receiptUrl: state.receiptDataUrl, status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 10)
       };
       await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec, () => { state.donations[id] = rec; });
       renderCases();
@@ -1348,7 +1303,21 @@
       }).join('') : `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-500">لا توجد عُهد مسجلة بعد.</td></tr>`;
     }
 
+    function matchesDateFilter(dateStr, monthVal, fromD, toD) {
+      const dt = parseArabicOrIsoDate(dateStr);
+      if (!monthVal && !fromD && !toD) return true;
+      if (!dt) return false;
+      if (monthVal) {
+        const [yr, mo] = monthVal.split('-').map(Number);
+        if (dt.getFullYear() !== yr || (dt.getMonth() + 1) !== mo) return false;
+      }
+      if (fromD && dt < fromD) return false;
+      if (toD && dt > toD) return false;
+      return true;
+    }
+
     function getFilteredReportData() {
+      const monthVal = document.getElementById('repMonth')?.value || '';
       const fac = document.getElementById('repFaculty')?.value || 'all';
       const fromVal = document.getElementById('repFromDate')?.value || '';
       const toVal = document.getElementById('repToDate')?.value || '';
@@ -1361,15 +1330,16 @@
         const df = d.faculty || du.faculty || inferFacultyFromText(d.submittedBy || du.name);
         if (fac !== 'all' && df !== fac) return false;
         if (st !== 'all' && (d.status || 'pending') !== st) return false;
-        const dt = parseArabicOrIsoDate(d.createdAt || d.approvedAt);
-        if (fromD && (!dt || dt < fromD)) return false;
-        if (toD && (!dt || dt > toD)) return false;
-        return true;
+        return matchesDateFilter(d.createdAt || d.approvedAt, monthVal, fromD, toD);
       });
 
+      const expensesFiltered = Object.values(state.expenses || {}).filter(ex =>
+        fac === 'all' && matchesDateFilter(ex.createdAt, monthVal, fromD, toD)
+      );
+
       const collected = rows.filter(d => d.status === 'approved').reduce((s, d) => s + Number(d.amount || 0), 0);
-      const delivered = (fac === 'all' && !fromD && !toD) ? Object.values(state.expenses || {}).reduce((s, e) => s + Number(e.amount || 0), 0) : 0;
-      return { fac, fromVal, toVal, st, rows, collected, delivered, diff: collected - delivered };
+      const delivered = expensesFiltered.reduce((s, e) => s + Number(e.amount || 0), 0);
+      return { monthVal, fac, fromVal, toVal, st, rows, collected, delivered, diff: collected - delivered };
     }
 
     function renderFilteredReport() {
@@ -1401,6 +1371,7 @@
     }
 
     function resetReportFilters() {
+      document.getElementById('repMonth').value = '';
       document.getElementById('repFaculty').value = 'all';
       document.getElementById('repFromDate').value = '';
       document.getElementById('repToDate').value = '';
@@ -1427,7 +1398,7 @@
     function exportFilteredReportJSON() {
       const m = getFilteredReportData();
       const payload = {
-        filters: { faculty: m.fac, from: m.fromVal, to: m.toVal, status: m.st },
+        filters: { month: m.monthVal, faculty: m.fac, from: m.fromVal, to: m.toVal, status: m.st },
         summary: { collected: m.collected, delivered: m.delivered, diff: m.diff },
         records: m.rows.map(({ receiptUrl, ...rest }) => rest)
       };
@@ -1459,10 +1430,10 @@
         <style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#0f172a}h1{color:#0f766e;margin:0 0 6px}p{margin:0 0 14px;color:#475569;font-size:13px}.cards{display:flex;gap:12px;margin-bottom:18px}.card{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:10px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:right}th{background:#f1f5f9}</style>
       </head><body>
         <h1>مبادرة ثمار تكافل — التقرير المالي</h1>
-        <p>تاريخ الاستخراج: ${new Date().toLocaleString('ar-EG')} | الكلية: ${m.fac === 'all' ? 'الكل' : m.fac}</p>
+        <p>الشهر: ${m.monthVal || 'الكل'} | الكلية: ${m.fac === 'all' ? 'الكل' : m.fac}</p>
         <div class="cards">
           <div class="card"><strong>المبلغ المجموع (معتمد):</strong><br>${fmt(m.collected)}</div>
-          <div class="card"><strong>المصروفات / المسلم:</strong><br>${fmt(m.delivered)}</div>
+          <div class="card"><strong>المصروفات:</strong><br>${fmt(m.delivered)}</div>
           <div class="card"><strong>الصافي / الفارق:</strong><br>${fmt(m.diff)}</div>
         </div>
         <table><thead><tr><th>المندوب / المصدر</th><th>الكلية</th><th>البيان</th><th>الوسيلة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${rowsHtml}</tbody></table>
@@ -1528,7 +1499,6 @@
       }
       if (line) ctx.fillText(line, W / 2, ly);
 
-      // شريط التقدم والمبالغ
       const barX = 130, barY = 675, barW = W - 260, barH = 26;
       ctx.fillStyle = '#e2e8f0';
       ctx.beginPath();
@@ -1579,18 +1549,18 @@
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const approverLabel = `${u.name} (${ROLES[u.role]})`;
       const id = `don_${Date.now()}`;
+      const todayIso = new Date().toISOString().slice(0, 10);
       const rec = {
         id,
         note: document.getElementById('donDonor').value.trim(),
         amount: Number(document.getElementById('donAmount').value),
         method: document.getElementById('donMethod').value,
-        userId: u.id,
-        submittedBy: u.name,
+        userId: u.id, submittedBy: u.name,
         faculty: u.faculty || (isAdmin ? 'إدارة المبادرة' : ''),
         whatsapp: u.whatsapp || '',
         status: isAdmin ? 'approved' : 'pending',
-        ...(isAdmin ? { approvedBy: approverLabel, approvedAt: new Date().toLocaleString('ar-EG') } : {}),
-        createdAt: new Date().toLocaleString('ar-EG')
+        ...(isAdmin ? { approvedBy: approverLabel, approvedAt: todayIso } : {}),
+        createdAt: todayIso
       };
       await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'PUT', rec, () => { state.donations[id] = rec; });
       e.target.reset();
@@ -1601,10 +1571,11 @@
     async function setDonStatus(id, status) {
       const u = state.currentUser;
       const approverLabel = `${u.name} (${ROLES[u.role]})`;
+      const todayIso = new Date().toISOString().slice(0, 10);
       const patch = { status };
       if (status === 'approved') {
         patch.approvedBy = approverLabel;
-        patch.approvedAt = new Date().toLocaleString('ar-EG');
+        patch.approvedAt = todayIso;
         patch.receiptUrl = null;
       } else {
         patch.approvedBy = null;
@@ -1639,9 +1610,7 @@
     async function deleteDonation(id) {
       if (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role)) return toast('للمسؤولين فقط', true);
       const targetCaseId = state.donations[id] ? state.donations[id].caseId : null;
-      await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'DELETE', null, () => {
-        delete state.donations[id];
-      });
+      await persistWrite(`${ACTIVE_PATH}/donations/${id}`, 'DELETE', null, () => { delete state.donations[id]; });
       renderDashboard();
       if (targetCaseId) renderCases();
       toast('تم حذف الاستلام نهائياً');
@@ -1663,9 +1632,7 @@
       if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
       const entered = document.getElementById('clearDemoPassInput').value.trim();
       const actualPass = String(state.currentUser.password || state.currentUser.pass || '').trim();
-      if (!entered || entered !== actualPass) {
-        return toast('كلمة المرور غير صحيحة، لم يتم حذف أي بيانات', true);
-      }
+      if (!entered || entered !== actualPass) return toast('كلمة المرور غير صحيحة، لم يتم حذف أي بيانات', true);
       closeClearDemoModal();
       await executeClearDemoData();
     }
@@ -1675,11 +1642,8 @@
       const curKey = String(state.currentUser.username || '').toLowerCase();
       const keptUsers = {};
       Object.entries(state.users || {}).forEach(([k, u]) => {
-        if (u.role === 'super_admin' || k === curKey || String(u.id) === String(state.currentUser.id)) {
-          keptUsers[k] = u;
-        }
+        if (u.role === 'super_admin' || k === curKey || String(u.id) === String(state.currentUser.id)) keptUsers[k] = u;
       });
-
       const cleanUsersById = {};
       Object.values(keptUsers).forEach(u => { cleanUsersById[u.id] = u; });
 
@@ -1693,7 +1657,6 @@
         api('thimar_takaful_data', 'DELETE').catch(() => {});
         api('users', 'DELETE').catch(() => {});
       }
-
       renderAll();
       renderDashboard();
       toast('تم التحقق وحذف جميع البيانات التجريبية والمناديب نهائياً');
@@ -1703,13 +1666,11 @@
       e.preventDefault();
       const id = `case_${Date.now()}`;
       const rec = {
-        id,
-        title: document.getElementById('caseTitle').value.trim(),
+        id, title: document.getElementById('caseTitle').value.trim(),
         category: document.getElementById('caseCategory').value.trim() || 'دعم طلابي',
         target: Number(document.getElementById('caseTarget').value),
         description: document.getElementById('caseDesc').value.trim(),
-        status: 'open',
-        isPublic: true
+        status: 'open', isPublic: true
       };
       await persistWrite(`${ACTIVE_PATH}/cases/${id}`, 'PUT', rec, () => { state.cases[id] = rec; });
       e.target.reset();
@@ -1739,10 +1700,9 @@
       e.preventDefault();
       const id = `exp_${Date.now()}`;
       const rec = {
-        id,
-        title: document.getElementById('expTitle').value.trim(),
+        id, title: document.getElementById('expTitle').value.trim(),
         amount: Number(document.getElementById('expAmount').value),
-        createdAt: new Date().toLocaleDateString('ar-EG'),
+        createdAt: new Date().toISOString().slice(0, 10),
         addedBy: state.currentUser ? state.currentUser.name : ''
       };
       await persistWrite(`${ACTIVE_PATH}/expenses/${id}`, 'PUT', rec, () => { state.expenses[id] = rec; });
@@ -1753,9 +1713,7 @@
 
     async function deleteExpense(id) {
       await persistWrite(`${ACTIVE_PATH}/expenses/${id}`, 'DELETE', null, () => { delete state.expenses[id]; });
-      if (!state.offlineMode) {
-        api(`thimar_takaful_data/expenses/${id}`, 'DELETE').catch(() => {});
-      }
+      if (!state.offlineMode) api(`thimar_takaful_data/expenses/${id}`, 'DELETE').catch(() => {});
       renderDashboard();
       toast('تم حذف المصروف نهائياً');
     }
@@ -1861,8 +1819,7 @@
       e.preventDefault();
       const id = `per_${Date.now()}`;
       const rec = {
-        id,
-        label: document.getElementById('perLabel').value.trim(),
+        id, label: document.getElementById('perLabel').value.trim(),
         collected: Number(document.getElementById('perCollected').value || 0),
         spent: Number(document.getElementById('perSpent').value || 0),
         note: document.getElementById('perNote').value.trim()
@@ -1904,7 +1861,7 @@
       e.preventDefault();
       const whatsapp = document.getElementById('sWhatsapp').value.trim();
       const notes = document.getElementById('sNotes').value.trim();
-      const rec = { ...state.settings, whatsapp, instructions: notes, notes, logoUrl: LOGO_SRC, updatedAt: new Date().toLocaleDateString('ar-EG') };
+      const rec = { ...state.settings, whatsapp, instructions: notes, notes, logoUrl: LOGO_SRC, updatedAt: new Date().toISOString().slice(0, 10) };
       await persistWrite(`${ACTIVE_PATH}/settings`, 'PUT', rec, () => { state.settings = rec; });
       renderTransferAndLogo();
       toast('تم حفظ الإعدادات');
@@ -1912,15 +1869,10 @@
 
     function copyVal(v) {
       if (!v) return toast('لا توجد قيمة', true);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(v).catch(() => {});
-      } else {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).catch(() => {});
+      else {
         const ta = document.createElement('textarea');
-        ta.value = v;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
+        ta.value = v; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
       }
       toast('تم النسخ');
     }
@@ -1929,9 +1881,7 @@
       const rows = [['المندوب', 'الكلية', 'البيان', 'طريقة الاستلام', 'المبلغ', 'الحالة']].concat(Object.values(state.donations).map(d => [d.submittedBy || d.delegateName || '', d.faculty || '', d.note || '', d.method || '', d.amount || 0, d.status || 'pending']));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'thimar-report.csv';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'thimar-report.csv'; a.click();
     }
 
     function exportJSON() {
@@ -1941,9 +1891,7 @@
       }));
       const blob = new Blob([JSON.stringify({ users: state.users, cases: state.cases, donations: cleanDonations, expenses: state.expenses, periods: state.periods, paymentMethods: state.paymentMethods, settings: state.settings }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'thimar-backup.json';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'thimar-backup.json'; a.click();
     }
 
     function renderAll() {
