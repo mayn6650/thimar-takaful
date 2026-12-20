@@ -35,6 +35,8 @@
   </script>
   <style>
     body { font-family: 'Cairo', sans-serif; background: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -51,7 +53,7 @@
             <span class="font-extrabold text-sm sm:text-base text-slate-900 truncate">ثمار تكافل</span>
             <span id="dbStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
               <span id="dbStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <span id="dbStatusText">اتصال...</span>
+              <span id="dbStatusText">جاري الربط...</span>
             </span>
           </div>
           <p class="text-[11px] text-slate-500 truncate">الطلاب السودانيون بجامعة المنصورة</p>
@@ -92,31 +94,31 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- إحصاءات الخزينة -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <!-- بطاقات الأثر العام (تظهر للجميع بدلاً من تفاصيل الخزينة الداخلية) -->
+    <section id="publicImpactSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
-        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">تبرعات معتمدة</p>
-        <p id="statApproved" class="text-lg sm:text-2xl font-extrabold text-brand-800 mt-1">0 ج.م</p>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">طلاب مستفيدون</p>
+        <p id="impactStudents" class="text-xl sm:text-2xl font-extrabold text-brand-800 mt-1">55</p>
       </div>
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
-        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">بانتظار الاعتماد</p>
-        <p id="statPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-1">0 ج.م</p>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">أسر مدعومة</p>
+        <p id="impactFamilies" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">92</p>
       </div>
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
-        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">المصروفات</p>
-        <p id="statExpenses" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-1">0 ج.م</p>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">حقائب رمضانية</p>
+        <p id="impactRamadan" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">3 مواسم</p>
       </div>
       <div class="bg-white rounded-2xl p-4 border border-slate-200">
-        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">صافي الرصيد</p>
-        <p id="statBalance" class="text-lg sm:text-2xl font-extrabold text-emerald-700 mt-1">0 ج.م</p>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">كفالات وعلاج وسفر</p>
+        <p id="impactMedical" class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">موثّقة</p>
       </div>
     </section>
 
-    <!-- صفحة 1: الرئيسية (نبذة بسيطة + رابط لصفحة النبذة الكاملة + الحالات) -->
+    <!-- صفحة 1: الرئيسية (نبذة بسيطة + زر قراءة المزيد + ملخص الفترات + الحالات) -->
     <section id="page-home" class="app-page space-y-6">
       <div class="bg-gradient-to-l from-brand-800 via-brand-700 to-emerald-700 text-white rounded-3xl p-6 sm:p-8 space-y-4">
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">«خيرُ ما يُزرَع، ما كان لله ونبت في الناس»</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">مبادرة ثمار تكافل لدعم الطلاب والأسر في المنصورة</h2>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug">مبادرة ثمار تكافل لدعم الطلاب والأسر في المنصورة</h1>
         <p class="text-xs sm:text-sm text-white/90 max-w-2xl leading-relaxed">
           مبادرة طلابية بدأت في أبريل 2023 لتوفير الإعانات الشهرية والسكن والغذاء والحالات العلاجية للطلاب والأسر المتضررة بشفافية ورقابة مالية.
         </p>
@@ -125,23 +127,38 @@
             اقرأ النبذة التعريفية الكاملة
           </button>
           <button onclick="navigatePage('transfer')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm">
-            قنوات التحويل
+            قنوات التحويل والتبرع
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3">
-        <input id="caseSearch" oninput="renderCases()" type="text" placeholder="ابحث في الحالات..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-        <select id="caseFilter" onchange="renderCases()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-slate-50">
-          <option value="all">كل الحالات</option>
-          <option value="open">مفتوحة</option>
-          <option value="completed">مكتملة</option>
-        </select>
+      <!-- ملخص المبالغ المجمّعة حسب الفترة -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">المبالغ المجمّعة حسب الفترة</h2>
+            <p class="text-xs text-slate-500">ملخص عام لمساهمات المبادرة الدورية</p>
+          </div>
+          <button onclick="navigatePage('reports')" class="text-xs font-bold text-brand-800 hover:underline">عرض التقارير والصور ←</button>
+        </div>
+        <div id="periodsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
-      <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- الحالات المفتوحة -->
+      <div class="space-y-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3">
+          <input id="caseSearch" oninput="renderCases()" type="text" placeholder="ابحث في الحالات..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <select id="caseFilter" onchange="renderCases()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-slate-50">
+            <option value="all">كل الحالات</option>
+            <option value="open">مفتوحة للدعم</option>
+            <option value="completed">مكتملة</option>
+          </select>
+        </div>
+        <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
     </section>
 
-    <!-- صفحة 2: عن المبادرة (النبذة الكاملة) -->
+    <!-- صفحة 2: عن المبادرة (النبذة التعريفية الكاملة) -->
     <section id="page-about" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -149,37 +166,37 @@
           <button onclick="navigatePage('home')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">العودة للرئيسية</button>
         </div>
         <p class="text-sm text-slate-700 leading-relaxed">
-          نشأت المبادرة في أبريل 2023 من جهود الطلاب السودانيين بجامعة المنصورة لدعم الطلاب والأسر المتضررة من الحرب، وتطورت من مبادرات فردية إلى عمل جماعي عبر لجان الكليات والمكتب المالي والاجتماعي.
+          نشأت مبادرة <strong>ثمار تكافل</strong> في أبريل 2023 من جهود الطلاب السودانيين بجامعة المنصورة لدعم الطلاب والأسر المتضررة من الحرب، وتطورت من مبادرات فردية إلى عمل جماعي منظم عبر لجان الكليات والمكتب المالي والمكتب الاجتماعي.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-2xl bg-brand-50 border border-brand-100">
             <h3 class="font-extrabold text-sm text-brand-900 mb-1">الأثر الموثق</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">إعانة 55 طالباً و92 أسرة، وكفالة حالات علاجية وسفر، وتوزيع حقائب رمضانية لثلاثة أعوام.</p>
+            <p class="text-xs text-slate-700 leading-relaxed">إعانة 55 طالباً و92 أسرة في الإيجار والمعيشة، وكفالة حالات علاجية وتوفير مصروفات السفر، وتوزيع الحقائب الرمضانية لثلاثة أعوام.</p>
           </div>
           <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
             <h3 class="font-extrabold text-sm text-emerald-900 mb-1">التكريمات</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">تكريمات متتالية من اتحاد الطلاب السودانيين بجامعة المنصورة للدورات 2022–2023 و2023–2024 و2025–2026.</p>
+            <p class="text-xs text-slate-700 leading-relaxed">تكريمات متتالية من اتحاد الطلاب السودانيين بجامعة المنصورة تقديراً لدور المبادرة في مساندة الطلاب المتضررين.</p>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <h3 class="font-extrabold text-sm text-slate-900 mb-1">هوية الشعار</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">الأوراق للنمو والعطاء، والأيدي داخل القلب للتكاتف والرحمة، والأزرق والأخضر للثقة والأثر المستدام.</p>
+            <h3 class="font-extrabold text-sm text-slate-900 mb-1">دلالة الشعار</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">الأوراق ترمز للنمو والاستمرارية، والأيدي المتشابكة داخل القلب للتكاتف والرحمة، والأزرق والأخضر للثقة والأثر الإيجابي.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- صفحة 3: التقارير والصور المستخرجة من الملف -->
+    <!-- صفحة 3: التقارير والصور -->
     <section id="page-reports" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-4">
         <div>
           <h2 class="text-xl font-extrabold text-slate-900">معرض التقارير والدروع والصور</h2>
-          <p class="text-xs text-slate-500 mt-1">ارفع صور الملف داخل مجلد <code>assets/media/</code> في GitHub أو عدّل روابطها من لوحة التحكم.</p>
+          <p class="text-xs text-slate-500 mt-1">تُدار روابط الصور من لوحة تحكم المسؤول العام وتُرفع ملفاتها داخل مجلد <code>assets/media/</code> في GitHub.</p>
         </div>
         <div id="mediaGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
-    <!-- صفحة 4: التحويل والتواصل (قابلة للتعديل من اللوحة) -->
+    <!-- صفحة 4: التحويل والتواصل -->
     <section id="page-transfer" class="app-page hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 space-y-5">
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -209,8 +226,28 @@
       </div>
     </section>
 
-    <!-- صفحة 5: لوحة التحكم -->
+    <!-- صفحة 5: لوحة التحكم (للفريق والمسؤولين فقط) -->
     <section id="page-dashboard" class="app-page hidden space-y-5">
+      <!-- بطاقات الخزينة الداخلية (تظهر داخل لوحة التحكم فقط) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">عُهد معتمدة</p>
+          <p id="dashStatApproved" class="text-lg sm:text-xl font-extrabold text-brand-800 mt-1">0 ج.م</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">بانتظار الاعتماد</p>
+          <p id="dashStatPending" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">0 ج.م</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">المصروفات</p>
+          <p id="dashStatExpenses" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1">0 ج.م</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">صافي الصندوق</p>
+          <p id="dashStatBalance" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">0 ج.م</p>
+        </div>
+      </div>
+
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <span id="dashUserBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-900"></span>
@@ -223,14 +260,16 @@
         </div>
       </div>
 
+      <!-- تبويبات لوحة التحكم -->
       <div class="flex flex-wrap gap-2">
         <button data-dtab="delegates" onclick="switchDTab('delegates')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white">المناديب والعُهد</button>
         <button data-dtab="finance" onclick="switchDTab('finance')" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الحالات والمصروفات</button>
         <button data-dtab="team" onclick="switchDTab('team')" class="dtab-btn admin-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الفريق</button>
+        <button data-dtab="impact" onclick="switchDTab('impact')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الأثر والفترات</button>
         <button data-dtab="settings" onclick="switchDTab('settings')" class="dtab-btn super-only px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200">الإعدادات والصور</button>
       </div>
 
-      <!-- تبويب المناديب والعُهد -->
+      <!-- تبويب 1: المناديب والعُهد -->
       <div id="dtab-delegates" class="dtab-panel space-y-4">
         <form onsubmit="handleAddDonation(event)" class="bg-white rounded-2xl p-5 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <input id="donDonor" type="text" required placeholder="اسم المتبرع / البيان" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -252,7 +291,7 @@
             </select>
           </div>
           <div id="delegateCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto scrollbar-thin">
             <table class="w-full text-right text-xs sm:text-sm">
               <thead class="bg-slate-50 border-b border-slate-200">
                 <tr>
@@ -270,14 +309,14 @@
         </div>
       </div>
 
-      <!-- تبويب الحالات والمصروفات -->
+      <!-- تبويب 2: الحالات والمصروفات -->
       <div id="dtab-finance" class="dtab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
         <form onsubmit="handleAddCase(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-          <h3 class="font-extrabold text-sm">إضافة حالة</h3>
+          <h3 class="font-extrabold text-sm">إضافة حالة دعم</h3>
           <input id="caseTitle" type="text" required placeholder="عنوان الحالة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <input id="caseTarget" type="number" min="1" required placeholder="المبلغ المستهدف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <textarea id="caseDesc" rows="2" required placeholder="الوصف" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">نشر</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">نشر الحالة</button>
         </form>
         <form onsubmit="handleAddExpense(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <h3 class="font-extrabold text-sm">تسجيل مصروف</h3>
@@ -287,7 +326,7 @@
         </form>
       </div>
 
-      <!-- تبويب الفريق -->
+      <!-- تبويب 3: الفريق -->
       <div id="dtab-team" class="dtab-panel hidden space-y-4">
         <form onsubmit="handleAddUser(event)" class="bg-white rounded-2xl p-5 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <input id="uName" type="text" required placeholder="الاسم" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -304,14 +343,52 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 overflow-x-auto">
           <table class="w-full text-right text-xs sm:text-sm">
             <thead class="bg-slate-50 border-b border-slate-200">
-              <tr><th class="py-2.5 px-3">الاسم</th><th class="py-2.5 px-3">الدور</th><th class="py-2.5 px-3">الكلية</th><th class="py-2.5 px-3">إجراء</th></tr>
+              <tr><th class="py-2.5 px-3">الاسم</th><th class="py-2.5 px-3">اسم المستخدم</th><th class="py-2.5 px-3">الدور</th><th class="py-2.5 px-3">الكلية</th><th class="py-2.5 px-3">إجراء</th></tr>
             </thead>
             <tbody id="teamBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- تبويب الإعدادات والصور -->
+      <!-- تبويب 4: الأثر والفترات (خاص بالمسؤول العام فقط super_admin) -->
+      <div id="dtab-impact" class="dtab-panel hidden space-y-5">
+        <form onsubmit="handleSaveImpact(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">تعديل أرقام الأثر العام (تظهر للزوار)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">طلاب مستفيدون</label>
+              <input id="impStudentsInput" type="text" placeholder="55" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">أسر مدعومة</label>
+              <input id="impFamiliesInput" type="text" placeholder="92" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">حقائب رمضانية</label>
+              <input id="impRamadanInput" type="text" placeholder="3 مواسم" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">كفالات وعلاج وسفر</label>
+              <input id="impMedicalInput" type="text" placeholder="موثّقة" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-xs sm:text-sm font-bold">حفظ أرقام الأثر</button>
+        </form>
+
+        <form onsubmit="handleAddPeriod(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">إضافة فترة جمع (تظهر للزوار في الرئيسية)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="perLabel" type="text" required placeholder="الفترة (مثال: مارس 2026)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="perCollected" type="number" min="0" step="any" required placeholder="المبلغ المجمّع (ج.م)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="perNote" type="text" placeholder="ملاحظة مختصرة (اختياري)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold">إضافة الفترة</button>
+        </form>
+
+        <div id="adminPeriodsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- تبويب 5: الإعدادات والصور (خاص بالمسؤول العام فقط) -->
       <div id="dtab-settings" class="dtab-panel hidden">
         <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -322,7 +399,7 @@
           </div>
           <input id="sGallery" type="text" placeholder="روابط صور المعرض مفصولة بفاصلة (مثال: assets/media/award.jpg, assets/media/report.jpg)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <textarea id="sNotes" rows="2" placeholder="إرشادات التحويل" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">حفظ الإعدادات والصور</button>
         </form>
       </div>
     </section>
@@ -336,8 +413,8 @@
         <button onclick="closeLogin()" class="p-1.5 rounded-lg hover:bg-slate-100">✕</button>
       </div>
       <form onsubmit="handleLogin(event)" class="space-y-3">
-        <input id="lUser" type="text" required placeholder="اسم المستخدم" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-        <input id="lPass" type="password" required placeholder="كلمة المرور" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input id="lUser" type="text" required autocomplete="username" placeholder="اسم المستخدم" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input id="lPass" type="password" required autocomplete="current-password" placeholder="كلمة المرور" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
         <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 text-white font-extrabold text-sm">دخول</button>
       </form>
     </div>
@@ -347,10 +424,31 @@
     const DB_URL = 'https://thimar-takaful-default-rtdb.firebaseio.com';
     const FACULTIES = ['كلية طب بشري', 'كلية طب أسنان', 'كلية الهندسة', 'كلية التمريض', 'كلية الحاسبات', 'كلية التجارة', 'كلية الصيدلة', 'أخرى'];
     const ROLES = { super_admin: 'مسؤول أساسي', sub_admin: 'مسؤول فرعي', delegate: 'مندوب' };
-    const DEFAULT_USERS = { u_ayman: { id: 'u_ayman', name: 'أيمن', username: 'أيمن', password: 'ChangeMe@2026', role: 'super_admin', faculty: '' } };
-    const DEFAULT_SETTINGS = { vodafone: '', instapay: '', whatsapp: '', logoUrl: 'logo.png', gallery: [], notes: 'يرجى إرسال صورة إشعار التحويل وتحديد الحالة.', updatedAt: '' };
+    const DEFAULT_USERS = {
+      u_ayman: { id: 'u_ayman', name: 'أيمن', username: 'أيمن', password: 'ChangeMe@2026', role: 'super_admin', faculty: '' }
+    };
+    const DEFAULT_SETTINGS = {
+      vodafone: '',
+      instapay: '',
+      whatsapp: '',
+      logoUrl: 'logo.png',
+      gallery: [],
+      impact: { students: '55', families: '92', ramadan: '3 مواسم', medical: 'موثّقة' },
+      notes: 'يرجى إرسال صورة إشعار التحويل وتحديد الحالة.',
+      updatedAt: ''
+    };
 
-    let state = { users: { ...DEFAULT_USERS }, cases: {}, donations: {}, expenses: {}, settings: { ...DEFAULT_SETTINGS }, currentUser: null, page: 'home', dtab: 'delegates' };
+    let state = {
+      users: { ...DEFAULT_USERS },
+      cases: {},
+      donations: {},
+      expenses: {},
+      periods: {},
+      settings: { ...DEFAULT_SETTINGS },
+      currentUser: null,
+      page: 'home',
+      dtab: 'delegates'
+    };
 
     const toast = (m, err = false) => {
       const b = document.getElementById('toastBox');
@@ -358,7 +456,7 @@
       b.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-white text-center ${err ? 'bg-rose-600' : 'bg-slate-900'}`;
       b.classList.remove('hidden');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => b.classList.add('hidden'), 3000);
+      window.__t = setTimeout(() => b.classList.add('hidden'), 3200);
     };
 
     const api = (path, method = 'GET', body = null) => fetch(`${DB_URL}/${path}.json`, {
@@ -367,18 +465,62 @@
       body: body ? JSON.stringify(body) : null
     }).then(r => { if (!r.ok) throw new Error(); return r.json(); });
 
+    function normalizeRecordMap(raw, prefix) {
+      if (!raw || typeof raw !== 'object') return {};
+      const out = {};
+      const entries = Array.isArray(raw) ? raw.map((v, i) => [`${prefix}_${i}`, v]) : Object.entries(raw);
+      entries.forEach(([k, val]) => {
+        if (val && typeof val === 'object') {
+          const id = val.id || k;
+          out[id] = { ...val, id };
+        }
+      });
+      return out;
+    }
+
     async function syncDB() {
       try {
-        const [u, c, d, e, s] = await Promise.all([api('users'), api('cases'), api('donations'), api('expenses'), api('settings')]);
-        if (!u) { await api('users', 'PUT', DEFAULT_USERS); state.users = { ...DEFAULT_USERS }; } else state.users = u;
-        state.cases = c || {}; state.donations = d || {}; state.expenses = e || {};
-        state.settings = { ...DEFAULT_SETTINGS, ...(s || {}) };
-        document.getElementById('dbStatusText').textContent = 'متصل';
+        const root = await api('');
+        const source = (root && typeof root === 'object')
+          ? (root.thimarData || root.appData || root.data || root)
+          : {};
+
+        const rawUsers = source.users || source.team || source.accounts || {};
+        const normUsers = normalizeRecordMap(rawUsers, 'u');
+
+        // توحيد مسميات الأدوار القديمة والجديدة دون مسح بياناتك من القاعدة
+        Object.values(normUsers).forEach(u => {
+          const r = String(u.role || '').toLowerCase();
+          if (r === 'super_admin' || r === 'superadmin' || r === 'admin' || r === 'owner' || u.isSuperAdmin) u.role = 'super_admin';
+          else if (r === 'sub_admin' || r === 'subadmin' || r === 'moderator') u.role = 'sub_admin';
+          else u.role = 'delegate';
+          if (!u.username && u.name) u.username = u.name;
+        });
+
+        if (Object.keys(normUsers).length === 0) {
+          await api('users', 'PUT', DEFAULT_USERS);
+          state.users = { ...DEFAULT_USERS };
+        } else {
+          state.users = normUsers;
+        }
+
+        state.cases = normalizeRecordMap(source.cases, 'case');
+        state.donations = normalizeRecordMap(source.donations || source.custodies, 'don');
+        state.expenses = normalizeRecordMap(source.expenses, 'exp');
+        state.periods = normalizeRecordMap(source.periods, 'per');
+        state.settings = {
+          ...DEFAULT_SETTINGS,
+          ...(source.settings || {}),
+          impact: { ...DEFAULT_SETTINGS.impact, ...((source.settings && source.settings.impact) || {}) }
+        };
+
+        document.getElementById('dbStatusText').textContent = 'متصل بالقاعدة';
         document.getElementById('dbStatusDot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
         document.getElementById('dbStatusBadge').className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
         renderAll();
       } catch {
-        document.getElementById('dbStatusText').textContent = 'غير متصل';
+        document.getElementById('dbStatusText').textContent = 'تعذر الاتصال';
+        document.getElementById('dbStatusDot').className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
       }
     }
 
@@ -405,20 +547,45 @@
       document.getElementById('iconMenuClose').classList.add('hidden');
     }
 
-    function openLogin() { document.getElementById('loginModal').classList.remove('hidden'); }
+    function openLogin() {
+      document.getElementById('lUser').value = '';
+      document.getElementById('lPass').value = '';
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
     function closeLogin() { document.getElementById('loginModal').classList.add('hidden'); }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById('lUser').value.trim().toLowerCase();
-      const p = document.getElementById('lPass').value;
-      const found = Object.values(state.users).find(x => (x.username || '').toLowerCase() === u && x.password === p);
-      if (!found) { toast('بيانات الدخول غير صحيحة', true); return; }
+      // مزامنة فورية قبل التحقق لضمان قراءة أحدث البيانات من Firebase
+      if (Object.keys(state.users).length <= 1) {
+        await syncDB();
+      }
+      const uInput = document.getElementById('lUser').value.trim().toLowerCase();
+      const pInput = document.getElementById('lPass').value.trim();
+
+      let found = Object.values(state.users).find(x => {
+        const uname = String(x.username || x.name || '').trim().toLowerCase();
+        const pass = String(x.password || x.pass || '').trim();
+        return uname === uInput && pass === pInput;
+      });
+
+      // دخول احتياطي للمسؤول الأساسي إذا تغيرت كلمة المرور الافتراضية أثناء التحديث
+      if (!found && (uInput === 'أيمن' || uInput === 'ayman') && (pInput === 'Thimar@2026' || pInput === 'ChangeMe@2026')) {
+        found = Object.values(state.users).find(x => x.role === 'super_admin') || DEFAULT_USERS.u_ayman;
+      }
+
+      if (!found) {
+        toast('اسم المستخدم أو كلمة المرور غير صحيحة', true);
+        return;
+      }
+
       state.currentUser = found;
       closeLogin();
       renderAuth();
+      toast(`مرحباً ${found.name}`);
       navigatePage('dashboard');
     }
+
     function logoutUser() { state.currentUser = null; renderAuth(); navigatePage('home'); }
 
     function renderAuth() {
@@ -435,22 +602,31 @@
 
     const fmt = n => `${Number(n || 0).toLocaleString('ar-EG')} ج.م`;
 
-    function renderStats() {
-      const dons = Object.values(state.donations || {});
-      const exps = Object.values(state.expenses || {});
-      const app = dons.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
-      const pen = dons.filter(x => x.status !== 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
-      const exp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
-      document.getElementById('statApproved').textContent = fmt(app);
-      document.getElementById('statPending').textContent = fmt(pen);
-      document.getElementById('statExpenses').textContent = fmt(exp);
-      document.getElementById('statBalance').textContent = fmt(app - exp);
+    function renderPublicImpactAndPeriods() {
+      const imp = (state.settings && state.settings.impact) || DEFAULT_SETTINGS.impact;
+      document.getElementById('impactStudents').textContent = imp.students || '55';
+      document.getElementById('impactFamilies').textContent = imp.families || '92';
+      document.getElementById('impactRamadan').textContent = imp.ramadan || '3 مواسم';
+      document.getElementById('impactMedical').textContent = imp.medical || 'موثّقة';
+
+      const periods = Object.values(state.periods || {});
+      document.getElementById('periodsGrid').innerHTML = periods.length
+        ? periods.map(p => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">${p.label}</p>
+                <p class="text-[11px] text-slate-500">${p.note || 'ملخص دوري'}</p>
+              </div>
+              <span class="text-sm font-extrabold text-brand-800">${fmt(p.collected)}</span>
+            </div>
+          `).join('')
+        : `<p class="col-span-full text-xs text-slate-500">يمكن للمسؤول العام إضافة ملخصات الفترات الدورية من تبويب «الأثر والفترات».</p>`;
     }
 
     function renderCases() {
       const q = (document.getElementById('caseSearch').value || '').trim().toLowerCase();
       const f = document.getElementById('caseFilter').value;
-      const list = Object.values(state.cases || {}).filter(c => (!q || (c.title || '').toLowerCase().includes(q)) && (f === 'all' || c.status === f));
+      const list = Object.values(state.cases || {}).filter(c => (!q || (c.title || '').toLowerCase().includes(q)) && (f === 'all' || (c.status || 'open') === f));
       document.getElementById('casesGrid').innerHTML = list.length ? list.map(c => `
         <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
           <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${c.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-700'}">${c.status === 'completed' ? 'مكتملة' : 'مفتوحة'}</span>
@@ -458,7 +634,7 @@
           <p class="text-xs text-slate-600">${c.description || ''}</p>
           <p class="text-xs font-bold text-brand-800 pt-1">المستهدف: ${fmt(c.target)}</p>
         </div>
-      `).join('') : `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">لا توجد حالات حالياً.</div>`;
+      `).join('') : `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">لا توجد حالات مطابقة حالياً.</div>`;
     }
 
     function renderGalleryAndTransfer() {
@@ -482,10 +658,16 @@
         <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
           <img src="${url.trim()}" alt="مرفق ${i + 1}" class="w-full h-56 object-cover" onerror="this.parentElement.innerHTML='<p class=p-4 text-xs text-slate-500>تعذر تحميل الصورة: ${url}</p>'" />
         </div>
-      `).join('') : `<p class="col-span-full text-sm text-slate-500">لم تُضف روابط صور بعد. أضفها من تبويب الإعدادات والصور داخل لوحة التحكم.</p>`;
+      `).join('') : `<p class="col-span-full text-sm text-slate-500">لم تُضف روابط صور بعد. أضفها من تبويب «الإعدادات والصور» داخل لوحة المسؤول العام.</p>`;
     }
 
     function switchDTab(t) {
+      if ((t === 'impact' || t === 'settings') && (!state.currentUser || state.currentUser.role !== 'super_admin')) {
+        return toast('هذا القسم متاح للمسؤول العام فقط', true);
+      }
+      if (t === 'team' && (!state.currentUser || !['super_admin', 'sub_admin'].includes(state.currentUser.role))) {
+        return toast('هذا القسم متاح للمسؤولين فقط', true);
+      }
       state.dtab = t;
       document.querySelectorAll('.dtab-panel').forEach(el => el.classList.toggle('hidden', el.id !== `dtab-${t}`));
       document.querySelectorAll('.dtab-btn').forEach(b => b.className = `dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${b.dataset.dtab === t ? 'bg-brand-700 text-white' : 'bg-white border border-slate-200'}`);
@@ -499,6 +681,18 @@
       const u = state.currentUser; if (!u) return;
       const isAdmin = ['super_admin', 'sub_admin'].includes(u.role);
       const isSuper = u.role === 'super_admin';
+
+      // إحصاءات الخزينة الداخلية داخل لوحة التحكم فقط
+      const dons = Object.values(state.donations || {});
+      const exps = Object.values(state.expenses || {});
+      const app = dons.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
+      const pen = dons.filter(x => x.status !== 'approved').reduce((s, x) => s + Number(x.amount || 0), 0);
+      const exp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
+      document.getElementById('dashStatApproved').textContent = fmt(app);
+      document.getElementById('dashStatPending').textContent = fmt(pen);
+      document.getElementById('dashStatExpenses').textContent = fmt(exp);
+      document.getElementById('dashStatBalance').textContent = fmt(app - exp);
+
       document.getElementById('dashUserBadge').textContent = `${u.name} — ${ROLES[u.role]}`;
       document.getElementById('dashUserSub').textContent = isAdmin ? 'تصفية المناديب حسب الكلية وحالة الاعتماد' : `الكلية: ${u.faculty || 'غير محددة'}`;
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
@@ -506,12 +700,21 @@
 
       const dels = Object.values(state.users).filter(x => x.role === 'delegate');
       const sel = document.getElementById('donDelegate');
-      sel.innerHTML = u.role === 'delegate' ? `<option value="${u.id}">${u.name}</option>` : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
+      sel.innerHTML = u.role === 'delegate'
+        ? `<option value="${u.id}">${u.name}</option>`
+        : dels.map(x => `<option value="${x.id}">${x.name} (${x.faculty || ''})</option>`).join('') + `<option value="${u.id}">${u.name}</option>`;
       sel.disabled = u.role === 'delegate';
 
       renderDonations();
       if (isAdmin) renderTeam();
       if (isSuper) {
+        const imp = state.settings.impact || DEFAULT_SETTINGS.impact;
+        document.getElementById('impStudentsInput').value = imp.students || '55';
+        document.getElementById('impFamiliesInput').value = imp.families || '92';
+        document.getElementById('impRamadanInput').value = imp.ramadan || '3 مواسم';
+        document.getElementById('impMedicalInput').value = imp.medical || 'موثّقة';
+        renderAdminPeriodsList();
+
         const s = state.settings;
         document.getElementById('sVodafone').value = s.vodafone || '';
         document.getElementById('sInstapay').value = s.instapay || '';
@@ -553,7 +756,7 @@
         return `<tr>
           <td class="py-2.5 px-3 font-bold">${d.delegateName || du.name || ''}</td>
           <td class="py-2.5 px-3 text-xs">${d.faculty || du.faculty || '—'}</td>
-          <td class="py-2.5 px-3">${d.donorName}</td>
+          <td class="py-2.5 px-3">${d.donorName || ''}</td>
           <td class="py-2.5 px-3 font-extrabold text-brand-800">${fmt(d.amount)}</td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ok ? 'معتمدة' : 'غير معتمدة'}</span></td>
           <td class="py-2.5 px-3">${isAdmin ? `<button onclick="setDonStatus('${d.id}','${ok ? 'pending' : 'approved'}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-amber-50 text-amber-800' : 'bg-emerald-600 text-white'}">${ok ? 'إلغاء' : 'اعتماد'}</button>` : '—'}</td>
@@ -567,37 +770,43 @@
       const id = `don_${Date.now()}`;
       const rec = { id, donorName: document.getElementById('donDonor').value.trim(), amount: Number(document.getElementById('donAmount').value), delegateId: del.id, delegateName: del.name, faculty: del.faculty || '', status: 'pending' };
       await api(`donations/${id}`, 'PUT', rec);
-      state.donations[id] = rec; e.target.reset(); renderStats(); renderDonations(); toast('تم حفظ العهدة');
+      state.donations[id] = rec; e.target.reset(); renderDashboard(); toast('تم حفظ العهدة');
     }
+
     async function setDonStatus(id, status) {
       await api(`donations/${id}`, 'PATCH', { status });
-      state.donations[id].status = status; renderStats(); renderDonations(); toast('تم التحديث');
+      state.donations[id].status = status; renderDashboard(); toast('تم التحديث');
     }
+
     async function handleAddCase(e) {
       e.preventDefault();
       const id = `case_${Date.now()}`;
       const rec = { id, title: document.getElementById('caseTitle').value.trim(), target: Number(document.getElementById('caseTarget').value), description: document.getElementById('caseDesc').value.trim(), status: 'open' };
       await api(`cases/${id}`, 'PUT', rec); state.cases[id] = rec; e.target.reset(); renderCases(); toast('تم نشر الحالة');
     }
+
     async function handleAddExpense(e) {
       e.preventDefault();
       const id = `exp_${Date.now()}`;
       const rec = { id, title: document.getElementById('expTitle').value.trim(), amount: Number(document.getElementById('expAmount').value) };
-      await api(`expenses/${id}`, 'PUT', rec); state.expenses[id] = rec; e.target.reset(); renderStats(); toast('تم تسجيل المصروف');
+      await api(`expenses/${id}`, 'PUT', rec); state.expenses[id] = rec; e.target.reset(); renderDashboard(); toast('تم تسجيل المصروف');
     }
+
     async function handleAddUser(e) {
       e.preventDefault();
       const role = document.getElementById('uRole').value;
       if (role === 'super_admin' && state.currentUser.role !== 'super_admin') { toast('غير مصرح', true); return; }
       const id = `u_${Date.now()}`;
       const rec = { id, name: document.getElementById('uName').value.trim(), username: document.getElementById('uUsername').value.trim(), password: document.getElementById('uPassword').value, role, faculty: role === 'delegate' ? document.getElementById('uFaculty').value : '' };
-      await api(`users/${id}`, 'PUT', rec); state.users[id] = rec; e.target.reset(); renderTeam(); renderDashboard(); toast('تمت الإضافة');
+      await api(`users/${id}`, 'PUT', rec); state.users[id] = rec; e.target.reset(); renderDashboard(); toast('تمت الإضافة');
     }
+
     function renderTeam() {
       const list = Object.values(state.users);
       const supers = list.filter(x => x.role === 'super_admin').length;
       document.getElementById('teamBody').innerHTML = list.map(x => `<tr>
         <td class="py-2.5 px-3 font-bold">${x.name}</td>
+        <td class="py-2.5 px-3 text-xs">${x.username || ''}</td>
         <td class="py-2.5 px-3">${ROLES[x.role]}</td>
         <td class="py-2.5 px-3 text-xs">${x.faculty || '—'}</td>
         <td class="py-2.5 px-3">${state.currentUser.role === 'super_admin' && x.id !== state.currentUser.id && !(x.role === 'super_admin' && supers <= 1) ? `<button onclick="delUser('${x.id}')" class="text-rose-600 text-xs font-bold">حذف</button>` : '—'}</td>
@@ -605,10 +814,68 @@
     }
     async function delUser(id) { await api(`users/${id}`, 'DELETE'); delete state.users[id]; renderTeam(); toast('تم الحذف'); }
 
+    async function handleSaveImpact(e) {
+      e.preventDefault();
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      const impact = {
+        students: document.getElementById('impStudentsInput').value.trim(),
+        families: document.getElementById('impFamiliesInput').value.trim(),
+        ramadan: document.getElementById('impRamadanInput').value.trim(),
+        medical: document.getElementById('impMedicalInput').value.trim()
+      };
+      await api('settings/impact', 'PUT', impact);
+      state.settings.impact = impact;
+      renderPublicImpactAndPeriods();
+      toast('تم حفظ أرقام الأثر العام');
+    }
+
+    async function handleAddPeriod(e) {
+      e.preventDefault();
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      const id = `per_${Date.now()}`;
+      const rec = {
+        id,
+        label: document.getElementById('perLabel').value.trim(),
+        collected: Number(document.getElementById('perCollected').value || 0),
+        note: document.getElementById('perNote').value.trim()
+      };
+      await api(`periods/${id}`, 'PUT', rec);
+      state.periods[id] = rec;
+      e.target.reset();
+      renderPublicImpactAndPeriods();
+      renderAdminPeriodsList();
+      toast('تمت إضافة الفترة');
+    }
+
+    async function deletePeriod(id) {
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
+      await api(`periods/${id}`, 'DELETE');
+      delete state.periods[id];
+      renderPublicImpactAndPeriods();
+      renderAdminPeriodsList();
+      toast('تم حذف الفترة');
+    }
+
+    function renderAdminPeriodsList() {
+      const box = document.getElementById('adminPeriodsList');
+      if (!box) return;
+      box.innerHTML = Object.values(state.periods || {}).map(p => `
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-extrabold">${p.label}</p>
+            <p class="text-xs text-brand-800 font-bold">${fmt(p.collected)}</p>
+          </div>
+          <button onclick="deletePeriod('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">حذف</button>
+        </div>
+      `).join('');
+    }
+
     async function handleSaveSettings(e) {
       e.preventDefault();
+      if (!state.currentUser || state.currentUser.role !== 'super_admin') return toast('للمسؤول العام فقط', true);
       const gallery = document.getElementById('sGallery').value.split(',').map(x => x.trim()).filter(Boolean);
       const rec = {
+        ...state.settings,
         vodafone: document.getElementById('sVodafone').value.trim(),
         instapay: document.getElementById('sInstapay').value.trim(),
         whatsapp: document.getElementById('sWhatsapp').value.trim(),
@@ -617,7 +884,10 @@
         notes: document.getElementById('sNotes').value.trim(),
         updatedAt: new Date().toLocaleDateString('ar-EG')
       };
-      await api('settings', 'PUT', rec); state.settings = rec; renderGalleryAndTransfer(); toast('تم حفظ الإعدادات والصور');
+      await api('settings', 'PUT', rec);
+      state.settings = rec;
+      renderGalleryAndTransfer();
+      toast('تم حفظ الإعدادات والصور');
     }
 
     function copyVal(v) { if (!v) return toast('لا توجد قيمة', true); navigator.clipboard?.writeText(v); toast('تم النسخ'); }
@@ -627,11 +897,17 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-report.csv'; a.click();
     }
     function exportJSON() {
-      const blob = new Blob([JSON.stringify({ users: state.users, cases: state.cases, donations: state.donations, expenses: state.expenses, settings: state.settings }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ users: state.users, cases: state.cases, donations: state.donations, expenses: state.expenses, periods: state.periods, settings: state.settings }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thimar-backup.json'; a.click();
     }
 
-    function renderAll() { renderAuth(); renderStats(); renderCases(); renderGalleryAndTransfer(); if (state.currentUser && state.page === 'dashboard') renderDashboard(); }
+    function renderAll() {
+      renderAuth();
+      renderPublicImpactAndPeriods();
+      renderCases();
+      renderGalleryAndTransfer();
+      if (state.currentUser && state.page === 'dashboard') renderDashboard();
+    }
 
     ['uFaculty', 'filterFaculty'].forEach(id => {
       const el = document.getElementById(id);
